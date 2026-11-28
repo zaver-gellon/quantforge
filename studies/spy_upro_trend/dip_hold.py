@@ -40,6 +40,7 @@ from quantforge.strategies.cushion import kept_cushion
 from quantforge.strategies.curve import kept_curve_clock
 from quantforge.strategies.dipbuy import dip_active
 from quantforge.strategies.turnofmonth import kept_turn_of_month
+from quantforge.strategies.tssleeve import ASSETS as TS_ASSETS, kept_ts_sleeve
 from quantforge.strategies.diphold import (
     EXITS,
     HOLDS,
@@ -529,6 +530,28 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         ):
             raise RuntimeError("the iteration log kept both a turn-of-month tilt and another sleeve rule")
         turn_kwargs = {"turn_on": turn_flag, "turn_info": turn_info}
+    supplied = dict(asset_closes or {})
+    ts_closes = supplied if all(asset in supplied for asset in TS_ASSETS) else None
+    ts_flags, ts_info = kept_ts_sleeve(
+        HERE / "iterations.json", bundle["spy_close"], as_of=as_of, closes=ts_closes,
+    )
+    ts_kwargs = {}
+    if ts_info is not None:
+        if (
+            turn_flag is not None
+            or scale is not None
+            or sleeve_upro is not None
+            or sleeve_fast is not None
+            or cushion is not None
+            or bill is not None
+            or pause is not None
+            or term is not None
+            or slice_symbol is not None
+            or idle_kwargs.get("idle_symbol")
+            or sleeve_kwargs.get("sleeve_cash_symbol")
+        ):
+            raise RuntimeError("the iteration log kept both a time-series sleeve and another diversifier")
+        ts_kwargs = {"ts_on": ts_flags, "ts_info": ts_info}
     payload = build_trend_signal(
         TrendCoreSpec(), bundle["spy_close"], as_of=as_of, strategy_id="trend_core",
         hedge_on=hedge_stress, hedge_rule=hedge_rule, hedge_info=hedge_info,
@@ -556,6 +579,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         **idle_kwargs,
         **sleeve_kwargs,
         **turn_kwargs,
+        **ts_kwargs,
     )
     allowed = set(ALLOWED_TREND_TICKERS)
     if idle_kwargs.get("idle_symbol"):
@@ -564,8 +588,12 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         allowed.add(sleeve_kwargs["sleeve_cash_symbol"])
     if slice_symbol is not None:
         allowed.add(slice_symbol)
+    if ts_info is not None:
+        allowed.update(TS_ASSETS)
     write_signal(payload, HERE / "signals.json", allowed_tickers=frozenset(allowed))
-    if hold_info and not hold_info.get("dip_hold_live", True):
+    if ts_info and not ts_info.get("ts_live", True):
+        title = "Trend-core with an always-on gold, Treasury, and commodity trend sleeve"
+    elif hold_info and not hold_info.get("dip_hold_live", True):
         title = "Trend-core whose dip keeps the bounce and drops the continuation"
     elif turn_info and not turn_info.get("turn_live", True):
         title = "Trend-core that raises the UPRO sleeve around the turn of the month"

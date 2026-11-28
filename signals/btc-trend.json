@@ -9,23 +9,23 @@
   },
   "levels": {
     "entry": "BTC 10-day average above its 30-day average",
-    "entry_level": 73090.26766666667,
-    "entry_value": 62260.984,
+    "entry_level": 73096.91566666665,
+    "entry_value": 62280.928,
     "exit": "BTC 10-day average at or below its 30-day average",
-    "exit_level": 73090.26766666667,
+    "exit_level": 73096.91566666665,
     "stop": "no price stop; the alternative is BIL",
     "stop_level": null,
-    "reference_close": 59659.05
+    "reference_close": 59858.49
   },
   "validated": false,
-  "generated_at": "2026-11-27T22:09:42Z",
+  "generated_at": "2026-11-28T22:13:36Z",
   "diagnostics": {
     "cell": "sma10_030",
     "fast": 10,
     "slow": 30,
     "trend_on": false,
-    "sma_fast": 62260.984,
-    "sma_slow": 73090.26766666667,
+    "sma_fast": 62280.928,
+    "sma_slow": 73096.91566666665,
     "rule": "Hold BTC-USD when its 10-day average is above its 30-day average. Otherwise hold BIL. The decision is the NYSE close; fill the next NYSE open."
   },
   "validated_reason": "did_not_clear_materiality_bar",

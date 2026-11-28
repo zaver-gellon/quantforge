@@ -483,11 +483,20 @@ def write_risk(out_dir: Path, lead: dict, positions_path: Path | None = None) ->
     return report
 
 
+def lead_allowed(payload: dict) -> frozenset[str]:
+    """Tickers the lead file may name. The sleeve assets are allowed only when it is on."""
+    allowed = set(ALLOWED_TREND_TICKERS)
+    if (payload.get("diagnostics") or {}).get("ts_rule"):
+        allowed.update(("DBC", "GLD", "IEF"))
+    return frozenset(allowed)
+
+
 def write_bundle(out_dir: Path, lead: dict, fast: dict[str, dict]) -> dict:
     """Write ``trend-core.json``, one file per faster book, and ``signals.json``."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    validate_signal(lead, allowed_tickers=ALLOWED_TREND_TICKERS)
-    write_signal(lead, out_dir / "trend-core.json", allowed_tickers=ALLOWED_TREND_TICKERS)
+    allowed = lead_allowed(lead)
+    validate_signal(lead, allowed_tickers=allowed)
+    write_signal(lead, out_dir / "trend-core.json", allowed_tickers=allowed)
     for name, payload in fast.items():
         validate_signal(payload, allowed_tickers=FAST_TICKERS)
         write_signal(payload, out_dir / f"{name}.json", allowed_tickers=FAST_TICKERS)
@@ -547,7 +556,7 @@ def publish(
     lead = annotate_lead(lead_raw, spec)
     fast = build_fast_signals(panel, spec)
     # The canonical trend file stays the object the bot reads, including the extra keys.
-    write_signal(lead, study_dir / "signals.json", allowed_tickers=ALLOWED_TREND_TICKERS)
+    write_signal(lead, study_dir / "signals.json", allowed_tickers=lead_allowed(lead))
     combined = write_bundle(out_dir, lead, fast)
     write_risk(out_dir, lead, positions_path)
     return combined

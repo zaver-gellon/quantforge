@@ -41,6 +41,7 @@ from quantforge.strategies.cadence import kept_eval_cadence
 from quantforge.strategies.dipcut import kept_dip_cut
 from quantforge.strategies.dipmr import kept_dip_mr
 from quantforge.strategies.turnofmonth import kept_turn_of_month
+from quantforge.strategies.tssleeve import ASSETS as TS_ASSETS, kept_ts_sleeve
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -357,6 +358,22 @@ def _signals(args) -> int:
             ):
                 raise DataError("the iteration log kept both a turn-of-month tilt and another sleeve rule")
             turn_kwargs = {"turn_on": turn_flag, "turn_info": turn_info}
+        ts_flags, ts_info = kept_ts_sleeve(study / "iterations.json", close, as_of=close.index[-1])
+        ts_kwargs = {}
+        if ts_info is not None:
+            if (
+                turn_flag is not None
+                or scale is not None
+                or sleeve_fast is not None
+                or sleeve_upro_share is not None
+                or cushion_share is not None
+                or bill_share is not None
+                or pause_share is not None
+                or idle_kwargs.get("idle_symbol")
+                or sleeve_cash_kwargs.get("sleeve_cash_symbol")
+            ):
+                raise DataError("the iteration log kept both a time-series sleeve and another diversifier")
+            ts_kwargs = {"ts_on": ts_flags, "ts_info": ts_info}
         payload = build_trend_signal(
             TrendCoreSpec(), close, strategy_id="trend_core",
             hedge_on=stress, hedge_rule=rule, hedge_info=info,
@@ -382,6 +399,7 @@ def _signals(args) -> int:
             **sym_kwargs,
             **sleeve_cash_kwargs,
             **turn_kwargs,
+            **ts_kwargs,
         )
         dest = Path(args.out) if args.out else study / "signals.json"
         allowed = ALLOWED_TREND_TICKERS
@@ -389,6 +407,8 @@ def _signals(args) -> int:
             allowed = allowed | frozenset({idle_kwargs["idle_symbol"]})
         if sleeve_cash_kwargs.get("sleeve_cash_symbol"):
             allowed = allowed | frozenset({sleeve_cash_kwargs["sleeve_cash_symbol"]})
+        if ts_info is not None:
+            allowed = allowed | frozenset(TS_ASSETS)
         write_signal(payload, dest, allowed_tickers=allowed)
         print(f"wrote {dest} for {payload['date']} {payload['weights']}")
         return 0

@@ -289,6 +289,8 @@ def build_trend_signal(
     dip_mr_info: dict | None = None,
     turn_on: pd.Series | None = None,
     turn_info: dict | None = None,
+    ts_on: dict | None = None,
+    ts_info: dict | None = None,
 ) -> dict:
     """Target weights for the next NYSE session after ``as_of``.
 
@@ -339,6 +341,11 @@ def build_trend_signal(
     by the yield-curve clock, the core and sleeve targets become the raised
     weights in ``turn_info``. While the trend is off the window does not
     change the book. A missing series leaves the 50/50 targets.
+    ``ts_on`` is set only when a walk-forward time-series sleeve cleared the
+    materiality bar. Each asset is held, for an equal share of ``ts_weight``,
+    when its own flag is true. The equity book is scaled by one minus that
+    weight whether or not the equity trend is on. An asset that is off adds
+    its share to cash. A missing series leaves the book unscaled.
     ``sleeve_upro_share`` is set only when a walk-forward vol-gear rule cleared
     the materiality bar. While the sleeve is on, that share of the sleeve
     budget is UPRO and the rest is SPY. The dip does not cover the SPY stake.
@@ -544,6 +551,39 @@ def build_trend_signal(
         turn_window_prev and prev_on and not hedge_prev and not curve_prev and previous is not None
     )
     turn_changed = bool(turn_on is not None and previous is not None and turn_applied_now != turn_applied_prev)
+    ts_now: dict[str, bool] = {}
+    ts_prev: dict[str, bool] = {}
+    ts_weight = None
+    if ts_info is not None or ts_on is not None:
+        if ts_info is None or ts_on is None:
+            raise ValueError("a time-series sleeve requires its states and its parameter record")
+        if (
+            idle_symbol is not None
+            or sleeve_cash_symbol is not None
+            or slice_symbol is not None
+            or turn_on is not None
+        ):
+            raise ValueError("a time-series sleeve and another diversifier cannot both be kept")
+        from quantforge.strategies.tssleeve import ASSETS
+
+        if tuple(ts_on) != ASSETS:
+            raise ValueError("time-series sleeve assets do not match the fixed basket")
+        ts_weight = float(ts_info["ts_weight"])
+        if not np.isfinite(ts_weight) or not 0.0 < ts_weight < 1.0:
+            raise ValueError("time-series sleeve weight must be in (0, 1)")
+        for symbol in ASSETS:
+            aligned_ts = ts_on[symbol].reindex(visible.index)
+            if aligned_ts.isna().any():
+                raise ValueError(f"{symbol} trend is missing sessions at or before as_of")
+            aligned_ts = aligned_ts.astype(bool)
+            ts_now[symbol] = bool(aligned_ts.iloc[-1])
+            if len(aligned_ts) > 1:
+                ts_prev[symbol] = bool(aligned_ts.iloc[-2])
+    ts_changed = bool(
+        ts_weight is not None and previous is not None and any(
+            ts_now[symbol] != ts_prev.get(symbol, False) for symbol in ts_now
+        )
+    )
     hold_changed = abs((1.0 if on else hold_now) - (1.0 if prev_on else hold_prev)) > 1e-8
     fast_now = True
     fast_prev = True
@@ -795,6 +835,9 @@ def build_trend_signal(
     elif curve_now:
         trade = False
         reason = "none"
+    if ts_changed:
+        trade = True
+        reason = "ts_sleeve"
     invested = float(spec.core_weight) + float(spec.sleeve_weight)
     if curve_now:
         weights = {spec.cash_symbol: round(invested, 6)}
@@ -816,6 +859,10 @@ def build_trend_signal(
             weights = _relocate_sleeve_cash(weights, spec.cash_symbol, spec.sleeve_weight, sleeve_cash_symbol)
         if slice_now:
             weights = _take_sleeve_slice(weights, spec.sleeve_symbol, slice_symbol, float(slice_weight))
+    if ts_weight is not None:
+        from quantforge.strategies.tssleeve import apply_ts_weights
+
+        weights = apply_ts_weights(weights, ts_weight, ts_now, spec.cash_symbol)
     average = close.rolling(spec.window, min_periods=spec.window).mean().loc[as_of_ts]
     payload = {
         "date": next_nyse_session(as_of_ts).strftime("%Y-%m-%d"),
@@ -900,6 +947,9 @@ def build_trend_signal(
             payload["diagnostics"].update(turn_info)
         payload["diagnostics"]["turn_window"] = bool(turn_window_now)
         payload["diagnostics"]["turn_on"] = bool(turn_applied_now)
+    if ts_info is not None:
+        payload["diagnostics"].update(ts_info)
+        payload["diagnostics"]["ts_on"] = {symbol: bool(flag) for symbol, flag in ts_now.items()}
     if drift_info:
         payload["diagnostics"].update(drift_info)
         if drift_replaced_calendar:
@@ -972,5 +1022,7 @@ def build_trend_signal(
         allowed.add(sleeve_cash_symbol)
     if slice_now and slice_symbol is not None:
         allowed.add(slice_symbol)
+    if ts_info is not None:
+        allowed.update(ts_now)
     validate_signal(payload, allowed_tickers=frozenset(allowed))
     return payload
