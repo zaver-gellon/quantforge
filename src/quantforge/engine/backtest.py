@@ -2790,3 +2790,235 @@ def _allocate_trend(
         turnover,
         cost / equity,
     )
+
+
+def _mark_named(value: float, num: float, den: float, active: bool, when: str) -> float:
+    if value == 0.0 or not active:
+        return value
+    if not np.isfinite(num) or not np.isfinite(den) or num <= 0.0 or den <= 0.0:
+        raise ValueError(f"asset price missing {when}")
+    return value * num / den
+
+
+def run_ts_sleeve(
+    spy_open: pd.Series,
+    spy_close: pd.Series,
+    sso_open: pd.Series,
+    sso_close: pd.Series,
+    upro_open: pd.Series,
+    upro_close: pd.Series,
+    asset_open: pd.DataFrame,
+    asset_close: pd.DataFrame,
+    trend_on: pd.Series,
+    dip_on: pd.Series,
+    mix_rebalance: pd.Series,
+    asset_on: pd.DataFrame,
+    sleeve_weight: float,
+    cash_yield: pd.Series,
+    spy_cost: float = 0.0,
+    sso_cost: float = 0.0,
+    upro_cost: float = 0.0,
+    asset_cost: float = 0.0,
+    execution: str = "next_open",
+    core_weight: float = 0.5,
+    equity_sleeve_weight: float = 0.5,
+) -> BacktestResult:
+    """Trend-core book with an always-on time-series sleeve.
+
+    ``sleeve_weight`` of the book is split equally across the asset columns.
+    A column is held only when ``asset_on`` is true; otherwise that slot earns
+    the cash yield. The rest of the book is the trend core, scaled so its core
+    and equity-sleeve targets stay in the ratio ``core_weight`` to
+    ``equity_sleeve_weight`` (both are shares of the equity budget, and they
+    sum to 1). A decision at the close of bar t is filled on bar t+1. A zero
+    sleeve weight is the ordinary trend-core book.
+    """
+    if execution not in ("next_open", "next_close"):
+        raise ValueError(f"unknown execution {execution!r}")
+    weight = float(sleeve_weight)
+    if not np.isfinite(weight) or weight < 0.0 or weight >= 1.0:
+        raise ValueError("time-series sleeve weight must be in [0, 1)")
+    equity_core = float(core_weight)
+    equity_sleeve = float(equity_sleeve_weight)
+    if (
+        not np.isfinite(equity_core)
+        or not np.isfinite(equity_sleeve)
+        or equity_core < 0.0
+        or equity_sleeve < 0.0
+        or abs(equity_core + equity_sleeve - 1.0) > 1e-8
+    ):
+        raise ValueError("equity core and sleeve must be non-negative and sum to 1")
+    if weight == 0.0:
+        return run_trend_core(
+            spy_open, spy_close, sso_open, sso_close, upro_open, upro_close,
+            trend_on, dip_on, mix_rebalance, equity_core, equity_sleeve, cash_yield,
+            spy_cost=spy_cost, sso_cost=sso_cost, upro_cost=upro_cost, execution=execution,
+        )
+    names = [str(column) for column in asset_open.columns]
+    if not names or names != [str(column) for column in asset_close.columns]:
+        raise ValueError("asset open and close columns must match and be non-empty")
+    if names != [str(column) for column in asset_on.columns]:
+        raise ValueError("asset trend columns must match the prices")
+    if len(set(names)) != len(names):
+        raise ValueError("asset columns must be unique")
+    idx = spy_close.index
+    prices = {
+        "spy_o": spy_open.reindex(idx).to_numpy(dtype=float),
+        "spy_c": spy_close.reindex(idx).to_numpy(dtype=float),
+        "sso_o": sso_open.reindex(idx).to_numpy(dtype=float),
+        "sso_c": sso_close.reindex(idx).to_numpy(dtype=float),
+        "upro_o": upro_open.reindex(idx).to_numpy(dtype=float),
+        "upro_c": upro_close.reindex(idx).to_numpy(dtype=float),
+    }
+    stacked = np.column_stack(list(prices.values()))
+    if np.any(~np.isfinite(stacked)) or np.any(stacked <= 0):
+        raise ValueError("SPY, SSO, and UPRO prices must be finite and positive")
+    asset_o = asset_open.reindex(idx).to_numpy(dtype=float)
+    asset_c = asset_close.reindex(idx).to_numpy(dtype=float)
+    held_on = asset_on.reindex(idx)
+    if held_on.isna().any().any():
+        raise ValueError("asset trend is missing sessions")
+    held_on = held_on.to_numpy(dtype=bool)
+    trend = trend_on.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    dip = dip_on.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    mix = mix_rebalance.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    rf = cash_yield.reindex(idx).astype(float).fillna(0.0).to_numpy(dtype=float)
+    count = len(names)
+    slot_frac = weight / count
+    core_frac = equity_core * (1.0 - weight)
+    sleeve_frac = equity_sleeve * (1.0 - weight)
+    n = len(idx)
+    core = 0.0
+    sleeve = 0.0
+    resid = 1.0
+    slots = np.zeros(count, dtype=float)
+    core_sso = False
+    sleeve_upro = False
+    in_asset = np.zeros(count, dtype=bool)
+    rets = np.full(n, np.nan)
+    turn = np.zeros(n)
+    drag = np.zeros(n)
+    exposure = np.full(n, np.nan)
+
+    def _allocate(i, want_dip, want_trend, want_asset, do_mix):
+        nonlocal core, sleeve, resid, slots, core_sso, sleeve_upro, in_asset
+        equity = core + sleeve + resid + float(slots.sum())
+        if equity <= 0.0:
+            raise ValueError("equity is non-positive")
+        same = (
+            want_dip == core_sso
+            and want_trend == sleeve_upro
+            and np.array_equal(want_asset, in_asset)
+        )
+        if i != 1 and not do_mix and same:
+            return 0.0, 0.0
+        if do_mix:
+            tgt_core = core_frac * equity
+            tgt_sleeve = sleeve_frac * equity
+            tgt_slots = np.full(count, slot_frac * equity)
+            tgt_resid = equity - tgt_core - tgt_sleeve - float(tgt_slots.sum())
+        else:
+            tgt_core = core
+            tgt_sleeve = sleeve
+            tgt_slots = slots.copy()
+            tgt_resid = resid
+        if tgt_resid < -1e-8:
+            raise ValueError("time-series sleeve targets exceed equity")
+        if tgt_resid < 0.0:
+            tgt_resid = 0.0
+        cost = 0.0
+        traded = 0.0
+        if want_dip != core_sso:
+            old = sso_cost if core_sso else spy_cost
+            new = sso_cost if want_dip else spy_cost
+            cost += core * old + tgt_core * new
+            traded += core + tgt_core
+        else:
+            inst = sso_cost if want_dip else spy_cost
+            delta = abs(tgt_core - core)
+            cost += delta * inst
+            traded += delta
+        if want_trend != sleeve_upro:
+            if sleeve_upro:
+                cost += sleeve * upro_cost
+                traded += sleeve
+            if want_trend:
+                cost += tgt_sleeve * upro_cost
+                traded += tgt_sleeve
+        elif want_trend:
+            delta = abs(tgt_sleeve - sleeve)
+            cost += delta * upro_cost
+            traded += delta
+        for j in range(count):
+            leaving = bool(in_asset[j]) and not bool(want_asset[j])
+            entering = bool(want_asset[j]) and not bool(in_asset[j])
+            if leaving or entering:
+                if bool(in_asset[j]):
+                    cost += slots[j] * asset_cost
+                    traded += slots[j]
+                if bool(want_asset[j]):
+                    cost += tgt_slots[j] * asset_cost
+                    traded += tgt_slots[j]
+            elif bool(want_asset[j]):
+                delta = abs(tgt_slots[j] - slots[j])
+                cost += delta * asset_cost
+                traded += delta
+        if cost >= equity:
+            raise ValueError("transaction costs consume the whole book")
+        scale = (equity - cost) / equity
+        core = tgt_core * scale
+        sleeve = tgt_sleeve * scale
+        resid = tgt_resid * scale
+        slots = tgt_slots * scale
+        core_sso = bool(want_dip)
+        sleeve_upro = bool(want_trend)
+        in_asset = np.asarray(want_asset, dtype=bool).copy()
+        return traded / 2.0 / equity, cost / equity
+
+    for i in range(1, n):
+        prev = core + sleeve + resid + float(slots.sum())
+        stamp = str(pd.Timestamp(idx[i]).date())
+        want_asset = held_on[i - 1]
+        do_mix = bool(i == 1 or mix[i - 1])
+        if execution == "next_open":
+            core = _mark(core, prices["sso_o"][i], prices["sso_c"][i - 1], prices["spy_o"][i], prices["spy_c"][i - 1], core_sso)
+            if sleeve_upro:
+                sleeve *= prices["upro_o"][i] / prices["upro_c"][i - 1]
+            else:
+                sleeve *= 1.0 + rf[i]
+            resid *= 1.0 + rf[i]
+            for j in range(count):
+                if in_asset[j]:
+                    slots[j] = _mark_named(slots[j], asset_o[i, j], asset_c[i - 1, j], True, f"on {stamp} overnight")
+                else:
+                    slots[j] *= 1.0 + rf[i]
+            turn[i], drag[i] = _allocate(i, bool(dip[i - 1]), bool(trend[i - 1]), want_asset, do_mix)
+            core = _mark(core, prices["sso_c"][i], prices["sso_o"][i], prices["spy_c"][i], prices["spy_o"][i], core_sso)
+            if sleeve_upro:
+                sleeve *= prices["upro_c"][i] / prices["upro_o"][i]
+            for j in range(count):
+                if in_asset[j]:
+                    slots[j] = _mark_named(slots[j], asset_c[i, j], asset_o[i, j], True, f"on {stamp} open to close")
+        else:
+            core = _mark(core, prices["sso_c"][i], prices["sso_c"][i - 1], prices["spy_c"][i], prices["spy_c"][i - 1], core_sso)
+            if sleeve_upro:
+                sleeve *= prices["upro_c"][i] / prices["upro_c"][i - 1]
+            else:
+                sleeve *= 1.0 + rf[i]
+            resid *= 1.0 + rf[i]
+            for j in range(count):
+                if in_asset[j]:
+                    slots[j] = _mark_named(slots[j], asset_c[i, j], asset_c[i - 1, j], True, f"on {stamp} close to close")
+                else:
+                    slots[j] *= 1.0 + rf[i]
+            turn[i], drag[i] = _allocate(i, bool(dip[i - 1]), bool(trend[i - 1]), want_asset, do_mix)
+        new = core + sleeve + resid + float(slots.sum())
+        rets[i] = new / prev - 1.0
+        invested = core + (sleeve if sleeve_upro else 0.0) + float(slots[in_asset].sum())
+        exposure[i] = invested / new if new else 0.0
+    return BacktestResult(
+        returns=pd.Series(rets, index=idx, name="return"),
+        turnover=pd.Series(turn, index=idx, name="turnover"),
+        cost_drag=pd.Series(drag, index=idx, name="cost_drag"),
+        exposure=pd.Series(exposure, index=idx, name="exposure"),
+    )

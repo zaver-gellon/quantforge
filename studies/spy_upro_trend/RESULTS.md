@@ -2927,3 +2927,88 @@ Frozen-parameter neighbors of the last walk-forward pick, same out-of-sample win
 Decision: rejected.
 
 Refreshed lead out-of-sample 2006-01-03 to 2026-11-27 (5259 sessions): CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468261. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-11-27 (8516 sessions). SSO ends 2026-11-27, UPRO ends 2026-11-27, ^IRX ends 2026-11-27, ^VIX ends 2026-11-27, ^VIX3M ends 2026-11-27, GLD ends 2026-11-27, IEF ends 2026-11-27, TLT ends 2026-11-27. That is the Friday 2026-11-27 close. The next NYSE session is 2026-11-30. Friday 2026-11-27 is a US half-day session, the day after Thanksgiving. The NYSE is open and that close is a normal decision. The 2026-11-27 close is published. Sessions whose next price bar is not the next NYSE session: 16. The tilt decision for a bar uses the next price bar. The last bar uses the next NYSE session. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-11-25 (5258 sessions) has CAGR 0.149720, Sharpe 0.595172, max drawdown -0.468261, against the stored row CAGR 0.149720, Sharpe 0.595172, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-11-26-dip-mr`. That row is the live trend-core book. The RSI(2) dip trigger tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.596647 -> 0.579827 (delta -0.016820), CAGR 0.150167 -> 0.147839 (delta -0.002328), max drawdown -0.468261 -> -0.466336 (delta 0.001925). Last walk-forward pick: ztom_n3_m1. Out-of-sample turnover per year 13.20 -> 16.09. Out-of-sample sessions a frozen window is on: {'ztom_n1_m1': 500, 'ztom_n1_m2': 751, 'ztom_n1_m3': 1001, 'ztom_n2_m1': 750, 'ztom_n2_m2': 1001, 'ztom_n2_m3': 1251, 'ztom_n3_m1': 1000, 'ztom_n3_m2': 1251, 'ztom_n3_m3': 1501}. Out-of-sample sessions the tilt raises the sleeve (window and trend both on): {'ztom_n1_m1': 390, 'ztom_n1_m2': 589, 'ztom_n1_m3': 789, 'ztom_n2_m1': 585, 'ztom_n2_m2': 784, 'ztom_n2_m3': 984, 'ztom_n3_m1': 780, 'ztom_n3_m2': 979, 'ztom_n3_m3': 1179}. The stitched turn-of-month tilt does not clear the materiality bar. The live book stays the plain trend core. SPY close 728.3200 versus the 200-day average 730.9807 (-0.36% versus the average), inside the 2% band. Previous signal 2026-11-27 (close 2026-11-25): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-11-30 (close 2026-11-27): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.
+
+### 2026-11-28 — Always-on gold, Treasury, and commodity trend sleeve
+
+Moskowitz, Ooi, and Pedersen (2012) find that an asset's own trailing return predicts its next return in commodities and bonds as well as equities, and that a diversified time-series-momentum book is only weakly correlated with equities. The live book is one equity trend. Three earlier tests already touched gold or Treasuries and were rejected. The idle diversifier replaces the whole book with one of GLD, IEF, or TLT only while the equity band is off. The sleeve-cash rule parks only that off-trend cash in one of those same names. The on-trend slice holds a constant gold or Treasury weight inside the UPRO sleeve only while the equity band is on, with no trend of its own. The standalone cross-asset books (family xasset) rank a broad universe and replace the account. None of those is this rule. This test always reserves a modest fixed weight of the book, whether the 200-day equity band is on or off. That weight is split equally across GLD, IEF, and DBC. Each name is held only when its own close is above its own simple average, and otherwise that slot earns T-bills. DBC is the commodity the earlier gold and Treasury tests did not hold. The remaining weight stays the 50/50 trend core, including the three-down dip, scaled so the two equity piles keep equal targets. The sleeve resets on the quarterly mix date and when a name's own trend flips. Until a name's average exists, its slot earns T-bills, so the years before the ETF lists are a cash slot and not a backfilled price. The band is zero: above the average, not the equity book's 2% hysteresis, which was already used on GLD, IEF, and TLT. Sleeve weights are 10, 15, and 20 percent. Windows are 100 and 200 sessions. Both axes were fixed before this sample was scored. One step on one axis is a neighbor. The unscaled book is already counted. Its name sorts first, so a tie keeps it. Fills stay next-open with 5 bp one-way costs on SPY, SSO, UPRO, GLD, IEF, and DBC. Cash pays no spread. The stitched path is kept only when it clears the materiality bar.
+
+- `SPY` from 1993-01-29 to 2026-11-27 (8516 sessions).
+- `SSO` from 2006-06-21 to 2026-11-27 (5142 sessions).
+- `UPRO` from 2009-06-25 to 2026-11-27 (4384 sessions).
+- `^IRX` from 1990-01-02 to 2026-11-27 (9264 sessions).
+- `^VIX` from 1990-01-02 to 2026-11-27 (9298 sessions).
+- `^VIX3M` from 2006-07-17 to 2026-11-27 (5125 sessions).
+- `GLD` from 2004-11-18 to 2026-11-27 (5541 sessions).
+- `IEF` from 2002-07-30 to 2026-11-27 (6123 sessions).
+- `TLT` from 2002-07-30 to 2026-11-27 (6123 sessions).
+- `DBC` from 2006-02-06 to 2026-11-27 (5236 sessions).
+
+Refreshed lead book, out of sample, before the candidate is judged. Window 2006-01-03 to 2026-11-27 (5259 sessions): CAGR 15.02%, Sharpe 0.597, max drawdown -46.83%. Prior write-up `2026-11-27-turn-of-month` through 2026-11-27: CAGR 15.02%, Sharpe 0.597, max drawdown -46.83%. Deltas versus that row: CAGR -0.00%, Sharpe -0.000, max drawdown 0.00%. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-11-27 (8516 sessions). SSO ends 2026-11-27, UPRO ends 2026-11-27, ^IRX ends 2026-11-27, ^VIX ends 2026-11-27, ^VIX3M ends 2026-11-27, GLD ends 2026-11-27, IEF ends 2026-11-27, TLT ends 2026-11-27, DBC ends 2026-11-27. That is the Friday 2026-11-27 close. The next NYSE session is 2026-11-30. Saturday 2026-11-28 is not an NYSE session. Friday 2026-11-27 was a half-day session, the day after Thanksgiving, and that close is a normal decision. The 2026-11-27 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book matches the prior row. On these prices, the lead book cut at the prior end 2026-11-27 (5259 sessions) has CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468260, against the stored row CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-11-27-turn-of-month`. That row is the live trend-core book. The turn-of-month tilt tested that day was rejected.
+
+Variants tried. Counting rows increment the ledger. The walk-forward stitch is a selection over those rows and is stored as an audit.
+
+| variant | counts | full-sample CAGR | Sharpe | max DD | years selected |
+| --- | --- | --- | --- | --- | --- |
+| ts_off | no | 12.3% | 0.50 | -46.8% | 2 |
+| zts_w10_n100 | yes | 11.8% | 0.51 | -41.5% | 0 |
+| zts_w10_n200 | yes | 11.9% | 0.51 | -41.4% | 0 |
+| zts_w15_n100 | yes | 11.6% | 0.52 | -38.7% | 0 |
+| zts_w15_n200 | yes | 11.7% | 0.52 | -38.6% | 0 |
+| zts_w20_n100 | yes | 11.3% | 0.52 | -36.1% | 0 |
+| zts_w20_n200 | yes | 11.4% | 0.53 | -36.1% | 19 |
+
+Walk-forward picks, using only returns strictly before each decision date.
+
+| year | variant |
+| --- | --- |
+| 2006-01-03 | ts_off |
+| 2007-01-03 | ts_off |
+| 2008-01-02 | zts_w20_n200 |
+| 2009-01-02 | zts_w20_n200 |
+| 2010-01-04 | zts_w20_n200 |
+| 2011-01-03 | zts_w20_n200 |
+| 2012-01-03 | zts_w20_n200 |
+| 2013-01-02 | zts_w20_n200 |
+| 2014-01-02 | zts_w20_n200 |
+| 2015-01-02 | zts_w20_n200 |
+| 2016-01-04 | zts_w20_n200 |
+| 2017-01-03 | zts_w20_n200 |
+| 2018-01-02 | zts_w20_n200 |
+| 2019-01-02 | zts_w20_n200 |
+| 2020-01-02 | zts_w20_n200 |
+| 2021-01-04 | zts_w20_n200 |
+| 2022-01-03 | zts_w20_n200 |
+| 2023-01-03 | zts_w20_n200 |
+| 2024-01-02 | zts_w20_n200 |
+| 2025-01-02 | zts_w20_n200 |
+| 2026-01-02 | zts_w20_n200 |
+
+Out-of-sample window: 2006-01-03 to 2026-11-27 (5259 sessions).
+
+| book | CAGR | Sharpe | deflated Sharpe | max DD |
+| --- | --- | --- | --- | --- |
+| current | 15.02% | 0.597 | n/a | -46.83% |
+| candidate | 13.42% | 0.610 | n/a | -41.29% |
+
+Materiality bar. Each line is produced by the scorer from the paths it just ran.
+
+| check | pass | detail |
+| --- | --- | --- |
+| a Sharpe +0.05 | no | Sharpe 0.596647 -> 0.610417 (delta 0.013770; need >= 0.05). |
+| a drawdown +3pp and CAGR within 0.5pp | no | Max drawdown -0.468260 -> -0.412870 (delta 0.055390; need >= 0.03). CAGR 0.150167 -> 0.134230 (delta -0.015937; floor -0.0050). |
+| a overall | no | Either the Sharpe clause or the drawdown clause is enough. |
+| b deflated Sharpe of the improvement >= 0.75 | no | Improvement Sharpe -0.474907, deflated Sharpe 0.000010 (need >= 0.75). Trials 566, daily-Sharpe dispersion 0.009524, daily multiple-testing benchmark 0.029426. |
+| b still helps with the best improvement year removed | no | Removed 2022 (summed daily improvement 0.064454). Remaining Sharpe delta 0.011096, CAGR delta -0.021470, max-drawdown delta 0.055390. |
+| b overall | no | The deflated-Sharpe cutoff and the best-year check both have to pass. |
+| c neighboring parameters | yes | All 2 neighbors are within 0.05 Sharpe and 3% drawdown of the selected cell. |
+
+Frozen-parameter neighbors of the last walk-forward pick, same out-of-sample window.
+
+| neighbor | similar | CAGR | Sharpe | max DD |
+| --- | --- | --- | --- | --- |
+| zts_w15_n200 | yes | 14.09% | 0.622 | -38.58% |
+| zts_w20_n100 | yes | 13.53% | 0.623 | -36.14% |
+
+Decision: rejected.
+
+Refreshed lead out-of-sample 2006-01-03 to 2026-11-27 (5259 sessions): CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468260. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-11-27 (8516 sessions). SSO ends 2026-11-27, UPRO ends 2026-11-27, ^IRX ends 2026-11-27, ^VIX ends 2026-11-27, ^VIX3M ends 2026-11-27, GLD ends 2026-11-27, IEF ends 2026-11-27, TLT ends 2026-11-27, DBC ends 2026-11-27. That is the Friday 2026-11-27 close. The next NYSE session is 2026-11-30. Saturday 2026-11-28 is not an NYSE session. Friday 2026-11-27 was a half-day session, the day after Thanksgiving, and that close is a normal decision. The 2026-11-27 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book matches the prior row. On these prices, the lead book cut at the prior end 2026-11-27 (5259 sessions) has CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468260, against the stored row CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-11-27-turn-of-month`. That row is the live trend-core book. The turn-of-month tilt tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.596647 -> 0.610417 (delta 0.013770), CAGR 0.150167 -> 0.134230 (delta -0.015937), max drawdown -0.468260 -> -0.412870 (delta 0.055390). Last walk-forward pick: zts_w20_n200. Out-of-sample turnover per year 13.20 -> 11.54. Out-of-sample sessions a frozen sleeve holds each asset: {'zts_w10_n100': {'DBC': 2836, 'GLD': 3287, 'IEF': 3205}, 'zts_w10_n200': {'DBC': 2826, 'GLD': 3541, 'IEF': 3465}, 'zts_w15_n100': {'DBC': 2836, 'GLD': 3287, 'IEF': 3205}, 'zts_w15_n200': {'DBC': 2826, 'GLD': 3541, 'IEF': 3465}, 'zts_w20_n100': {'DBC': 2836, 'GLD': 3287, 'IEF': 3205}, 'zts_w20_n200': {'DBC': 2826, 'GLD': 3541, 'IEF': 3465}}. The stitched time-series sleeve does not clear the materiality bar. The live book stays the plain trend core. SPY close 728.3200 versus the 200-day average 730.9807 (-0.36% versus the average), inside the 2% band. Previous signal 2026-11-30 (close 2026-11-27): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-11-30 (close 2026-11-27): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.
