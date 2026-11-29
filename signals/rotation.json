@@ -11,8 +11,8 @@
     "entry": "week-ending close, top trailing 63-session return among TQQQ, TMF, and UGL, and only if it beats cash",
     "entry_level": 0.010067599258306137,
     "entry_value": {
-      "TQQQ": -0.31879661427543804,
-      "TMF": -0.0531620694807875,
+      "TQQQ": -0.3187966142754387,
+      "TMF": -0.053162069480787055,
       "UGL": -0.3531184844833758,
       "BIL": 0.010067599258306137
     },
@@ -21,21 +21,21 @@
     "stop": "cash when the best risky sleeve does not beat the T-bill return over the same window",
     "stop_level": 0.010067599258306137,
     "reference_close": {
-      "TQQQ": 157.93178949281202,
-      "TMF": 72.57585955881731,
+      "TQQQ": 157.93282288685492,
+      "TMF": 72.57566378419662,
       "UGL": 1091.746490956129
     }
   },
   "validated": false,
-  "generated_at": "2026-11-28T22:13:35Z",
+  "generated_at": "2026-11-29T22:08:34Z",
   "diagnostics": {
     "cell": "TQQQ_L63",
     "equity": "TQQQ",
     "lookback": 63,
     "pick": "BIL",
     "scores": {
-      "TQQQ": -0.31879661427543804,
-      "TMF": -0.0531620694807875,
+      "TQQQ": -0.3187966142754387,
+      "TMF": -0.053162069480787055,
       "UGL": -0.3531184844833758,
       "BIL": 0.010067599258306137
     },
