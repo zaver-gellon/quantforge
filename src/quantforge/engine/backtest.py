@@ -418,6 +418,112 @@ def run_trend_core(
     )
 
 
+def run_sleeve_parity(
+    spy_open: pd.Series,
+    spy_close: pd.Series,
+    sso_open: pd.Series,
+    sso_close: pd.Series,
+    upro_open: pd.Series,
+    upro_close: pd.Series,
+    trend_on: pd.Series,
+    dip_on: pd.Series,
+    mix_rebalance: pd.Series,
+    sleeve_applied: pd.Series,
+    cash_yield: pd.Series,
+    spy_cost: float = 0.0,
+    sso_cost: float = 0.0,
+    upro_cost: float = 0.0,
+    execution: str = "next_open",
+) -> BacktestResult:
+    """Trend-core book whose sleeve weight is ``sleeve_applied`` instead of 0.5.
+
+    ``sleeve_applied[t]`` is the UPRO weight for the next session, known at the
+    close of t. The core weight is one minus that. A series that stays at 0.5
+    is the ordinary trend-core book. The mix resets on ``mix_rebalance`` and
+    on any close where the applied weight changes. The dip still swaps only
+    the core vehicle.
+    """
+    if execution not in ("next_open", "next_close"):
+        raise ValueError(f"unknown execution {execution!r}")
+    idx = spy_close.index
+    prices = {
+        "spy_o": spy_open.reindex(idx).to_numpy(dtype=float),
+        "spy_c": spy_close.reindex(idx).to_numpy(dtype=float),
+        "sso_o": sso_open.reindex(idx).to_numpy(dtype=float),
+        "sso_c": sso_close.reindex(idx).to_numpy(dtype=float),
+        "upro_o": upro_open.reindex(idx).to_numpy(dtype=float),
+        "upro_c": upro_close.reindex(idx).to_numpy(dtype=float),
+    }
+    stacked = np.column_stack(list(prices.values()))
+    if np.any(~np.isfinite(stacked)) or np.any(stacked <= 0):
+        raise ValueError("SPY, SSO, and UPRO prices must be finite and positive")
+    applied = sleeve_applied.reindex(idx).astype(float)
+    if applied.isna().any() or not np.isfinite(applied.to_numpy()).all():
+        raise ValueError("sleeve_applied is missing sessions")
+    if (applied < -1e-8).any() or (applied > 1.0 + 1e-8).any():
+        raise ValueError("sleeve_applied must be in [0, 1]")
+    weight = applied.to_numpy(dtype=float)
+    trend = trend_on.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    dip = dip_on.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    mix = mix_rebalance.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    rf = cash_yield.reindex(idx).astype(float).fillna(0.0).to_numpy(dtype=float)
+    n = len(idx)
+    core = 0.0
+    sleeve = 0.0
+    resid = 1.0
+    core_sso = False
+    sleeve_upro = False
+    rets = np.full(n, np.nan)
+    turn = np.zeros(n)
+    drag = np.zeros(n)
+    exposure = np.full(n, np.nan)
+    for i in range(1, n):
+        prev = core + sleeve + resid
+        sw = float(weight[i - 1])
+        cw = 1.0 - sw
+        prev_sw = sw if i < 2 else float(weight[i - 2])
+        changed = abs(sw - prev_sw) > 1e-10
+        do_mix = bool(i == 1 or mix[i - 1] or changed)
+        want_trend = bool(trend[i - 1])
+        if execution == "next_open":
+            core = _mark(core, prices["sso_o"][i], prices["sso_c"][i - 1], prices["spy_o"][i], prices["spy_c"][i - 1], core_sso)
+            if sleeve_upro:
+                sleeve *= prices["upro_o"][i] / prices["upro_c"][i - 1]
+            else:
+                sleeve *= 1.0 + rf[i]
+            resid *= 1.0 + rf[i]
+            core, sleeve, resid, core_sso, sleeve_upro, turn[i], drag[i] = _allocate_trend(
+                core + sleeve + resid, core, sleeve, resid, core_sso, sleeve_upro,
+                bool(dip[i - 1]), want_trend, do_mix,
+                cw, sw, spy_cost, sso_cost, upro_cost,
+            )
+            core = _mark(core, prices["sso_c"][i], prices["sso_o"][i], prices["spy_c"][i], prices["spy_o"][i], core_sso)
+            if sleeve_upro:
+                sleeve *= prices["upro_c"][i] / prices["upro_o"][i]
+        else:
+            core = _mark(core, prices["sso_c"][i], prices["sso_c"][i - 1], prices["spy_c"][i], prices["spy_c"][i - 1], core_sso)
+            if sleeve_upro:
+                sleeve *= prices["upro_c"][i] / prices["upro_c"][i - 1]
+            else:
+                sleeve *= 1.0 + rf[i]
+            resid *= 1.0 + rf[i]
+            core, sleeve, resid, core_sso, sleeve_upro, turn[i], drag[i] = _allocate_trend(
+                core + sleeve + resid, core, sleeve, resid, core_sso, sleeve_upro,
+                bool(dip[i - 1]), want_trend, do_mix,
+                cw, sw, spy_cost, sso_cost, upro_cost,
+            )
+        new = core + sleeve + resid
+        rets[i] = new / prev - 1.0
+        invested = core + (sleeve if sleeve_upro else 0.0)
+        exposure[i] = invested / new if new else 0.0
+    return BacktestResult(
+        returns=pd.Series(rets, index=idx, name="return"),
+        turnover=pd.Series(turn, index=idx, name="turnover"),
+        cost_drag=pd.Series(drag, index=idx, name="cost_drag"),
+        exposure=pd.Series(exposure, index=idx, name="exposure"),
+    )
+
+
 def run_book_breaker(
     spy_open: pd.Series,
     spy_close: pd.Series,

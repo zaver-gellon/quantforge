@@ -10,7 +10,7 @@
       },
       "strategy": "trend_core",
       "strategy_name": "core50_slv50_L3_sma200_band2_daily_quarterly",
-      "generated_at": "2026-11-28T22:13:35Z",
+      "generated_at": "2026-11-29T22:08:34Z",
       "signal_date": "2026-11-27",
       "trade": false,
       "trade_reason": "none",
@@ -74,11 +74,11 @@
         "exit": "SPY close above its 5-day average",
         "exit_level": 715.1800048828125,
         "stop": "flat after 3 sessions, or when SPY closes at or below its 200-day average",
-        "stop_level": 730.9807385253906,
+        "stop_level": 730.980739440918,
         "reference_close": 728.3200073242188
       },
       "validated": false,
-      "generated_at": "2026-11-28T22:13:35Z",
+      "generated_at": "2026-11-29T22:08:34Z",
       "diagnostics": {
         "cell": "ibs_0.2_n03_UPRO",
         "entry": "ibs_0.2",
@@ -86,11 +86,11 @@
         "vehicle": "UPRO",
         "regime_on": false,
         "in_position": false,
-        "sma200": 730.9807385253906,
+        "sma200": 730.980739440918,
         "sma5": 715.1800048828125,
         "rsi2": 79.06463354935296,
         "ibs": 0.9129964684205139,
-        "lower_band": 701.8975408647648,
+        "lower_band": 701.8975408647575,
         "rule": "Enter at the close while SPY is above its 200-day average. Exit at the next open after SPY closes above its 5-day average, after 3 sessions, or after a close at or below the 200-day average. Cash is BIL."
       },
       "validated_reason": "did_not_clear_materiality_bar",
@@ -119,8 +119,8 @@
         "entry": "week-ending close, top trailing 63-session return among TQQQ, TMF, and UGL, and only if it beats cash",
         "entry_level": 0.010067599258306137,
         "entry_value": {
-          "TQQQ": -0.31879661427543804,
-          "TMF": -0.0531620694807875,
+          "TQQQ": -0.3187966142754387,
+          "TMF": -0.053162069480787055,
           "UGL": -0.3531184844833758,
           "BIL": 0.010067599258306137
         },
@@ -129,21 +129,21 @@
         "stop": "cash when the best risky sleeve does not beat the T-bill return over the same window",
         "stop_level": 0.010067599258306137,
         "reference_close": {
-          "TQQQ": 157.93178949281202,
-          "TMF": 72.57585955881731,
+          "TQQQ": 157.93282288685492,
+          "TMF": 72.57566378419662,
           "UGL": 1091.746490956129
         }
       },
       "validated": false,
-      "generated_at": "2026-11-28T22:13:35Z",
+      "generated_at": "2026-11-29T22:08:34Z",
       "diagnostics": {
         "cell": "TQQQ_L63",
         "equity": "TQQQ",
         "lookback": 63,
         "pick": "BIL",
         "scores": {
-          "TQQQ": -0.31879661427543804,
-          "TMF": -0.0531620694807875,
+          "TQQQ": -0.3187966142754387,
+          "TMF": -0.053162069480787055,
           "UGL": -0.3531184844833758,
           "BIL": 0.010067599258306137
         },
@@ -181,17 +181,17 @@
         "stop_level": null,
         "reference_close": 650.989990234375,
         "vol_target": 0.3,
-        "realized_vol": 1.3995730405385494
+        "realized_vol": 1.3995730405385507
       },
       "validated": false,
-      "generated_at": "2026-11-28T22:13:35Z",
+      "generated_at": "2026-11-29T22:08:34Z",
       "diagnostics": {
         "cell": "band02_vol30",
         "band": 0.02,
         "vol_target": 0.3,
         "trend_on": false,
         "tqqq_weight": 0.0,
-        "realized_vol": 1.3995730405385494,
+        "realized_vol": 1.3995730405385507,
         "sma200": 682.743735961914,
         "rule": "Hold TQQQ only while the 200-day band is on. Size it to 30% / 20-day realized vol of TQQQ, capped at 100%. The rest is BIL. TQQQ before its listing is a daily-reset 3x QQQ with financing and the expense ratio."
       },
@@ -229,11 +229,11 @@
         "reference_close": 728.3200073242188,
         "rsi2": 79.06463354935296,
         "boost_on": false,
-        "sma200": 730.9807385253906,
+        "sma200": 730.980739440918,
         "sessions_held": 0
       },
       "validated": false,
-      "generated_at": "2026-11-28T22:13:36Z",
+      "generated_at": "2026-11-29T22:08:34Z",
       "diagnostics": {
         "cell": "rsi10_f33_n10",
         "fill": "next_open",
@@ -278,7 +278,7 @@
         "reference_close": 59858.49
       },
       "validated": false,
-      "generated_at": "2026-11-28T22:13:36Z",
+      "generated_at": "2026-11-29T22:08:34Z",
       "diagnostics": {
         "cell": "sma10_030",
         "fast": 10,
