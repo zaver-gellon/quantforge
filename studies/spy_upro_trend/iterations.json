@@ -17890,5 +17890,623 @@
       "rebalance_mix": false,
       "trade_reason": "none"
     }
+  },
+  {
+    "id": "2026-11-30-vix-cap",
+    "date": "2026-11-30",
+    "title": "VIX cap on the dip overlay",
+    "hypothesis": "Cheng and Madhavan (2009) show that a daily-reset leveraged fund's return is leverage times the underlying minus a term that grows with the variance of that underlying. The live dip buys SSO, the 2x fund, after three down closes and holds it through the next open, including when the VIX close is already high. A high VIX close is the options market's price of the next move, so the overnight gap and the variance drag are both larger on those dips. That is the hunch this test checks. The 2026-11-13 VIX term-structure gate cuts the UPRO sleeve when VIX divided by VIX3M is inverted. It does not resize the dip. The realized-vol sleeve and the vol gear read SPY's own trailing volatility and change the UPRO budget. The 2026-11-03 sized dip sets the SSO share to a constant fraction, or refuses the dip while the 200-day band is off. None of those reads the VIX level of the dip. The ledger has no VIX cap on the dip overlay, so this is the test. While the three-down clock is on, the SSO share of the core pile stays 1 when the same-session VIX close is missing or at or below a threshold, and drops to a scale when VIX is strictly above it. The rest of the core pile stays in SPY. The clock, the UPRO sleeve, and the 50/50 split are unchanged. Thresholds are 20, 25, 30, and 35. Scales are 0 and 1/2. Both axes were fixed before this sample was scored. One step on one axis is a neighbor. A missing print does not cap the dip and is not filled from the previous session. The uncapped book is already counted. Its name sorts first, so a tie keeps it. Fills stay next-open with 5 bp one-way costs. Cash pays no spread. The stitched path is kept only when it clears the materiality bar.",
+    "status": "tested",
+    "kept": false,
+    "overlay": "vix_cap",
+    "decision": "rejected",
+    "decision_note": "Refreshed lead out-of-sample 2006-01-03 to 2026-11-30 (5260 sessions): CAGR 0.150327, Sharpe 0.597186, max drawdown -0.468262. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-11-30 (8517 sessions). SSO ends 2026-11-30, UPRO ends 2026-11-30, ^IRX ends 2026-11-30, ^VIX ends 2026-11-30, ^VIX3M ends 2026-11-30, GLD ends 2026-11-30, IEF ends 2026-11-30, TLT ends 2026-11-30, DBC ends 2026-11-30. That is the Monday 2026-11-30 close. The next NYSE session is 2026-12-01. Monday 2026-11-30 is an NYSE session. The 2026-11-30 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-11-27 (5259 sessions) has CAGR 0.150167, Sharpe 0.596648, max drawdown -0.468262, against the stored row CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468260. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-11-29-sleeve-parity`. That row is the live trend-core book. The inverse-vol split tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.597186 -> 0.594581 (delta -0.002605), CAGR 0.150327 -> 0.148920 (delta -0.001407), max drawdown -0.468262 -> -0.456445 (delta 0.011817). Last walk-forward pick: zvc_t035_s050. Out-of-sample turnover per year 13.20 -> 12.52. Out-of-sample sessions the live dip is on, sessions a frozen cap reduces the SSO share, and the mean SSO share on those dip sessions: {'zvc_t020_s000': {'dip_sessions': 448, 'capped_sessions': 241, 'mean_sso_share_while_dip_on': 0.46205357142857145}, 'zvc_t020_s050': {'dip_sessions': 448, 'capped_sessions': 241, 'mean_sso_share_while_dip_on': 0.7310267857142857}, 'zvc_t025_s000': {'dip_sessions': 448, 'capped_sessions': 141, 'mean_sso_share_while_dip_on': 0.6852678571428571}, 'zvc_t025_s050': {'dip_sessions': 448, 'capped_sessions': 141, 'mean_sso_share_while_dip_on': 0.8426339285714286}, 'zvc_t030_s000': {'dip_sessions': 448, 'capped_sessions': 70, 'mean_sso_share_while_dip_on': 0.84375}, 'zvc_t030_s050': {'dip_sessions': 448, 'capped_sessions': 70, 'mean_sso_share_while_dip_on': 0.921875}, 'zvc_t035_s000': {'dip_sessions': 448, 'capped_sessions': 37, 'mean_sso_share_while_dip_on': 0.9174107142857143}, 'zvc_t035_s050': {'dip_sessions': 448, 'capped_sessions': 37, 'mean_sso_share_while_dip_on': 0.9587053571428571}}. The stitched VIX cap does not clear the materiality bar. The live book stays the plain trend core. SPY close 732.9200 versus the 200-day average 731.2654 (+0.23% versus the average), inside the 2% band. VIX close 21.9600. Previous signal 2026-11-30 (close 2026-11-27): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-01 (close 2026-11-30): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.",
+    "data": {
+      "thresholds": [
+        20.0,
+        25.0,
+        30.0,
+        35.0
+      ],
+      "scales": [
+        0.0,
+        0.5
+      ],
+      "live_cell": "vc_off",
+      "price_sample_end": "2026-11-30",
+      "spy_close_end": "2026-11-30",
+      "expected_close": "2026-11-30",
+      "research_day": "2026-11-30",
+      "coverage": [
+        {
+          "symbol": "SPY",
+          "start": "1993-01-29",
+          "end": "2026-11-30",
+          "n_obs": 8517
+        },
+        {
+          "symbol": "SSO",
+          "start": "2006-06-21",
+          "end": "2026-11-30",
+          "n_obs": 5143
+        },
+        {
+          "symbol": "UPRO",
+          "start": "2009-06-25",
+          "end": "2026-11-30",
+          "n_obs": 4385
+        },
+        {
+          "symbol": "^IRX",
+          "start": "1990-01-02",
+          "end": "2026-11-30",
+          "n_obs": 9265
+        },
+        {
+          "symbol": "^VIX",
+          "start": "1990-01-02",
+          "end": "2026-11-30",
+          "n_obs": 9299
+        },
+        {
+          "symbol": "^VIX3M",
+          "start": "2006-07-17",
+          "end": "2026-11-30",
+          "n_obs": 5126
+        },
+        {
+          "symbol": "GLD",
+          "start": "2004-11-18",
+          "end": "2026-11-30",
+          "n_obs": 5542
+        },
+        {
+          "symbol": "IEF",
+          "start": "2002-07-30",
+          "end": "2026-11-30",
+          "n_obs": 6124
+        },
+        {
+          "symbol": "TLT",
+          "start": "2002-07-30",
+          "end": "2026-11-30",
+          "n_obs": 6124
+        },
+        {
+          "symbol": "DBC",
+          "start": "2006-02-06",
+          "end": "2026-11-30",
+          "n_obs": 5237
+        }
+      ],
+      "bound_stats": {
+        "zvc_t020_s000": {
+          "dip_sessions": 448,
+          "capped_sessions": 241,
+          "mean_sso_share_while_dip_on": 0.46205357142857145
+        },
+        "zvc_t020_s050": {
+          "dip_sessions": 448,
+          "capped_sessions": 241,
+          "mean_sso_share_while_dip_on": 0.7310267857142857
+        },
+        "zvc_t025_s000": {
+          "dip_sessions": 448,
+          "capped_sessions": 141,
+          "mean_sso_share_while_dip_on": 0.6852678571428571
+        },
+        "zvc_t025_s050": {
+          "dip_sessions": 448,
+          "capped_sessions": 141,
+          "mean_sso_share_while_dip_on": 0.8426339285714286
+        },
+        "zvc_t030_s000": {
+          "dip_sessions": 448,
+          "capped_sessions": 70,
+          "mean_sso_share_while_dip_on": 0.84375
+        },
+        "zvc_t030_s050": {
+          "dip_sessions": 448,
+          "capped_sessions": 70,
+          "mean_sso_share_while_dip_on": 0.921875
+        },
+        "zvc_t035_s000": {
+          "dip_sessions": 448,
+          "capped_sessions": 37,
+          "mean_sso_share_while_dip_on": 0.9174107142857143
+        },
+        "zvc_t035_s050": {
+          "dip_sessions": 448,
+          "capped_sessions": 37,
+          "mean_sso_share_while_dip_on": 0.9587053571428571
+        }
+      },
+      "signal_vix": 21.959999084472656,
+      "lead_oos_before_judgment": {
+        "cagr": 0.1503273850630844,
+        "sharpe": 0.5971859110404931,
+        "max_drawdown": -0.4682619008916362,
+        "n_days": 5260,
+        "start": "2006-01-03",
+        "end": "2026-11-30"
+      },
+      "oos_turnover_per_year": {
+        "current": 13.197143548982115,
+        "candidate": 12.521237773113342
+      }
+    },
+    "variants": [
+      {
+        "name": "vc_off",
+        "counts_for_deflation": false,
+        "threshold": null,
+        "scale": null,
+        "cagr": 0.12349571994451991,
+        "sharpe": 0.5023311109415389,
+        "max_drawdown": -0.46826190089163644,
+        "turnover_per_year": 13.637507985386158,
+        "dsr": null,
+        "years_selected": 3,
+        "capped_sessions": null,
+        "mean_sso_share_while_dip_on": null,
+        "note": "The current book. Already counted as dip_3_down_closes."
+      },
+      {
+        "name": "zvc_t020_s000",
+        "counts_for_deflation": true,
+        "threshold": 20.0,
+        "scale": 0.0,
+        "cagr": 0.11641266242127402,
+        "sharpe": 0.48746419888961445,
+        "max_drawdown": -0.45933669486847994,
+        "turnover_per_year": 6.798466594179312,
+        "dsr": 0.5505389673482556,
+        "years_selected": 0,
+        "capped_sessions": 241,
+        "mean_sso_share_while_dip_on": 0.46205357142857145,
+        "note": null
+      },
+      {
+        "name": "zvc_t020_s050",
+        "counts_for_deflation": true,
+        "threshold": 20.0,
+        "scale": 0.5,
+        "cagr": 0.12004936417024314,
+        "sharpe": 0.4958710059523695,
+        "max_drawdown": -0.46362509574363897,
+        "turnover_per_year": 10.215966724836449,
+        "dsr": 0.5675870951589428,
+        "years_selected": 0,
+        "capped_sessions": 241,
+        "mean_sso_share_while_dip_on": 0.7310267857142857,
+        "note": null
+      },
+      {
+        "name": "zvc_t025_s000",
+        "counts_for_deflation": true,
+        "threshold": 25.0,
+        "scale": 0.0,
+        "cagr": 0.12037455952169962,
+        "sharpe": 0.49874198175795487,
+        "max_drawdown": -0.4659933317150141,
+        "turnover_per_year": 9.998627757186544,
+        "dsr": 0.5733409316593301,
+        "years_selected": 0,
+        "capped_sessions": 141,
+        "mean_sso_share_while_dip_on": 0.6852678571428571,
+        "note": null
+      },
+      {
+        "name": "zvc_t025_s050",
+        "counts_for_deflation": true,
+        "threshold": 25.0,
+        "scale": 0.5,
+        "cagr": 0.1220058044714567,
+        "sharpe": 0.5012197021937767,
+        "max_drawdown": -0.4669945664269992,
+        "turnover_per_year": 11.818563034997185,
+        "dsr": 0.5783609048925922,
+        "years_selected": 0,
+        "capped_sessions": 141,
+        "mean_sso_share_while_dip_on": 0.8426339285714286,
+        "note": null
+      },
+      {
+        "name": "zvc_t030_s000",
+        "counts_for_deflation": true,
+        "threshold": 30.0,
+        "scale": 0.0,
+        "cagr": 0.11501246722894076,
+        "sharpe": 0.4771154009386429,
+        "max_drawdown": -0.46656571343632725,
+        "turnover_per_year": 11.919300785969357,
+        "dsr": 0.5294875512461679,
+        "years_selected": 0,
+        "capped_sessions": 70,
+        "mean_sso_share_while_dip_on": 0.84375,
+        "note": null
+      },
+      {
+        "name": "zvc_t030_s050",
+        "counts_for_deflation": true,
+        "threshold": 30.0,
+        "scale": 0.5,
+        "cagr": 0.11927337482359901,
+        "sharpe": 0.490252751559895,
+        "max_drawdown": -0.46724582284086347,
+        "turnover_per_year": 12.777040570195135,
+        "dsr": 0.5562292579881972,
+        "years_selected": 0,
+        "capped_sessions": 70,
+        "mean_sso_share_while_dip_on": 0.921875,
+        "note": null
+      },
+      {
+        "name": "zvc_t035_s000",
+        "counts_for_deflation": true,
+        "threshold": 35.0,
+        "scale": 0.0,
+        "cagr": 0.12292433596352237,
+        "sharpe": 0.5032523438910841,
+        "max_drawdown": -0.4564448604922734,
+        "turnover_per_year": 12.819799107339303,
+        "dsr": 0.5823895307173863,
+        "years_selected": 16,
+        "capped_sessions": 37,
+        "mean_sso_share_while_dip_on": 0.9174107142857143,
+        "note": null
+      },
+      {
+        "name": "zvc_t035_s050",
+        "counts_for_deflation": true,
+        "threshold": 35.0,
+        "scale": 0.5,
+        "cagr": 0.12323136249025812,
+        "sharpe": 0.5031235936163712,
+        "max_drawdown": -0.4564339217260224,
+        "turnover_per_year": 13.22850958705599,
+        "dsr": 0.5821771520571091,
+        "years_selected": 2,
+        "capped_sessions": 37,
+        "mean_sso_share_while_dip_on": 0.9587053571428571,
+        "note": null
+      }
+    ],
+    "walk_forward_picks": [
+      [
+        "2006-01-03",
+        "vc_off"
+      ],
+      [
+        "2007-01-03",
+        "vc_off"
+      ],
+      [
+        "2008-01-02",
+        "vc_off"
+      ],
+      [
+        "2009-01-02",
+        "zvc_t035_s000"
+      ],
+      [
+        "2010-01-04",
+        "zvc_t035_s000"
+      ],
+      [
+        "2011-01-03",
+        "zvc_t035_s000"
+      ],
+      [
+        "2012-01-03",
+        "zvc_t035_s000"
+      ],
+      [
+        "2013-01-02",
+        "zvc_t035_s000"
+      ],
+      [
+        "2014-01-02",
+        "zvc_t035_s000"
+      ],
+      [
+        "2015-01-02",
+        "zvc_t035_s000"
+      ],
+      [
+        "2016-01-04",
+        "zvc_t035_s000"
+      ],
+      [
+        "2017-01-03",
+        "zvc_t035_s000"
+      ],
+      [
+        "2018-01-02",
+        "zvc_t035_s000"
+      ],
+      [
+        "2019-01-02",
+        "zvc_t035_s000"
+      ],
+      [
+        "2020-01-02",
+        "zvc_t035_s000"
+      ],
+      [
+        "2021-01-04",
+        "zvc_t035_s000"
+      ],
+      [
+        "2022-01-03",
+        "zvc_t035_s000"
+      ],
+      [
+        "2023-01-03",
+        "zvc_t035_s000"
+      ],
+      [
+        "2024-01-02",
+        "zvc_t035_s000"
+      ],
+      [
+        "2025-01-02",
+        "zvc_t035_s050"
+      ],
+      [
+        "2026-01-02",
+        "zvc_t035_s050"
+      ]
+    ],
+    "oos_window": {
+      "start": "2006-01-03",
+      "end": "2026-11-30",
+      "n_days": 5260
+    },
+    "oos": {
+      "current": {
+        "cagr": 0.1503273850630844,
+        "vol": 0.2652039838903935,
+        "sharpe": 0.5971859110404931,
+        "sharpe_per_period": 0.037622752836455796,
+        "max_drawdown": -0.4682619008916362,
+        "n_days": 5260,
+        "start": "2006-01-03",
+        "end": "2026-11-30"
+      },
+      "candidate": {
+        "cagr": 0.14892023885985006,
+        "vol": 0.26363339309225964,
+        "sharpe": 0.5945812848616998,
+        "sharpe_per_period": 0.03745866121080882,
+        "max_drawdown": -0.4564448604922734,
+        "n_days": 5260,
+        "start": "2006-01-03",
+        "end": "2026-11-30"
+      }
+    },
+    "lead_oos": {
+      "before": {
+        "cagr": 0.1503273850630844,
+        "vol": 0.2652039838903935,
+        "sharpe": 0.5971859110404931,
+        "sharpe_per_period": 0.037622752836455796,
+        "max_drawdown": -0.4682619008916362,
+        "n_days": 5260,
+        "start": "2006-01-03",
+        "end": "2026-11-30"
+      },
+      "after": {
+        "cagr": 0.1503273850630844,
+        "vol": 0.2652039838903935,
+        "sharpe": 0.5971859110404931,
+        "sharpe_per_period": 0.037622752836455796,
+        "max_drawdown": -0.4682619008916362,
+        "n_days": 5260,
+        "start": "2006-01-03",
+        "end": "2026-11-30"
+      }
+    },
+    "lead_refresh": {
+      "prior_id": "2026-11-29-sleeve-parity",
+      "prior": {
+        "cagr": 0.15016710964600244,
+        "vol": 0.26522860428902423,
+        "sharpe": 0.5966469459914149,
+        "sharpe_per_period": 0.037588798681416714,
+        "max_drawdown": -0.4682603601497647,
+        "n_days": 5259,
+        "start": "2006-01-03",
+        "end": "2026-11-27"
+      },
+      "refreshed": {
+        "cagr": 0.1503273850630844,
+        "vol": 0.2652039838903935,
+        "sharpe": 0.5971859110404931,
+        "sharpe_per_period": 0.037622752836455796,
+        "max_drawdown": -0.4682619008916362,
+        "n_days": 5260,
+        "start": "2006-01-03",
+        "end": "2026-11-30"
+      },
+      "cagr_delta": 0.00016027541708196757,
+      "sharpe_delta": 0.0005389650490782438,
+      "max_drawdown_delta": -1.5407418715307486e-06,
+      "display_unchanged": false,
+      "prior_cut_matches": true,
+      "through_prior_end": {
+        "cagr": 0.15016733891745226,
+        "sharpe": 0.5966478343797116,
+        "max_drawdown": -0.4682619008916362,
+        "n_days": 5259,
+        "start": "2006-01-03",
+        "end": "2026-11-27"
+      },
+      "note": "After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-11-30 (8517 sessions). SSO ends 2026-11-30, UPRO ends 2026-11-30, ^IRX ends 2026-11-30, ^VIX ends 2026-11-30, ^VIX3M ends 2026-11-30, GLD ends 2026-11-30, IEF ends 2026-11-30, TLT ends 2026-11-30, DBC ends 2026-11-30. That is the Monday 2026-11-30 close. The next NYSE session is 2026-12-01. Monday 2026-11-30 is an NYSE session. The 2026-11-30 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-11-27 (5259 sessions) has CAGR 0.150167, Sharpe 0.596648, max drawdown -0.468262, against the stored row CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468260. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-11-29-sleeve-parity`. That row is the live trend-core book. The inverse-vol split tested that day was rejected."
+    },
+    "materiality": {
+      "pass": false,
+      "bar": {
+        "sharpe_improvement": 0.05,
+        "drawdown_improvement": 0.03,
+        "cagr_slack": 0.005,
+        "improvement_dsr_min": 0.75,
+        "neighbor_sharpe_tol": 0.05,
+        "neighbor_drawdown_tol": 0.03
+      },
+      "checks": [
+        {
+          "name": "a Sharpe +0.05",
+          "pass": false,
+          "detail": "Sharpe 0.597186 -> 0.594581 (delta -0.002605; need >= 0.05)."
+        },
+        {
+          "name": "a drawdown +3pp and CAGR within 0.5pp",
+          "pass": false,
+          "detail": "Max drawdown -0.468262 -> -0.456445 (delta 0.011817; need >= 0.03). CAGR 0.150327 -> 0.148920 (delta -0.001407; floor -0.0050)."
+        },
+        {
+          "name": "a overall",
+          "pass": false,
+          "detail": "Either the Sharpe clause or the drawdown clause is enough."
+        },
+        {
+          "name": "b deflated Sharpe of the improvement >= 0.75",
+          "pass": false,
+          "detail": "Improvement Sharpe -0.100972, deflated Sharpe 0.004467 (need >= 0.75). Trials 580, daily-Sharpe dispersion 0.009412, daily multiple-testing benchmark 0.029149."
+        },
+        {
+          "name": "b still helps with the best improvement year removed",
+          "pass": false,
+          "detail": "Removed 2009 (summed daily improvement 0.028956). Remaining Sharpe delta -0.009225, CAGR delta -0.003204, max-drawdown delta -0.011617."
+        },
+        {
+          "name": "b overall",
+          "pass": false,
+          "detail": "The deflated-Sharpe cutoff and the best-year check both have to pass."
+        },
+        {
+          "name": "c neighboring parameters",
+          "pass": true,
+          "detail": "All 2 neighbors are within 0.05 Sharpe and 3% drawdown of the selected cell."
+        }
+      ],
+      "oos": {
+        "current": {
+          "cagr": 0.1503273850630844,
+          "vol": 0.2652039838903935,
+          "sharpe": 0.5971859110404931,
+          "sharpe_per_period": 0.037622752836455796,
+          "max_drawdown": -0.4682619008916362,
+          "n_days": 5260,
+          "start": "2006-01-03",
+          "end": "2026-11-30"
+        },
+        "candidate": {
+          "cagr": 0.14892023885985006,
+          "vol": 0.26363339309225964,
+          "sharpe": 0.5945812848616998,
+          "sharpe_per_period": 0.03745866121080882,
+          "max_drawdown": -0.4564448604922734,
+          "n_days": 5260,
+          "start": "2006-01-03",
+          "end": "2026-11-30"
+        }
+      },
+      "criterion_a": {
+        "sharpe_delta": -0.0026046261787933123,
+        "cagr_delta": -0.001407146203234344,
+        "max_drawdown_delta": 0.011817040399362821,
+        "sharpe_pass": false,
+        "drawdown_pass": false,
+        "pass": false
+      },
+      "criterion_b": {
+        "pass": false,
+        "dsr_pass": false,
+        "still_helps": false,
+        "improvement_sharpe": -0.10097193980717184,
+        "improvement_sharpe_per_period": -0.006361239045582794,
+        "improvement_dsr": 0.004466689197518081,
+        "sr0_daily": 0.02914867939275978,
+        "n_trials": 580,
+        "sharpe_dispersion_daily": 0.009412305495356914,
+        "best_year": 2009,
+        "best_year_improvement_sum": 0.028956073631916324,
+        "without_best_year": {
+          "sharpe_delta": -0.009224931505799172,
+          "cagr_delta": -0.003204062577329303,
+          "max_drawdown_delta": -0.011616521933948243,
+          "sharpe_pass": false,
+          "drawdown_pass": false,
+          "pass": false
+        }
+      },
+      "criterion_c": {
+        "pass": true,
+        "detail": "All 2 neighbors are within 0.05 Sharpe and 3% drawdown of the selected cell.",
+        "cell": {
+          "cagr": 0.1501091399051393,
+          "vol": 0.26322135427640686,
+          "sharpe": 0.5990460371596159,
+          "sharpe_per_period": 0.03773994090792662,
+          "max_drawdown": -0.4564339217260225,
+          "n_days": 5260,
+          "start": "2006-01-03",
+          "end": "2026-11-30"
+        },
+        "neighbors": [
+          {
+            "name": "zvc_t030_s050",
+            "similar": true,
+            "cagr": 0.14710154293192246,
+            "sharpe": 0.5899254559045218,
+            "max_drawdown": -0.4672458228408636,
+            "sharpe_gap": 0.009120581255094073,
+            "max_drawdown_gap": 0.010811901114841094
+          },
+          {
+            "name": "zvc_t035_s000",
+            "similar": true,
+            "cagr": 0.14984167541544458,
+            "sharpe": 0.5999508646380661,
+            "max_drawdown": -0.4564448604922734,
+            "sharpe_gap": 0.0009048274784502208,
+            "max_drawdown_gap": 1.0938766250911947e-05
+          }
+        ]
+      }
+    },
+    "n_trials": 580,
+    "sharpe_dispersion_daily": 0.009412305495356914,
+    "last_pick": "zvc_t035_s050",
+    "previous_signal": {
+      "date": "2026-11-30",
+      "weights": {
+        "SPY": 0.5,
+        "BIL": 0.5
+      },
+      "trend_on": false,
+      "dip_on": false,
+      "signal_date": "2026-11-27"
+    },
+    "signal": {
+      "date": "2026-12-01",
+      "signal_date": "2026-11-30",
+      "weights": {
+        "SPY": 0.5,
+        "BIL": 0.5
+      },
+      "trend_on": false,
+      "dip_on": false,
+      "dip_rule": "3_down_closes",
+      "vix_cap_rule": null,
+      "vix_cap_on": false,
+      "vix_cap_level": 21.959999084472656,
+      "reference_close": 732.9199829101562,
+      "sma": 731.265387878418,
+      "rebalance_mix": false,
+      "trade_reason": "none"
+    }
   }
 ]

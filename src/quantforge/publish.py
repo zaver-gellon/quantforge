@@ -60,6 +60,13 @@ def load_spec(path: Path) -> dict:
 
 def _dip_stop(diagnostics: dict) -> str:
     """Stop line for the published trend book. The live dip is three down closes."""
+    cap = diagnostics.get("vix_cap_rule")
+    if cap and not diagnostics.get("vix_cap_live", True):
+        return (
+            "no trailing stop; the SPY half switches to SSO after three down closes, "
+            f"and that SSO share falls to {diagnostics.get('vix_cap_scale')} "
+            f"when VIX is above {diagnostics.get('vix_cap_threshold')}"
+        )
     rule = diagnostics.get("dip_mr_rule")
     if rule and not diagnostics.get("dip_mr_live", True):
         threshold = diagnostics.get("dip_mr_threshold")

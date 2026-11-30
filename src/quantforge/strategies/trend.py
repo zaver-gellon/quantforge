@@ -293,6 +293,7 @@ def build_trend_signal(
     ts_info: dict | None = None,
     parity_weight: pd.Series | None = None,
     parity_info: dict | None = None,
+    vix_cap_info: dict | None = None,
 ) -> dict:
     """Target weights for the next NYSE session after ``as_of``.
 
@@ -316,8 +317,10 @@ def build_trend_signal(
     ``curve_on`` true at the signal close parks the whole book in BIL. It is
     set only when a walk-forward yield-curve clock cleared the materiality bar.
     ``dip_boost`` is the share of the invested core held in SSO. It is set only
-    when a walk-forward sized dip cleared the materiality bar. A missing series
-    leaves the three-down-close overlay at a full SSO swap.
+    when a walk-forward sized dip, or a walk-forward VIX cap on that dip,
+    cleared the materiality bar. A missing series leaves the three-down-close
+    overlay at a full SSO swap. ``vix_cap_info`` records the kept cap. It does
+    not change the weights beyond ``dip_boost``.
     ``drift_mix`` replaces the quarterly mix date when a walk-forward drift
     band cleared the materiality bar and the cell in force is not the calendar.
     True at the signal close resets both piles at the next open. Dates after
@@ -976,6 +979,9 @@ def build_trend_signal(
     if dip_size_info or dip_boost is not None:
         if dip_size_info:
             payload["diagnostics"].update(dip_size_info)
+        payload["diagnostics"]["dip_boost"] = boost_now
+    if vix_cap_info:
+        payload["diagnostics"].update(vix_cap_info)
         payload["diagnostics"]["dip_boost"] = boost_now
     if dip_hold_info or dip_hold_flag is not None:
         if dip_hold_info:
