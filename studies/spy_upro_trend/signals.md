@@ -12,14 +12,14 @@ mix rebalance is due. A bot that marks to `weights` on every session instead reb
 ## Trend-core (2% band, dip overlay on the SPY half)
 
 - File: `signals.json`
-- Session: `2026-11-30`
+- Session: `2026-12-01`
 - Weights: BIL 0.5000, SPY 0.5000
-- Signal close: `2026-11-27`
+- Signal close: `2026-11-30`
 - Trade reason: `none`
 - Trend on: `False`
 - Credit hedge on: `False`
 - Dip-buy on: `False`
-- SPY close 728.32 versus SMA 730.98
+- SPY close 732.92 versus SMA 731.27
 
 
 `signals_flagship.json` is written by `python studies/flagship/run.py` and is not this fixed book.

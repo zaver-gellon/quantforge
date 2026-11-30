@@ -43,6 +43,7 @@ from quantforge.strategies.dipmr import kept_dip_mr
 from quantforge.strategies.turnofmonth import kept_turn_of_month
 from quantforge.strategies.tssleeve import ASSETS as TS_ASSETS, kept_ts_sleeve
 from quantforge.strategies.sleeveparity import kept_sleeve_parity
+from quantforge.strategies.vixcap import has_kept_vix_cap, kept_vix_cap
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -211,6 +212,19 @@ def _signals(args) -> int:
         mr_kwargs = {}
         if mr_flag is not None:
             mr_kwargs = {"dip_mr_flag": mr_flag, "dip_mr_info": mr_info}
+        vix_kwargs = {}
+        if has_kept_vix_cap(study / "iterations.json"):
+            if cut_hold is not None or mr_flag is not None:
+                raise DataError("the iteration log kept both a VIX cap on the dip and another dip rule")
+            vix_frames = load_bars(
+                get_source("yahoo"), ["^VIX"],
+                start=args.start, end=args.end, cache_dir=cache,
+            )
+            vix_boost, vix_info = kept_vix_cap(
+                study / "iterations.json", close, vix_frames["^VIX"]["close"], as_of=close.index[-1],
+            )
+            if vix_boost is not None:
+                vix_kwargs = {"dip_boost": vix_boost, "vix_cap_info": vix_info}
         sleeve_fast, gear_info = kept_sleeve_gear(study / "iterations.json", close, as_of=close.index[-1])
         sleeve_upro_share, vol_gear_info = kept_vol_gear(study / "iterations.json", close, as_of=close.index[-1])
         if sleeve_upro_share is not None and sleeve_fast is not None:
@@ -410,6 +424,7 @@ def _signals(args) -> int:
             cadence_info=cadence_info,
             **mr_kwargs,
             **cut_kwargs,
+            **vix_kwargs,
             **idle_kwargs,
             **drift_kwargs,
             **sym_kwargs,
