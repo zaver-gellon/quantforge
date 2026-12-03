@@ -43,6 +43,7 @@ from quantforge.strategies.dipmr import kept_dip_mr
 from quantforge.strategies.turnofmonth import kept_turn_of_month
 from quantforge.strategies.tssleeve import ASSETS as TS_ASSETS, kept_ts_sleeve
 from quantforge.strategies.sleeveparity import kept_sleeve_parity
+from quantforge.strategies.eventday import kept_event_day
 from quantforge.strategies.vixcap import has_kept_vix_cap, kept_vix_cap
 
 
@@ -404,6 +405,22 @@ def _signals(args) -> int:
             ):
                 raise DataError("the iteration log kept both a sleeve-parity rule and another book-weight rule")
             parity_kwargs = {"parity_weight": parity_weight, "parity_info": parity_info}
+        event_flag, event_info = kept_event_day(study / "iterations.json", close, as_of=close.index[-1])
+        event_kwargs = {}
+        if event_info is not None:
+            if (
+                turn_flag is not None
+                or ts_info is not None
+                or parity_info is not None
+                or scale is not None
+                or sleeve_fast is not None
+                or sleeve_upro_share is not None
+                or cushion_share is not None
+                or bill_share is not None
+                or pause_share is not None
+            ):
+                raise DataError("the iteration log kept both an event-day rule and another sleeve rule")
+            event_kwargs = {"event_on": event_flag, "event_info": event_info}
         payload = build_trend_signal(
             TrendCoreSpec(), close, strategy_id="trend_core",
             hedge_on=stress, hedge_rule=rule, hedge_info=info,
@@ -432,6 +449,7 @@ def _signals(args) -> int:
             **turn_kwargs,
             **ts_kwargs,
             **parity_kwargs,
+            **event_kwargs,
         )
         dest = Path(args.out) if args.out else study / "signals.json"
         allowed = ALLOWED_TREND_TICKERS

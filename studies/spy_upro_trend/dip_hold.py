@@ -42,6 +42,7 @@ from quantforge.strategies.dipbuy import dip_active
 from quantforge.strategies.turnofmonth import kept_turn_of_month
 from quantforge.strategies.tssleeve import ASSETS as TS_ASSETS, kept_ts_sleeve
 from quantforge.strategies.sleeveparity import kept_sleeve_parity
+from quantforge.strategies.eventday import kept_event_day
 from quantforge.strategies.vixcap import kept_vix_cap
 from quantforge.strategies.diphold import (
     EXITS,
@@ -584,6 +585,26 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         ):
             raise RuntimeError("the iteration log kept both a sleeve-parity rule and another book-weight rule")
         parity_kwargs = {"parity_weight": parity_weight, "parity_info": parity_info}
+    event_flag, event_info = kept_event_day(
+        HERE / "iterations.json", bundle["spy_close"], as_of=as_of,
+    )
+    event_kwargs = {}
+    if event_info is not None:
+        if (
+            turn_flag is not None
+            or ts_info is not None
+            or parity_info is not None
+            or scale is not None
+            or sleeve_upro is not None
+            or sleeve_fast is not None
+            or cushion is not None
+            or bill is not None
+            or pause is not None
+            or term is not None
+            or slice_symbol is not None
+        ):
+            raise RuntimeError("the iteration log kept both an event-day rule and another sleeve rule")
+        event_kwargs = {"event_on": event_flag, "event_info": event_info}
     payload = build_trend_signal(
         TrendCoreSpec(), bundle["spy_close"], as_of=as_of, strategy_id="trend_core",
         hedge_on=hedge_stress, hedge_rule=hedge_rule, hedge_info=hedge_info,
@@ -613,6 +634,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         **turn_kwargs,
         **ts_kwargs,
         **parity_kwargs,
+        **event_kwargs,
     )
     allowed = set(ALLOWED_TREND_TICKERS)
     if idle_kwargs.get("idle_symbol"):
@@ -624,7 +646,9 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
     if ts_info is not None:
         allowed.update(TS_ASSETS)
     write_signal(payload, HERE / "signals.json", allowed_tickers=frozenset(allowed))
-    if vix_info and not vix_info.get("vix_cap_live", True):
+    if event_info and not event_info.get("event_live", True):
+        title = "Trend-core that moves the UPRO sleeve to a safer fund on scheduled macro days"
+    elif vix_info and not vix_info.get("vix_cap_live", True):
         title = "Trend-core whose 2x dip is capped when VIX is high"
     elif parity_info and not parity_info.get("parity_live", True):
         title = "Trend-core sized by inverse volatility between the core and UPRO"

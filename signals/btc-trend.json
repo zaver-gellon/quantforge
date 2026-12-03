@@ -1,31 +1,31 @@
 {
   "strategy": "btc-trend",
   "strategy_id": "btc-trend",
-  "date": "2026-12-01",
-  "as_of": "2026-11-30",
-  "signal_date": "2026-11-30",
+  "date": "2026-12-04",
+  "as_of": "2026-12-03",
+  "signal_date": "2026-12-03",
   "weights": {
     "BIL": 1.0
   },
   "levels": {
     "entry": "BTC 10-day average above its 30-day average",
-    "entry_level": 72347.76066666665,
-    "entry_value": 61359.813,
+    "entry_level": 69689.17266666667,
+    "entry_value": 59409.93000000001,
     "exit": "BTC 10-day average at or below its 30-day average",
-    "exit_level": 72347.76066666665,
+    "exit_level": 69689.17266666667,
     "stop": "no price stop; the alternative is BIL",
     "stop_level": null,
-    "reference_close": 59025.39
+    "reference_close": 54175.61
   },
   "validated": false,
-  "generated_at": "2026-11-30T22:10:22Z",
+  "generated_at": "2026-12-03T22:31:31Z",
   "diagnostics": {
     "cell": "sma10_030",
     "fast": 10,
     "slow": 30,
     "trend_on": false,
-    "sma_fast": 61359.813,
-    "sma_slow": 72347.76066666665,
+    "sma_fast": 59409.93000000001,
+    "sma_slow": 69689.17266666667,
     "rule": "Hold BTC-USD when its 10-day average is above its 30-day average. Otherwise hold BIL. The decision is the NYSE close; fill the next NYSE open."
   },
   "validated_reason": "did_not_clear_materiality_bar",

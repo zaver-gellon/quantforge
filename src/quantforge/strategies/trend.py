@@ -134,6 +134,29 @@ def _take_sleeve_slice(weights: dict[str, float], sleeve_symbol: str, symbol: st
     return out
 
 
+def _retarget_sleeve(
+    weights: dict[str, float],
+    sleeve_symbol: str,
+    vehicle: str,
+    budget: float,
+) -> dict[str, float]:
+    """Move the on-trend sleeve budget from UPRO onto SSO or SPY."""
+    if vehicle not in ("SSO", "SPY"):
+        raise ValueError(f"unknown event vehicle {vehicle!r}")
+    out = dict(weights)
+    held = float(out.get(sleeve_symbol, 0.0))
+    move = min(held, float(budget))
+    if move <= 1e-12:
+        raise ValueError("the UPRO sleeve is not in the book to move")
+    left = round(held - move, 6)
+    if left > 1e-12:
+        out[sleeve_symbol] = left
+    else:
+        out.pop(sleeve_symbol, None)
+    out[vehicle] = round(float(out.get(vehicle, 0.0)) + move, 6)
+    return out
+
+
 def _relocate_sleeve_cash(
     weights: dict[str, float],
     cash_symbol: str,
@@ -294,6 +317,8 @@ def build_trend_signal(
     parity_weight: pd.Series | None = None,
     parity_info: dict | None = None,
     vix_cap_info: dict | None = None,
+    event_on: pd.Series | None = None,
+    event_info: dict | None = None,
 ) -> dict:
     """Target weights for the next NYSE session after ``as_of``.
 
@@ -773,6 +798,39 @@ def build_trend_signal(
         use_parity = bool(on and not hedge_now and not curve_now)
         if len(aligned_parity) > 1:
             parity_changed = abs(parity_sleeve - float(aligned_parity.iloc[-2])) > 1e-8
+    event_now = False
+    event_prev = False
+    event_vehicle = None
+    if event_on is not None or event_info is not None:
+        if event_on is None or event_info is None:
+            raise ValueError("an event-day rule requires its flag and its parameter record")
+        if (
+            sleeve_fast is not None
+            or sleeve_upro_share is not None
+            or cushion_share is not None
+            or bill_share is not None
+            or pause_share is not None
+            or term_share is not None
+            or sleeve_scale is not None
+            or turn_on is not None
+            or slice_symbol is not None
+            or parity_weight is not None
+            or ts_on is not None
+        ):
+            raise ValueError("an event-day rule and another sleeve rule cannot both be kept")
+        event_vehicle = event_info.get("event_vehicle")
+        if event_vehicle not in ("SSO", "SPY"):
+            raise ValueError("event-day vehicle must be SSO or SPY")
+        aligned_event = event_on.reindex(visible.index)
+        if aligned_event.isna().any():
+            raise ValueError("event-day flag is missing sessions at or before as_of")
+        aligned_event = aligned_event.astype(bool)
+        event_now = bool(aligned_event.iloc[-1])
+        if len(aligned_event) > 1:
+            event_prev = bool(aligned_event.iloc[-2])
+    event_applied_now = bool(event_now and sleeve_on and event_vehicle)
+    event_applied_prev = bool(event_prev and prev_sleeve_on and event_vehicle and previous is not None)
+    event_changed = bool(event_on is not None and previous is not None and event_applied_now != event_applied_prev)
     changed = previous is None or on != previous
     dip_changed = abs(boost_now - boost_prev) > 1e-8
     hedge_changed = hedge_now != hedge_prev
@@ -844,6 +902,9 @@ def build_trend_signal(
     elif parity_changed:
         trade = True
         reason = "sleeve_parity"
+    elif event_changed:
+        trade = True
+        reason = "event_day"
     elif scheduled:
         trade = True
         if sym_replaced_calendar:
@@ -903,6 +964,8 @@ def build_trend_signal(
         )
         if sleeve_cash_now:
             weights = _relocate_sleeve_cash(weights, spec.cash_symbol, spec.sleeve_weight, sleeve_cash_symbol)
+        if event_applied_now:
+            weights = _retarget_sleeve(weights, spec.sleeve_symbol, event_vehicle, spec.sleeve_weight)
         if slice_now:
             weights = _take_sleeve_slice(weights, spec.sleeve_symbol, slice_symbol, float(slice_weight))
     if ts_weight is not None:
@@ -1003,6 +1066,10 @@ def build_trend_signal(
         payload["diagnostics"].update(parity_info)
         payload["diagnostics"]["parity_sleeve_weight"] = parity_sleeve
         payload["diagnostics"]["parity_on"] = bool(use_parity)
+    if event_info is not None:
+        payload["diagnostics"].update(event_info)
+        payload["diagnostics"]["event_on"] = bool(event_applied_now)
+        payload["diagnostics"]["event_vehicle"] = event_vehicle
     if drift_info:
         payload["diagnostics"].update(drift_info)
         if drift_replaced_calendar:

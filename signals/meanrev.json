@@ -1,24 +1,24 @@
 {
   "strategy": "meanrev",
   "strategy_id": "meanrev",
-  "date": "2026-12-01",
-  "as_of": "2026-11-30",
-  "signal_date": "2026-11-30",
+  "date": "2026-12-04",
+  "as_of": "2026-12-03",
+  "signal_date": "2026-12-03",
   "weights": {
     "BIL": 1.0
   },
   "levels": {
     "entry": "IBS < 0.2",
     "entry_level": 0.2,
-    "entry_value": 0.5918931571462641,
+    "entry_value": 0.7994852744415936,
     "exit": "SPY close above its 5-day average",
-    "exit_level": 723.802001953125,
+    "exit_level": 735.6659912109375,
     "stop": "flat after 3 sessions, or when SPY closes at or below its 200-day average",
-    "stop_level": 731.2653887939454,
-    "reference_close": 732.9199829101562
+    "stop_level": 732.1758624267578,
+    "reference_close": 739.1799926757812
   },
   "validated": false,
-  "generated_at": "2026-11-30T22:10:22Z",
+  "generated_at": "2026-12-03T22:31:31Z",
   "diagnostics": {
     "cell": "ibs_0.2_n03_UPRO",
     "entry": "ibs_0.2",
@@ -26,11 +26,11 @@
     "vehicle": "UPRO",
     "regime_on": true,
     "in_position": false,
-    "sma200": 731.2653887939454,
-    "sma5": 723.802001953125,
-    "rsi2": 85.69677381684897,
-    "ibs": 0.5918931571462641,
-    "lower_band": 717.777142895323,
+    "sma200": 732.1758624267578,
+    "sma5": 735.6659912109375,
+    "rsi2": 90.57522732932512,
+    "ibs": 0.7994852744415936,
+    "lower_band": 731.2955157543223,
     "rule": "Enter at the close while SPY is above its 200-day average. Exit at the next open after SPY closes above its 5-day average, after 3 sessions, or after a close at or below the 200-day average. Cash is BIL."
   },
   "validated_reason": "did_not_clear_materiality_bar",
