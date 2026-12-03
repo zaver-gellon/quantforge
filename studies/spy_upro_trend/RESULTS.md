@@ -3177,3 +3177,81 @@ Frozen-parameter neighbors of the last walk-forward pick, same out-of-sample win
 Decision: rejected.
 
 Refreshed lead out-of-sample 2006-01-03 to 2026-11-30 (5260 sessions): CAGR 0.150327, Sharpe 0.597186, max drawdown -0.468262. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-11-30 (8517 sessions). SSO ends 2026-11-30, UPRO ends 2026-11-30, ^IRX ends 2026-11-30, ^VIX ends 2026-11-30, ^VIX3M ends 2026-11-30, GLD ends 2026-11-30, IEF ends 2026-11-30, TLT ends 2026-11-30, DBC ends 2026-11-30. That is the Monday 2026-11-30 close. The next NYSE session is 2026-12-01. Monday 2026-11-30 is an NYSE session. The 2026-11-30 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-11-27 (5259 sessions) has CAGR 0.150167, Sharpe 0.596648, max drawdown -0.468262, against the stored row CAGR 0.150167, Sharpe 0.596647, max drawdown -0.468260. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-11-29-sleeve-parity`. That row is the live trend-core book. The inverse-vol split tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.597186 -> 0.594581 (delta -0.002605), CAGR 0.150327 -> 0.148920 (delta -0.001407), max drawdown -0.468262 -> -0.456445 (delta 0.011817). Last walk-forward pick: zvc_t035_s050. Out-of-sample turnover per year 13.20 -> 12.52. Out-of-sample sessions the live dip is on, sessions a frozen cap reduces the SSO share, and the mean SSO share on those dip sessions: {'zvc_t020_s000': {'dip_sessions': 448, 'capped_sessions': 241, 'mean_sso_share_while_dip_on': 0.46205357142857145}, 'zvc_t020_s050': {'dip_sessions': 448, 'capped_sessions': 241, 'mean_sso_share_while_dip_on': 0.7310267857142857}, 'zvc_t025_s000': {'dip_sessions': 448, 'capped_sessions': 141, 'mean_sso_share_while_dip_on': 0.6852678571428571}, 'zvc_t025_s050': {'dip_sessions': 448, 'capped_sessions': 141, 'mean_sso_share_while_dip_on': 0.8426339285714286}, 'zvc_t030_s000': {'dip_sessions': 448, 'capped_sessions': 70, 'mean_sso_share_while_dip_on': 0.84375}, 'zvc_t030_s050': {'dip_sessions': 448, 'capped_sessions': 70, 'mean_sso_share_while_dip_on': 0.921875}, 'zvc_t035_s000': {'dip_sessions': 448, 'capped_sessions': 37, 'mean_sso_share_while_dip_on': 0.9174107142857143}, 'zvc_t035_s050': {'dip_sessions': 448, 'capped_sessions': 37, 'mean_sso_share_while_dip_on': 0.9587053571428571}}. The stitched VIX cap does not clear the materiality bar. The live book stays the plain trend core. SPY close 732.9200 versus the 200-day average 731.2654 (+0.23% versus the average), inside the 2% band. VIX close 21.9600. Previous signal 2026-11-30 (close 2026-11-27): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-01 (close 2026-11-30): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.
+
+### 2026-12-03 — FOMC and CPI event-day filter on the UPRO sleeve
+
+Cheng and Madhavan (2009) show that a daily-reset leveraged fund's return is leverage times the underlying minus a term that grows with the variance of that underlying. Scheduled FOMC statements and CPI releases are macro sessions whose dates are published before the session, and those sessions carry larger moves than an ordinary day (Lucca and Moench 2015; Savor and Wilson 2013). The 200-day band cannot step aside before a date that is already on the calendar. The live book holds the UPRO sleeve through those sessions whenever the band is on. The 2026-11-13 VIX term-structure gate, the realized-vol sleeve, and the vol gear all resize UPRO from a market price or from trailing variance. None of them uses a date that was knowable in advance. The ledger has no FOMC or CPI event-day rule, so this is the test. On the close before a scheduled event session, the UPRO sleeve is replaced by SSO or by SPY for that next session's open-to-close. The overnight gap into the event session is still earned by the previous holdings, because the fill is the next open. The core, the three-down dip, and the quarterly mix are unchanged. While the 200-day band is off the sleeve is already in T-bills and the calendar does not change it. Unscheduled FOMC meetings, conference calls, notation votes, and cancelled meetings are not events. CPI dates before 2002-06-18 are not in the BLS news-release archive this calendar was built from, so those sessions are not CPI days. From 2003 on, the captured releases are included, plus 2026-12-10 and the 2027 dates on the BLS schedule archived 2026-11-27. Event sets are FOMC, the union, and CPI, in that order. Vehicles are SSO, then SPY. Both axes were fixed before this sample was scored. One step on one axis is a neighbor. The plain book is already counted. Its name sorts first, so a tie keeps it. Fills stay next-open with 5 bp one-way costs. Cash pays no spread. The stitched path is kept only when it clears the materiality bar.
+
+- `SPY` from 1993-01-29 to 2026-12-03 (8520 sessions).
+- `SSO` from 2006-06-21 to 2026-12-03 (5146 sessions).
+- `UPRO` from 2009-06-25 to 2026-12-03 (4388 sessions).
+- `^IRX` from 1990-01-02 to 2026-12-03 (9268 sessions).
+- `^VIX` from 1990-01-02 to 2026-12-03 (9302 sessions).
+- `^VIX3M` from 2006-07-17 to 2026-12-03 (5129 sessions).
+- `GLD` from 2004-11-18 to 2026-12-03 (5545 sessions).
+- `IEF` from 2002-07-30 to 2026-12-03 (6127 sessions).
+- `TLT` from 2002-07-30 to 2026-12-03 (6127 sessions).
+- `DBC` from 2006-02-06 to 2026-12-03 (5240 sessions).
+
+Refreshed lead book, out of sample, before the candidate is judged. Window 2006-01-03 to 2026-12-03 (5263 sessions): CAGR 15.05%, Sharpe 0.598, max drawdown -46.83%. Prior write-up `2026-11-30-vix-cap` through 2026-11-30: CAGR 15.03%, Sharpe 0.597, max drawdown -46.83%. Deltas versus that row: CAGR 0.02%, Sharpe 0.001, max drawdown 0.00%. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-03 (8520 sessions). SSO ends 2026-12-03, UPRO ends 2026-12-03, ^IRX ends 2026-12-03, ^VIX ends 2026-12-03, ^VIX3M ends 2026-12-03, GLD ends 2026-12-03, IEF ends 2026-12-03, TLT ends 2026-12-03, DBC ends 2026-12-03. That is the Thursday 2026-12-03 close. The next NYSE session is 2026-12-04. Thursday 2026-12-03 is an NYSE session. The 2026-12-03 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-11-30 (5260 sessions) has CAGR 0.150327, Sharpe 0.597185, max drawdown -0.468261, against the stored row CAGR 0.150327, Sharpe 0.597186, max drawdown -0.468262. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-11-30-vix-cap`. That row is the live trend-core book. The VIX cap on the dip tested that day was rejected.
+
+Variants tried. Counting rows increment the ledger. The walk-forward stitch is a selection over those rows and is stored as an audit.
+
+| variant | counts | full-sample CAGR | Sharpe | max DD | years selected |
+| --- | --- | --- | --- | --- | --- |
+| ev_off | no | 12.4% | 0.50 | -46.8% | 12 |
+| zev_fomc_sso | yes | 11.6% | 0.48 | -47.7% | 0 |
+| zev_fomc_spy | yes | 11.6% | 0.48 | -48.5% | 0 |
+| zev_both_sso | yes | 10.7% | 0.45 | -47.1% | 0 |
+| zev_both_spy | yes | 10.6% | 0.45 | -47.0% | 1 |
+| zev_cpi_sso | yes | 11.4% | 0.47 | -46.2% | 0 |
+| zev_cpi_spy | yes | 11.3% | 0.47 | -45.3% | 8 |
+
+Walk-forward picks, using only returns strictly before each decision date.
+
+| year | variant |
+| --- | --- |
+| 2006-01-03 | zev_both_spy |
+| 2007-01-03 | zev_cpi_spy |
+| 2008-01-02 | zev_cpi_spy |
+| 2009-01-02 | zev_cpi_spy |
+| 2010-01-04 | zev_cpi_spy |
+| 2011-01-03 | zev_cpi_spy |
+| 2012-01-03 | zev_cpi_spy |
+| 2013-01-02 | zev_cpi_spy |
+| 2014-01-02 | zev_cpi_spy |
+| 2015-01-02 | ev_off |
+| 2016-01-04 | ev_off |
+| 2017-01-03 | ev_off |
+| 2018-01-02 | ev_off |
+| 2019-01-02 | ev_off |
+| 2020-01-02 | ev_off |
+| 2021-01-04 | ev_off |
+| 2022-01-03 | ev_off |
+| 2023-01-03 | ev_off |
+| 2024-01-02 | ev_off |
+| 2025-01-02 | ev_off |
+| 2026-01-02 | ev_off |
+
+Out-of-sample window: 2006-01-03 to 2026-12-03 (5263 sessions).
+
+| book | CAGR | Sharpe | deflated Sharpe | max DD |
+| --- | --- | --- | --- | --- |
+| current | 15.05% | 0.598 | n/a | -46.83% |
+| candidate | 14.69% | 0.588 | n/a | -45.30% |
+
+Materiality bar. Each line is produced by the scorer from the paths it just ran.
+
+| check | pass | detail |
+| --- | --- | --- |
+| a Sharpe +0.05 | no | Sharpe 0.597794 -> 0.588180 (delta -0.009613; need >= 0.05). |
+| a drawdown +3pp and CAGR within 0.5pp | no | Max drawdown -0.468261 -> -0.453011 (delta 0.015250; need >= 0.03). CAGR 0.150501 -> 0.146875 (delta -0.003626; floor -0.0050). |
+| a overall | no | Either the Sharpe clause or the drawdown clause is enough. |
+| b deflated Sharpe of the improvement >= 0.75 | no | Improvement Sharpe -0.230781, deflated Sharpe 0.000811 (need >= 0.75). Trials 586, daily-Sharpe dispersion 0.009364, daily multiple-testing benchmark 0.029028. |
+| b still helps with the best improvement year removed | no | Removed 2007 (summed daily improvement 0.024309). Remaining Sharpe delta -0.014598, CAGR delta -0.005305, max-drawdown delta 0.000000. |
+| b overall | no | The deflated-Sharpe cutoff and the best-year check both have to pass. |
+| c neighboring parameters | no | The last walk-forward pick is the current book, which has no parameter neighbors. |
+
+Decision: rejected.
+
+Refreshed lead out-of-sample 2006-01-03 to 2026-12-03 (5263 sessions): CAGR 0.150501, Sharpe 0.597794, max drawdown -0.468261. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-03 (8520 sessions). SSO ends 2026-12-03, UPRO ends 2026-12-03, ^IRX ends 2026-12-03, ^VIX ends 2026-12-03, ^VIX3M ends 2026-12-03, GLD ends 2026-12-03, IEF ends 2026-12-03, TLT ends 2026-12-03, DBC ends 2026-12-03. That is the Thursday 2026-12-03 close. The next NYSE session is 2026-12-04. Thursday 2026-12-03 is an NYSE session. The 2026-12-03 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-11-30 (5260 sessions) has CAGR 0.150327, Sharpe 0.597185, max drawdown -0.468261, against the stored row CAGR 0.150327, Sharpe 0.597186, max drawdown -0.468262. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-11-30-vix-cap`. That row is the live trend-core book. The VIX cap on the dip tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.597794 -> 0.588180 (delta -0.009613), CAGR 0.150501 -> 0.146875 (delta -0.003626), max drawdown -0.468261 -> -0.453011 (delta 0.015250). Last walk-forward pick: ev_off. Out-of-sample turnover per year 13.19 -> 17.24. Out-of-sample sessions the sleeve is on and the session is in the cell's calendar: {'zev_fomc_sso': {'event_set': 'fomc', 'vehicle': 'SSO', 'oos_event_sessions_while_trend_on': 130}, 'zev_fomc_spy': {'event_set': 'fomc', 'vehicle': 'SPY', 'oos_event_sessions_while_trend_on': 130}, 'zev_both_sso': {'event_set': 'both', 'vehicle': 'SSO', 'oos_event_sessions_while_trend_on': 316}, 'zev_both_spy': {'event_set': 'both', 'vehicle': 'SPY', 'oos_event_sessions_while_trend_on': 316}, 'zev_cpi_sso': {'event_set': 'cpi', 'vehicle': 'SSO', 'oos_event_sessions_while_trend_on': 196}, 'zev_cpi_spy': {'event_set': 'cpi', 'vehicle': 'SPY', 'oos_event_sessions_while_trend_on': 196}}. CPI coverage: The Wayback CDX capture has no CPI news-release filename before 2002-06-18. Those earlier sessions are not treated as CPI days. From 2003 through the latest schedule date, every captured release is included. Scheduled FOMC dates: 271. CPI dates: 306. The stitched event-day rule does not clear the materiality bar. The live book stays the plain trend core. SPY close 739.1800 versus the 200-day average 732.1759 (+0.96% versus the average), inside the 2% band. The next session 2026-12-04 is not a scheduled FOMC or CPI day. Previous signal 2026-12-01 (close 2026-11-30): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-04 (close 2026-12-03): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.

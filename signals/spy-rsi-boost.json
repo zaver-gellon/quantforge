@@ -1,29 +1,29 @@
 {
   "strategy": "spy-rsi-boost",
   "strategy_id": "spy-rsi-boost",
-  "date": "2026-12-01",
-  "as_of": "2026-11-30",
-  "signal_date": "2026-11-30",
+  "date": "2026-12-04",
+  "as_of": "2026-12-03",
+  "signal_date": "2026-12-03",
   "weights": {
     "SPY": 1.0
   },
   "levels": {
     "entry": "Wilder RSI(2) < 10 and SPY above its 200-day average",
     "entry_level": 10.0,
-    "entry_value": 85.69677381684897,
-    "exit": "RSI(2) > 70, or SPY close above its 5-day average (723.8020), or 10 sessions",
-    "exit_level": 723.802001953125,
+    "entry_value": 90.57522732932512,
+    "exit": "RSI(2) > 70, or SPY close above its 5-day average (735.6660), or 10 sessions",
+    "exit_level": 735.6659912109375,
     "exit_rsi": 70.0,
     "stop": "none",
     "stop_level": null,
-    "reference_close": 732.9199829101562,
-    "rsi2": 85.69677381684897,
+    "reference_close": 739.1799926757812,
+    "rsi2": 90.57522732932512,
     "boost_on": false,
-    "sma200": 731.2653887939454,
+    "sma200": 732.1758624267578,
     "sessions_held": 0
   },
   "validated": false,
-  "generated_at": "2026-11-30T22:10:22Z",
+  "generated_at": "2026-12-03T22:31:31Z",
   "diagnostics": {
     "cell": "rsi10_f33_n10",
     "fill": "next_open",
@@ -31,7 +31,7 @@
     "max_hold": 10,
     "threshold": 10.0,
     "boost_on": false,
-    "rsi2": 85.69677381684897,
+    "rsi2": 90.57522732932512,
     "sessions_held": 0,
     "rule": "Hold SPY. After the close, if Wilder RSI(2) is below the threshold and SPY is above its 200-day average, move that fraction from SPY into UPRO at the next open. Return to SPY when RSI(2) is above 70, SPY closes above its 5-day average, or the hold expires. No stop. This daily signal is not the 12:50 PT check."
   },
