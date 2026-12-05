@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-04",
-  "as_of": "2026-12-03",
+  "date": "2026-12-07",
+  "as_of": "2026-12-04",
   "strategies": {
     "trend-core": {
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "weights": {
         "SPY": 0.5,
         "BIL": 0.5
       },
       "strategy": "trend_core",
       "strategy_name": "core50_slv50_L3_sma200_band2_daily_quarterly",
-      "generated_at": "2026-12-03T22:31:31Z",
-      "signal_date": "2026-12-03",
+      "generated_at": "2026-12-05T22:12:00Z",
+      "signal_date": "2026-12-04",
       "trade": false,
       "trade_reason": "none",
       "rebalance_mix": false,
@@ -22,8 +22,8 @@
         "sleeve_on": false,
         "dip_on": false,
         "dip_rule": "3_down_closes",
-        "reference_close": 739.1799926757812,
-        "sma": 732.1758624267578,
+        "reference_close": 728.0800170898438,
+        "sma": 732.4203869628906,
         "sma_window": 200,
         "band": 0.02,
         "freq": "daily",
@@ -34,16 +34,16 @@
         "leverage": 3
       },
       "strategy_id": "trend-core",
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-04",
       "levels": {
-        "entry": "SPY close above 746.8194",
-        "entry_level": 746.819379675293,
-        "entry_value": 739.1799926757812,
-        "exit": "SPY close below 717.5323",
-        "exit_level": 717.5323451782226,
+        "entry": "SPY close above 747.0688",
+        "entry_level": 747.0687947021484,
+        "entry_value": 728.0800170898438,
+        "exit": "SPY close below 717.7720",
+        "exit_level": 717.7719792236328,
         "stop": "no trailing stop; the SPY half switches to SSO after three down closes",
         "stop_level": null,
-        "reference_close": 739.1799926757812
+        "reference_close": 728.0800170898438
       },
       "validated": true,
       "validated_reason": "approved_live_book",
@@ -61,36 +61,36 @@
     "meanrev": {
       "strategy": "meanrev",
       "strategy_id": "meanrev",
-      "date": "2026-12-04",
-      "as_of": "2026-12-03",
-      "signal_date": "2026-12-03",
+      "date": "2026-12-07",
+      "as_of": "2026-12-04",
+      "signal_date": "2026-12-04",
       "weights": {
         "BIL": 1.0
       },
       "levels": {
         "entry": "IBS < 0.2",
         "entry_level": 0.2,
-        "entry_value": 0.7994852744415936,
+        "entry_value": 0.22887250469499895,
         "exit": "SPY close above its 5-day average",
-        "exit_level": 735.6659912109375,
+        "exit_level": 735.6179931640625,
         "stop": "flat after 3 sessions, or when SPY closes at or below its 200-day average",
-        "stop_level": 732.1758624267578,
-        "reference_close": 739.1799926757812
+        "stop_level": 732.4203857421875,
+        "reference_close": 728.0800170898438
       },
       "validated": false,
-      "generated_at": "2026-12-03T22:31:31Z",
+      "generated_at": "2026-12-05T22:12:00Z",
       "diagnostics": {
         "cell": "ibs_0.2_n03_UPRO",
         "entry": "ibs_0.2",
         "max_hold": 3,
         "vehicle": "UPRO",
-        "regime_on": true,
+        "regime_on": false,
         "in_position": false,
-        "sma200": 732.1758624267578,
-        "sma5": 735.6659912109375,
-        "rsi2": 90.57522732932512,
-        "ibs": 0.7994852744415936,
-        "lower_band": 731.2955157543223,
+        "sma200": 732.4203857421875,
+        "sma5": 735.6179931640625,
+        "rsi2": 13.126463015137318,
+        "ibs": 0.22887250469499895,
+        "lower_band": 731.1665375903469,
         "rule": "Enter at the close while SPY is above its 200-day average. Exit at the next open after SPY closes above its 5-day average, after 3 sessions, or after a close at or below the 200-day average. Cash is BIL."
       },
       "validated_reason": "did_not_clear_materiality_bar",
@@ -109,43 +109,43 @@
     "rotation": {
       "strategy": "rotation",
       "strategy_id": "rotation",
-      "date": "2026-12-04",
-      "as_of": "2026-12-03",
-      "signal_date": "2026-12-03",
+      "date": "2026-12-07",
+      "as_of": "2026-12-04",
+      "signal_date": "2026-12-04",
       "weights": {
         "BIL": 1.0
       },
       "levels": {
         "entry": "week-ending close, top trailing 63-session return among TQQQ, TMF, and UGL, and only if it beats cash",
-        "entry_level": 0.010136371542911915,
+        "entry_level": 0.01015532882119663,
         "entry_value": {
-          "TQQQ": -0.25345299931708865,
-          "TMF": -0.07801766443838576,
-          "UGL": -0.3241521375921377,
-          "BIL": 0.010136371542911915
+          "TQQQ": -0.31621524617069097,
+          "TMF": -0.060988320795029805,
+          "UGL": -0.2955543164198591,
+          "BIL": 0.01015532882119663
         },
         "exit": "the next week-ending close, when the ranking is run again",
         "exit_level": null,
         "stop": "cash when the best risky sleeve does not beat the T-bill return over the same window",
-        "stop_level": 0.010136371542911915,
+        "stop_level": 0.01015532882119663,
         "reference_close": {
-          "TQQQ": 173.5154459673299,
-          "TMF": 69.40740466832473,
-          "UGL": 1147.081080548931
+          "TQQQ": 159.67787962748514,
+          "TMF": 70.94195415226683,
+          "UGL": 1174.112330241447
         }
       },
       "validated": false,
-      "generated_at": "2026-12-03T22:31:31Z",
+      "generated_at": "2026-12-05T22:12:00Z",
       "diagnostics": {
         "cell": "TQQQ_L63",
         "equity": "TQQQ",
         "lookback": 63,
         "pick": "BIL",
         "scores": {
-          "TQQQ": -0.25345299931708865,
-          "TMF": -0.07801766443838576,
-          "UGL": -0.3241521375921377,
-          "BIL": 0.010136371542911915
+          "TQQQ": -0.31621524617069097,
+          "TMF": -0.060988320795029805,
+          "UGL": -0.2955543164198591,
+          "BIL": 0.01015532882119663
         },
         "rule": "On the last NYSE session of the week, hold the sleeve with the highest 63-session total return among TQQQ, TMF, and UGL, if that return is above the compounded T-bill return. Otherwise hold BIL. Fill the next open. UGL is 2x gold."
       },
@@ -165,34 +165,34 @@
     "nasdaq-vol": {
       "strategy": "nasdaq-vol",
       "strategy_id": "nasdaq-vol",
-      "date": "2026-12-04",
-      "as_of": "2026-12-03",
-      "signal_date": "2026-12-03",
+      "date": "2026-12-07",
+      "as_of": "2026-12-04",
+      "signal_date": "2026-12-04",
       "weights": {
         "BIL": 1.0
       },
       "levels": {
-        "entry": "QQQ close above 697.7507 (200-day average times 1.02)",
-        "entry_level": 697.7506644470214,
-        "entry_value": 672.1599731445312,
-        "exit": "QQQ close below 670.3879 (200-day average times 0.98)",
-        "exit_level": 670.3878932922363,
+        "entry": "QQQ close above 698.0209 (200-day average times 1.02)",
+        "entry_level": 698.0209037475586,
+        "entry_value": 654.4099731445312,
+        "exit": "QQQ close below 670.6475 (200-day average times 0.98)",
+        "exit_level": 670.6475349731445,
         "stop": "no price stop; the position is resized every session to the vol target and capped at 100% TQQQ",
         "stop_level": null,
-        "reference_close": 672.1599731445312,
+        "reference_close": 654.4099731445312,
         "vol_target": 0.3,
-        "realized_vol": 1.3736508729747383
+        "realized_vol": 1.224708000646793
       },
       "validated": false,
-      "generated_at": "2026-12-03T22:31:31Z",
+      "generated_at": "2026-12-05T22:12:00Z",
       "diagnostics": {
         "cell": "band02_vol30",
         "band": 0.02,
         "vol_target": 0.3,
         "trend_on": false,
         "tqqq_weight": 0.0,
-        "realized_vol": 1.3736508729747383,
-        "sma200": 684.0692788696289,
+        "realized_vol": 1.224708000646793,
+        "sma200": 684.3342193603515,
         "rule": "Hold TQQQ only while the 200-day band is on. Size it to 30% / 20-day realized vol of TQQQ, capped at 100%. The rest is BIL. TQQQ before its listing is a daily-reset 3x QQQ with financing and the expense ratio."
       },
       "validated_reason": "did_not_clear_materiality_bar",
@@ -211,29 +211,29 @@
     "spy-rsi-boost": {
       "strategy": "spy-rsi-boost",
       "strategy_id": "spy-rsi-boost",
-      "date": "2026-12-04",
-      "as_of": "2026-12-03",
-      "signal_date": "2026-12-03",
+      "date": "2026-12-07",
+      "as_of": "2026-12-04",
+      "signal_date": "2026-12-04",
       "weights": {
         "SPY": 1.0
       },
       "levels": {
         "entry": "Wilder RSI(2) < 10 and SPY above its 200-day average",
         "entry_level": 10.0,
-        "entry_value": 90.57522732932512,
-        "exit": "RSI(2) > 70, or SPY close above its 5-day average (735.6660), or 10 sessions",
-        "exit_level": 735.6659912109375,
+        "entry_value": 13.126463015137318,
+        "exit": "RSI(2) > 70, or SPY close above its 5-day average (735.6180), or 10 sessions",
+        "exit_level": 735.6179931640625,
         "exit_rsi": 70.0,
         "stop": "none",
         "stop_level": null,
-        "reference_close": 739.1799926757812,
-        "rsi2": 90.57522732932512,
+        "reference_close": 728.0800170898438,
+        "rsi2": 13.126463015137318,
         "boost_on": false,
-        "sma200": 732.1758624267578,
+        "sma200": 732.4203857421875,
         "sessions_held": 0
       },
       "validated": false,
-      "generated_at": "2026-12-03T22:31:31Z",
+      "generated_at": "2026-12-05T22:12:00Z",
       "diagnostics": {
         "cell": "rsi10_f33_n10",
         "fill": "next_open",
@@ -241,7 +241,7 @@
         "max_hold": 10,
         "threshold": 10.0,
         "boost_on": false,
-        "rsi2": 90.57522732932512,
+        "rsi2": 13.126463015137318,
         "sessions_held": 0,
         "rule": "Hold SPY. After the close, if Wilder RSI(2) is below the threshold and SPY is above its 200-day average, move that fraction from SPY into UPRO at the next open. Return to SPY when RSI(2) is above 70, SPY closes above its 5-day average, or the hold expires. No stop. This daily signal is not the 12:50 PT check."
       },
@@ -261,31 +261,31 @@
     "btc-trend": {
       "strategy": "btc-trend",
       "strategy_id": "btc-trend",
-      "date": "2026-12-04",
-      "as_of": "2026-12-03",
-      "signal_date": "2026-12-03",
+      "date": "2026-12-07",
+      "as_of": "2026-12-04",
+      "signal_date": "2026-12-04",
       "weights": {
         "BIL": 1.0
       },
       "levels": {
         "entry": "BTC 10-day average above its 30-day average",
-        "entry_level": 69689.17266666667,
-        "entry_value": 59409.93000000001,
+        "entry_level": 68446.25899999999,
+        "entry_value": 57620.581999999995,
         "exit": "BTC 10-day average at or below its 30-day average",
-        "exit_level": 69689.17266666667,
+        "exit_level": 68446.25899999999,
         "stop": "no price stop; the alternative is BIL",
         "stop_level": null,
-        "reference_close": 54175.61
+        "reference_close": 45442.63
       },
       "validated": false,
-      "generated_at": "2026-12-03T22:31:31Z",
+      "generated_at": "2026-12-05T22:12:00Z",
       "diagnostics": {
         "cell": "sma10_030",
         "fast": 10,
         "slow": 30,
         "trend_on": false,
-        "sma_fast": 59409.93000000001,
-        "sma_slow": 69689.17266666667,
+        "sma_fast": 57620.581999999995,
+        "sma_slow": 68446.25899999999,
         "rule": "Hold BTC-USD when its 10-day average is above its 30-day average. Otherwise hold BIL. The decision is the NYSE close; fill the next NYSE open."
       },
       "validated_reason": "did_not_clear_materiality_bar",

@@ -43,6 +43,7 @@ from quantforge.strategies.turnofmonth import kept_turn_of_month
 from quantforge.strategies.tssleeve import ASSETS as TS_ASSETS, kept_ts_sleeve
 from quantforge.strategies.sleeveparity import kept_sleeve_parity
 from quantforge.strategies.eventday import kept_event_day
+from quantforge.strategies.consensus import has_kept_consensus, kept_consensus
 from quantforge.strategies.vixcap import kept_vix_cap
 from quantforge.strategies.diphold import (
     EXITS,
@@ -373,6 +374,26 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
     if cadence_trend is not None:
         trend_override = cadence_trend
         vote_info = None
+    consensus_info = None
+    if has_kept_consensus(HERE / "iterations.json"):
+        vote_frames = load_bars(YahooSource(), ["QQQ", "IWM", "RSP"], start="1990-01-01")
+        consensus_trend, consensus_info = kept_consensus(
+            HERE / "iterations.json",
+            {
+                "SPY": bundle["spy_close"],
+                "QQQ": vote_frames["QQQ"]["close"],
+                "IWM": vote_frames["IWM"]["close"],
+                "RSP": vote_frames["RSP"]["close"],
+            },
+            as_of=as_of,
+        )
+        if consensus_trend is not None and trend_override is not None:
+            raise RuntimeError(
+                "the iteration log kept both a multi-index consensus gate and another trend override"
+            )
+        if consensus_trend is not None:
+            trend_override = consensus_trend
+            vote_info = None
     idle_choice = kept_idle_choice(HERE / "iterations.json", as_of)
     idle_kwargs = {}
     if idle_choice is not None:
@@ -635,6 +656,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         **ts_kwargs,
         **parity_kwargs,
         **event_kwargs,
+        consensus_info=consensus_info,
     )
     allowed = set(ALLOWED_TREND_TICKERS)
     if idle_kwargs.get("idle_symbol"):
@@ -646,7 +668,9 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
     if ts_info is not None:
         allowed.update(TS_ASSETS)
     write_signal(payload, HERE / "signals.json", allowed_tickers=frozenset(allowed))
-    if event_info and not event_info.get("event_live", True):
+    if consensus_info and not consensus_info.get("consensus_live", True):
+        title = "Trend-core whose UPRO sleeve follows a multi-index 200-day vote"
+    elif event_info and not event_info.get("event_live", True):
         title = "Trend-core that moves the UPRO sleeve to a safer fund on scheduled macro days"
     elif vix_info and not vix_info.get("vix_cap_live", True):
         title = "Trend-core whose 2x dip is capped when VIX is high"

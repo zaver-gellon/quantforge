@@ -319,6 +319,7 @@ def build_trend_signal(
     vix_cap_info: dict | None = None,
     event_on: pd.Series | None = None,
     event_info: dict | None = None,
+    consensus_info: dict | None = None,
 ) -> dict:
     """Target weights for the next NYSE session after ``as_of``.
 
@@ -332,6 +333,8 @@ def build_trend_signal(
     the leveraged fund when the sleeve is on. A missing scale leaves it at 1.
     ``trend_override`` replaces the single-average state. It is used only when
     a walk-forward vote or confirmation rule cleared the materiality bar.
+    ``consensus_info`` records a kept vote of SPY, QQQ, IWM, and RSP. The
+    sleeve state is ``trend_override``. It does not change the weights by itself.
     ``confirm_info`` marks a kept N-day confirmation of the band. ``dd_info`` marks a scale
     that came from a kept trailing-peak stop.     ``idle_symbol`` is set only when
     a walk-forward diversifier cleared the materiality bar. While the equity
@@ -1023,6 +1026,8 @@ def build_trend_signal(
         payload["diagnostics"].update(reentry_info)
     if mom_info:
         payload["diagnostics"].update(mom_info)
+    if consensus_info:
+        payload["diagnostics"].update(consensus_info)
     if cadence_info:
         payload["diagnostics"].update(cadence_info)
         if cadence_info.get("cadence"):
