@@ -1,43 +1,43 @@
 {
   "strategy": "rotation",
   "strategy_id": "rotation",
-  "date": "2026-12-04",
-  "as_of": "2026-12-03",
-  "signal_date": "2026-12-03",
+  "date": "2026-12-07",
+  "as_of": "2026-12-04",
+  "signal_date": "2026-12-04",
   "weights": {
     "BIL": 1.0
   },
   "levels": {
     "entry": "week-ending close, top trailing 63-session return among TQQQ, TMF, and UGL, and only if it beats cash",
-    "entry_level": 0.010136371542911915,
+    "entry_level": 0.01015532882119663,
     "entry_value": {
-      "TQQQ": -0.25345299931708865,
-      "TMF": -0.07801766443838576,
-      "UGL": -0.3241521375921377,
-      "BIL": 0.010136371542911915
+      "TQQQ": -0.31621524617069097,
+      "TMF": -0.060988320795029805,
+      "UGL": -0.2955543164198591,
+      "BIL": 0.01015532882119663
     },
     "exit": "the next week-ending close, when the ranking is run again",
     "exit_level": null,
     "stop": "cash when the best risky sleeve does not beat the T-bill return over the same window",
-    "stop_level": 0.010136371542911915,
+    "stop_level": 0.01015532882119663,
     "reference_close": {
-      "TQQQ": 173.5154459673299,
-      "TMF": 69.40740466832473,
-      "UGL": 1147.081080548931
+      "TQQQ": 159.67787962748514,
+      "TMF": 70.94195415226683,
+      "UGL": 1174.112330241447
     }
   },
   "validated": false,
-  "generated_at": "2026-12-03T22:31:31Z",
+  "generated_at": "2026-12-05T22:12:00Z",
   "diagnostics": {
     "cell": "TQQQ_L63",
     "equity": "TQQQ",
     "lookback": 63,
     "pick": "BIL",
     "scores": {
-      "TQQQ": -0.25345299931708865,
-      "TMF": -0.07801766443838576,
-      "UGL": -0.3241521375921377,
-      "BIL": 0.010136371542911915
+      "TQQQ": -0.31621524617069097,
+      "TMF": -0.060988320795029805,
+      "UGL": -0.2955543164198591,
+      "BIL": 0.01015532882119663
     },
     "rule": "On the last NYSE session of the week, hold the sleeve with the highest 63-session total return among TQQQ, TMF, and UGL, if that return is above the compounded T-bill return. Otherwise hold BIL. Fill the next open. UGL is 2x gold."
   },

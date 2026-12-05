@@ -44,6 +44,7 @@ from quantforge.strategies.turnofmonth import kept_turn_of_month
 from quantforge.strategies.tssleeve import ASSETS as TS_ASSETS, kept_ts_sleeve
 from quantforge.strategies.sleeveparity import kept_sleeve_parity
 from quantforge.strategies.eventday import kept_event_day
+from quantforge.strategies.consensus import has_kept_consensus, kept_consensus
 from quantforge.strategies.vixcap import has_kept_vix_cap, kept_vix_cap
 
 
@@ -164,6 +165,28 @@ def _signals(args) -> int:
             raise DataError("the iteration log kept both an evaluation cadence and another trend override")
         if cadence_trend is not None:
             vote_trend, vote_info = cadence_trend, None
+        consensus_info = None
+        if has_kept_consensus(study / "iterations.json"):
+            vote_frames = load_bars(
+                get_source("yahoo"), ["QQQ", "IWM", "RSP"],
+                start=args.start, end=args.end, cache_dir=cache,
+            )
+            consensus_trend, consensus_info = kept_consensus(
+                study / "iterations.json",
+                {
+                    "SPY": close,
+                    "QQQ": vote_frames["QQQ"]["close"],
+                    "IWM": vote_frames["IWM"]["close"],
+                    "RSP": vote_frames["RSP"]["close"],
+                },
+                as_of=close.index[-1],
+            )
+            if consensus_trend is not None and vote_trend is not None:
+                raise DataError(
+                    "the iteration log kept both a multi-index consensus gate and another trend override"
+                )
+            if consensus_trend is not None:
+                vote_trend, vote_info = consensus_trend, None
         idle_choice = kept_idle_choice(study / "iterations.json", close.index[-1])
         idle_closes = {}
         if idle_choice is not None:
@@ -450,6 +473,7 @@ def _signals(args) -> int:
             **ts_kwargs,
             **parity_kwargs,
             **event_kwargs,
+            consensus_info=consensus_info,
         )
         dest = Path(args.out) if args.out else study / "signals.json"
         allowed = ALLOWED_TREND_TICKERS

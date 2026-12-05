@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-07",
   "weights": {
     "SPY": 0.5,
     "BIL": 0.5
   },
   "strategy": "trend_core",
   "strategy_name": "core50_slv50_L3_sma200_band2_daily_quarterly",
-  "generated_at": "2026-12-03T22:31:31Z",
-  "signal_date": "2026-12-03",
+  "generated_at": "2026-12-05T22:12:00Z",
+  "signal_date": "2026-12-04",
   "trade": false,
   "trade_reason": "none",
   "rebalance_mix": false,
@@ -18,8 +18,8 @@
     "sleeve_on": false,
     "dip_on": false,
     "dip_rule": "3_down_closes",
-    "reference_close": 739.1799926757812,
-    "sma": 732.1758624267578,
+    "reference_close": 728.0800170898438,
+    "sma": 732.4203869628906,
     "sma_window": 200,
     "band": 0.02,
     "freq": "daily",
@@ -30,16 +30,16 @@
     "leverage": 3
   },
   "strategy_id": "trend-core",
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "levels": {
-    "entry": "SPY close above 746.8194",
-    "entry_level": 746.819379675293,
-    "entry_value": 739.1799926757812,
-    "exit": "SPY close below 717.5323",
-    "exit_level": 717.5323451782226,
+    "entry": "SPY close above 747.0688",
+    "entry_level": 747.0687947021484,
+    "entry_value": 728.0800170898438,
+    "exit": "SPY close below 717.7720",
+    "exit_level": 717.7719792236328,
     "stop": "no trailing stop; the SPY half switches to SSO after three down closes",
     "stop_level": null,
-    "reference_close": 739.1799926757812
+    "reference_close": 728.0800170898438
   },
   "validated": true,
   "validated_reason": "approved_live_book",
