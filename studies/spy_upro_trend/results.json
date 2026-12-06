@@ -24467,6 +24467,699 @@
         "rebalance_mix": false,
         "trade_reason": "none"
       }
+    },
+    {
+      "id": "2026-12-06-sleeve-rs",
+      "date": "2026-12-06",
+      "title": "Relative-strength rotation of the leveraged sleeve between UPRO and TQQQ",
+      "hypothesis": "The live sleeve is UPRO while SPY is inside its 200-day 2% band. Nasdaq-100's relative strength versus the S&P 500 persists for quarters at a time (Asness, Moskowitz, and Pedersen 2013; Faber 2010). The 2026-11-13 rotation family is a separate weekly account that ranks UPRO or TQQQ against TMF and UGL and replaces the book. The qqq_trend trials replace SPY, SSO, and UPRO with QQQ, QLD, and TQQQ for the whole account. Neither one keeps this book's SPY trend gate, three-down dip, and quarterly mix, and then chooses only the leveraged sleeve between UPRO and a matched-leverage Nasdaq fund. The ledger has no such sleeve rotation, so this is the test. The score at the close is the trailing total return of a synthetic 3x Nasdaq-100 fund minus the trailing total return of a synthetic 3x S&P 500 fund. Lookbacks are 63, 126, and 252 sessions. The sleeve switches to the Nasdaq fund only when that gap exceeds a margin, and switches back to UPRO only when the gap is below the negative margin. Margins are 0, 5, and 10 percentage points. Inside the margin the previous fund is kept. Before either window exists the fund is UPRO. QLD is not a cell: a 2x sleeve would cut exposure on days the ranking still prefers the S&P fund, which is a leverage change rather than a relative-strength choice. Both funds are the repo's daily-reset model, expense ratio 0.91% for UPRO and 0.84% for TQQQ, financing 40 bps over the lagged T-bill, for the whole sample, including after the ETFs list, so the score and the holding do not change definition at inception. The listed TQQQ overlap is a check and is not a trial. The trend gate is unchanged, so a session with the band off holds T-bills in the sleeve either way. A switch while the band is on sells one fund and buys the other at the next open and pays 5 bps one-way on each leg. Cash pays no spread. The plain UPRO sleeve is already counted. Its name sorts first, so a tie keeps it. Both axes were fixed before this sample was scored. One step on one axis is a neighbor. The stitched path is kept only when it clears the materiality bar.",
+      "status": "tested",
+      "kept": false,
+      "overlay": "sleeve_rs",
+      "decision": "rejected",
+      "decision_note": "Refreshed lead out-of-sample 2006-01-03 to 2026-12-04 (5264 sessions): CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-04 (8521 sessions). SSO ends 2026-12-04, UPRO ends 2026-12-04, ^IRX ends 2026-12-04, ^VIX ends 2026-12-04, ^VIX3M ends 2026-12-04, GLD ends 2026-12-04, IEF ends 2026-12-04, TLT ends 2026-12-04, DBC ends 2026-12-04, QQQ ends 2026-12-04, TQQQ ends 2026-12-04. That is the Friday 2026-12-04 close. The next NYSE session is 2026-12-07. Friday 2026-12-04 is an NYSE session. Saturday 2026-12-05 and Sunday 2026-12-06 are not NYSE sessions. The 2026-12-04 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book matches the prior row. On these prices, the lead book cut at the prior end 2026-12-04 (5264 sessions) has CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260, against the stored row CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-05-index-consensus`. That row is the live trend-core book. The multi-index consensus gate tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.596241 -> 0.622776 (delta 0.026536), CAGR 0.150026 -> 0.169891 (delta 0.019865), max drawdown -0.468260 -> -0.456835 (delta 0.011425). Last walk-forward pick: zrs_L063_m05. Out-of-sample turnover per year 13.19 -> 14.47. Out-of-sample sessions the live sleeve is on: 4146. Out-of-sample sessions a frozen rule would hold TQQQ while that sleeve is on: {'zrs_L063_m00': {'lookback': 63, 'margin': 0.0, 'oos_sessions_tqqq': 2674, 'oos_sessions_upro_while_live_on': 1472, 'oos_sessions_signal_while_live_off': 524}, 'zrs_L063_m05': {'lookback': 63, 'margin': 0.05, 'oos_sessions_tqqq': 2809, 'oos_sessions_upro_while_live_on': 1337, 'oos_sessions_signal_while_live_off': 545}, 'zrs_L063_m10': {'lookback': 63, 'margin': 0.1, 'oos_sessions_tqqq': 2861, 'oos_sessions_upro_while_live_on': 1285, 'oos_sessions_signal_while_live_off': 563}, 'zrs_L126_m00': {'lookback': 126, 'margin': 0.0, 'oos_sessions_tqqq': 2888, 'oos_sessions_upro_while_live_on': 1258, 'oos_sessions_signal_while_live_off': 532}, 'zrs_L126_m05': {'lookback': 126, 'margin': 0.05, 'oos_sessions_tqqq': 2972, 'oos_sessions_upro_while_live_on': 1174, 'oos_sessions_signal_while_live_off': 528}, 'zrs_L126_m10': {'lookback': 126, 'margin': 0.1, 'oos_sessions_tqqq': 3102, 'oos_sessions_upro_while_live_on': 1044, 'oos_sessions_signal_while_live_off': 667}, 'zrs_L252_m00': {'lookback': 252, 'margin': 0.0, 'oos_sessions_tqqq': 2868, 'oos_sessions_upro_while_live_on': 1278, 'oos_sessions_signal_while_live_off': 716}, 'zrs_L252_m05': {'lookback': 252, 'margin': 0.05, 'oos_sessions_tqqq': 2913, 'oos_sessions_upro_while_live_on': 1233, 'oos_sessions_signal_while_live_off': 717}, 'zrs_L252_m10': {'lookback': 252, 'margin': 0.1, 'oos_sessions_tqqq': 2831, 'oos_sessions_upro_while_live_on': 1315, 'oos_sessions_signal_while_live_off': 810}}. Synthetic TQQQ close is first finite on 1999-03-10. Listed TQQQ overlap: {'n_days': 4229, 'years': 16.78174603174603, 'start': '2010-02-12', 'end': '2026-12-04', 'actual_cagr': 0.38646762037066296, 'synthetic_cagr': 0.3916433207679413, 'daily_corr': 0.9989542283357005, 'tracking_error': 0.029727650293313885, 'cagr_gap': 0.005175700397278327}. At the 2026-12-04 close the fund choice (True means TQQQ) is {'zrs_L063_m00': False, 'zrs_L063_m05': False, 'zrs_L063_m10': False, 'zrs_L126_m00': False, 'zrs_L126_m05': False, 'zrs_L126_m10': False, 'zrs_L252_m00': False, 'zrs_L252_m05': False, 'zrs_L252_m10': False}. The live trend gate is off. The stitched relative-strength sleeve does not clear the materiality bar. The live book stays the plain trend core. SPY close 728.0800 versus the 200-day average 732.4204 (-0.59% versus the average), inside the 2% band. Previous signal 2026-12-07 (close 2026-12-04): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-07 (close 2026-12-04): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.",
+      "data": {
+        "spy_fund": "UPRO",
+        "nasdaq_fund": "TQQQ",
+        "lookbacks": [
+          63,
+          126,
+          252
+        ],
+        "margins": [
+          0.0,
+          0.05,
+          0.1
+        ],
+        "live_cell": "rs_off",
+        "price_sample_end": "2026-12-04",
+        "spy_close_end": "2026-12-04",
+        "expected_close": "2026-12-04",
+        "research_day": "2026-12-06",
+        "coverage": [
+          {
+            "symbol": "SPY",
+            "start": "1993-01-29",
+            "end": "2026-12-04",
+            "n_obs": 8521
+          },
+          {
+            "symbol": "SSO",
+            "start": "2006-06-21",
+            "end": "2026-12-04",
+            "n_obs": 5147
+          },
+          {
+            "symbol": "UPRO",
+            "start": "2009-06-25",
+            "end": "2026-12-04",
+            "n_obs": 4389
+          },
+          {
+            "symbol": "^IRX",
+            "start": "1990-01-02",
+            "end": "2026-12-04",
+            "n_obs": 9269
+          },
+          {
+            "symbol": "^VIX",
+            "start": "1990-01-02",
+            "end": "2026-12-04",
+            "n_obs": 9303
+          },
+          {
+            "symbol": "^VIX3M",
+            "start": "2006-07-17",
+            "end": "2026-12-04",
+            "n_obs": 5130
+          },
+          {
+            "symbol": "GLD",
+            "start": "2004-11-18",
+            "end": "2026-12-04",
+            "n_obs": 5546
+          },
+          {
+            "symbol": "IEF",
+            "start": "2002-07-30",
+            "end": "2026-12-04",
+            "n_obs": 6128
+          },
+          {
+            "symbol": "TLT",
+            "start": "2002-07-30",
+            "end": "2026-12-04",
+            "n_obs": 6128
+          },
+          {
+            "symbol": "DBC",
+            "start": "2006-02-06",
+            "end": "2026-12-04",
+            "n_obs": 5241
+          },
+          {
+            "symbol": "QQQ",
+            "start": "1999-03-10",
+            "end": "2026-12-04",
+            "n_obs": 6979
+          },
+          {
+            "symbol": "TQQQ",
+            "start": "2010-02-11",
+            "end": "2026-12-04",
+            "n_obs": 4230
+          }
+        ],
+        "tqqq_first_finite": "1999-03-10",
+        "tqqq_overlap": {
+          "n_days": 4229,
+          "years": 16.78174603174603,
+          "start": "2010-02-12",
+          "end": "2026-12-04",
+          "actual_cagr": 0.38646762037066296,
+          "synthetic_cagr": 0.3916433207679413,
+          "daily_corr": 0.9989542283357005,
+          "tracking_error": 0.029727650293313885,
+          "cagr_gap": 0.005175700397278327
+        },
+        "choice_at_close": {
+          "zrs_L063_m00": false,
+          "zrs_L063_m05": false,
+          "zrs_L063_m10": false,
+          "zrs_L126_m00": false,
+          "zrs_L126_m05": false,
+          "zrs_L126_m10": false,
+          "zrs_L252_m00": false,
+          "zrs_L252_m05": false,
+          "zrs_L252_m10": false
+        },
+        "trend_on_at_close": false,
+        "bound_stats": {
+          "zrs_L063_m00": {
+            "lookback": 63,
+            "margin": 0.0,
+            "oos_sessions_tqqq": 2674,
+            "oos_sessions_upro_while_live_on": 1472,
+            "oos_sessions_signal_while_live_off": 524
+          },
+          "zrs_L063_m05": {
+            "lookback": 63,
+            "margin": 0.05,
+            "oos_sessions_tqqq": 2809,
+            "oos_sessions_upro_while_live_on": 1337,
+            "oos_sessions_signal_while_live_off": 545
+          },
+          "zrs_L063_m10": {
+            "lookback": 63,
+            "margin": 0.1,
+            "oos_sessions_tqqq": 2861,
+            "oos_sessions_upro_while_live_on": 1285,
+            "oos_sessions_signal_while_live_off": 563
+          },
+          "zrs_L126_m00": {
+            "lookback": 126,
+            "margin": 0.0,
+            "oos_sessions_tqqq": 2888,
+            "oos_sessions_upro_while_live_on": 1258,
+            "oos_sessions_signal_while_live_off": 532
+          },
+          "zrs_L126_m05": {
+            "lookback": 126,
+            "margin": 0.05,
+            "oos_sessions_tqqq": 2972,
+            "oos_sessions_upro_while_live_on": 1174,
+            "oos_sessions_signal_while_live_off": 528
+          },
+          "zrs_L126_m10": {
+            "lookback": 126,
+            "margin": 0.1,
+            "oos_sessions_tqqq": 3102,
+            "oos_sessions_upro_while_live_on": 1044,
+            "oos_sessions_signal_while_live_off": 667
+          },
+          "zrs_L252_m00": {
+            "lookback": 252,
+            "margin": 0.0,
+            "oos_sessions_tqqq": 2868,
+            "oos_sessions_upro_while_live_on": 1278,
+            "oos_sessions_signal_while_live_off": 716
+          },
+          "zrs_L252_m05": {
+            "lookback": 252,
+            "margin": 0.05,
+            "oos_sessions_tqqq": 2913,
+            "oos_sessions_upro_while_live_on": 1233,
+            "oos_sessions_signal_while_live_off": 717
+          },
+          "zrs_L252_m10": {
+            "lookback": 252,
+            "margin": 0.1,
+            "oos_sessions_tqqq": 2831,
+            "oos_sessions_upro_while_live_on": 1315,
+            "oos_sessions_signal_while_live_off": 810
+          }
+        },
+        "lead_oos_before_judgment": {
+          "cagr": 0.15002605665945867,
+          "sharpe": 0.5962406377126309,
+          "max_drawdown": -0.4682598343659181,
+          "n_days": 5264,
+          "start": "2006-01-03",
+          "end": "2026-12-04"
+        },
+        "oos_turnover_per_year": {
+          "current": 13.1871159940612,
+          "candidate": 14.474244766344862
+        }
+      },
+      "variants": [
+        {
+          "name": "rs_off",
+          "counts_for_deflation": false,
+          "lookback": null,
+          "margin": null,
+          "cagr": 0.12328267484552757,
+          "sharpe": 0.5016203976993885,
+          "max_drawdown": -0.46825983436591867,
+          "turnover_per_year": 13.629454013372019,
+          "dsr": null,
+          "years_selected": 0,
+          "oos_sessions_tqqq": null,
+          "note": "The current book. Already counted as dip_3_down_closes."
+        },
+        {
+          "name": "zrs_L063_m00",
+          "counts_for_deflation": true,
+          "lookback": 63,
+          "margin": 0.0,
+          "cagr": 0.131554717935648,
+          "sharpe": 0.4989099622713982,
+          "max_drawdown": -0.5800551186232018,
+          "turnover_per_year": 18.77045988257853,
+          "dsr": 0.5860130176001158,
+          "years_selected": 0,
+          "oos_sessions_tqqq": 2674,
+          "note": null
+        },
+        {
+          "name": "zrs_L063_m05",
+          "counts_for_deflation": true,
+          "lookback": 63,
+          "margin": 0.05,
+          "cagr": 0.13871519763496698,
+          "sharpe": 0.5184269865069104,
+          "max_drawdown": -0.5757893208891317,
+          "turnover_per_year": 14.97409388019155,
+          "dsr": 0.6245651895096532,
+          "years_selected": 21,
+          "oos_sessions_tqqq": 2809,
+          "note": null
+        },
+        {
+          "name": "zrs_L063_m10",
+          "counts_for_deflation": true,
+          "lookback": 63,
+          "margin": 0.1,
+          "cagr": 0.13261455387832655,
+          "sharpe": 0.49937302113222126,
+          "max_drawdown": -0.5941333724055515,
+          "turnover_per_year": 14.511819575113147,
+          "dsr": 0.5869577372879078,
+          "years_selected": 0,
+          "oos_sessions_tqqq": 2861,
+          "note": null
+        },
+        {
+          "name": "zrs_L126_m00",
+          "counts_for_deflation": true,
+          "lookback": 126,
+          "margin": 0.0,
+          "cagr": 0.1284465223002884,
+          "sharpe": 0.4862529469649559,
+          "max_drawdown": -0.6448289626142842,
+          "turnover_per_year": 16.92739946900305,
+          "dsr": 0.560546676129251,
+          "years_selected": 0,
+          "oos_sessions_tqqq": 2888,
+          "note": null
+        },
+        {
+          "name": "zrs_L126_m05",
+          "counts_for_deflation": true,
+          "lookback": 126,
+          "margin": 0.05,
+          "cagr": 0.13014784237972266,
+          "sharpe": 0.49050385037503086,
+          "max_drawdown": -0.6427060583526673,
+          "turnover_per_year": 14.585791739907128,
+          "dsr": 0.5691539429787518,
+          "years_selected": 0,
+          "oos_sessions_tqqq": 2972,
+          "note": null
+        },
+        {
+          "name": "zrs_L126_m10",
+          "counts_for_deflation": true,
+          "lookback": 126,
+          "margin": 0.1,
+          "cagr": 0.12914960855449076,
+          "sharpe": 0.4868602630393746,
+          "max_drawdown": -0.6512299736653964,
+          "turnover_per_year": 14.25202597606637,
+          "dsr": 0.5617664492783946,
+          "years_selected": 0,
+          "oos_sessions_tqqq": 3102,
+          "note": null
+        },
+        {
+          "name": "zrs_L252_m00",
+          "counts_for_deflation": true,
+          "lookback": 252,
+          "margin": 0.0,
+          "cagr": 0.11254832291110528,
+          "sharpe": 0.43961145122194056,
+          "max_drawdown": -0.6424376801165778,
+          "turnover_per_year": 16.623662755996524,
+          "dsr": 0.46510981466866363,
+          "years_selected": 0,
+          "oos_sessions_tqqq": 2868,
+          "note": null
+        },
+        {
+          "name": "zrs_L252_m05",
+          "counts_for_deflation": true,
+          "lookback": 252,
+          "margin": 0.05,
+          "cagr": 0.11437901748812851,
+          "sharpe": 0.44473089908209645,
+          "max_drawdown": -0.6424376801165778,
+          "turnover_per_year": 14.787381551213834,
+          "dsr": 0.4755880758302631,
+          "years_selected": 0,
+          "oos_sessions_tqqq": 2913,
+          "note": null
+        },
+        {
+          "name": "zrs_L252_m10",
+          "counts_for_deflation": true,
+          "lookback": 252,
+          "margin": 0.1,
+          "cagr": 0.11442242673185987,
+          "sharpe": 0.4448957108505176,
+          "max_drawdown": -0.6424376801165778,
+          "turnover_per_year": 14.255943115005698,
+          "dsr": 0.47592800706928884,
+          "years_selected": 0,
+          "oos_sessions_tqqq": 2831,
+          "note": null
+        }
+      ],
+      "walk_forward_picks": [
+        [
+          "2006-01-03",
+          "zrs_L063_m05"
+        ],
+        [
+          "2007-01-03",
+          "zrs_L063_m05"
+        ],
+        [
+          "2008-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2009-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2010-01-04",
+          "zrs_L063_m05"
+        ],
+        [
+          "2011-01-03",
+          "zrs_L063_m05"
+        ],
+        [
+          "2012-01-03",
+          "zrs_L063_m05"
+        ],
+        [
+          "2013-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2014-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2015-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2016-01-04",
+          "zrs_L063_m05"
+        ],
+        [
+          "2017-01-03",
+          "zrs_L063_m05"
+        ],
+        [
+          "2018-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2019-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2020-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2021-01-04",
+          "zrs_L063_m05"
+        ],
+        [
+          "2022-01-03",
+          "zrs_L063_m05"
+        ],
+        [
+          "2023-01-03",
+          "zrs_L063_m05"
+        ],
+        [
+          "2024-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2025-01-02",
+          "zrs_L063_m05"
+        ],
+        [
+          "2026-01-02",
+          "zrs_L063_m05"
+        ]
+      ],
+      "oos_window": {
+        "start": "2006-01-03",
+        "end": "2026-12-04",
+        "n_days": 5264
+      },
+      "oos": {
+        "current": {
+          "cagr": 0.15002605665945867,
+          "vol": 0.26511159901808523,
+          "sharpe": 0.5962406377126309,
+          "sharpe_per_period": 0.03756319783901459,
+          "max_drawdown": -0.4682598343659181,
+          "n_days": 5264,
+          "start": "2006-01-03",
+          "end": "2026-12-04"
+        },
+        "candidate": {
+          "cagr": 0.16989061119405746,
+          "vol": 0.2948939709333547,
+          "sharpe": 0.6227761818047274,
+          "sharpe_per_period": 0.03923493879300458,
+          "max_drawdown": -0.45683478057384175,
+          "n_days": 5264,
+          "start": "2006-01-03",
+          "end": "2026-12-04"
+        }
+      },
+      "lead_oos": {
+        "before": {
+          "cagr": 0.15002605665945867,
+          "vol": 0.26511159901808523,
+          "sharpe": 0.5962406377126309,
+          "sharpe_per_period": 0.03756319783901459,
+          "max_drawdown": -0.4682598343659181,
+          "n_days": 5264,
+          "start": "2006-01-03",
+          "end": "2026-12-04"
+        },
+        "after": {
+          "cagr": 0.15002605665945867,
+          "vol": 0.26511159901808523,
+          "sharpe": 0.5962406377126309,
+          "sharpe_per_period": 0.03756319783901459,
+          "max_drawdown": -0.4682598343659181,
+          "n_days": 5264,
+          "start": "2006-01-03",
+          "end": "2026-12-04"
+        }
+      },
+      "lead_refresh": {
+        "prior_id": "2026-12-05-index-consensus",
+        "prior": {
+          "cagr": 0.15002603103740975,
+          "vol": 0.26511157546954195,
+          "sharpe": 0.5962405932127585,
+          "sharpe_per_period": 0.03756319503551982,
+          "max_drawdown": -0.46826135586222173,
+          "n_days": 5264,
+          "start": "2006-01-03",
+          "end": "2026-12-04"
+        },
+        "refreshed": {
+          "cagr": 0.15002605665945867,
+          "vol": 0.26511159901808523,
+          "sharpe": 0.5962406377126309,
+          "sharpe_per_period": 0.03756319783901459,
+          "max_drawdown": -0.4682598343659181,
+          "n_days": 5264,
+          "start": "2006-01-03",
+          "end": "2026-12-04"
+        },
+        "cagr_delta": 2.5622048926976504e-08,
+        "sharpe_delta": 4.4499872453585e-08,
+        "max_drawdown_delta": 1.5214963036136453e-06,
+        "display_unchanged": true,
+        "prior_cut_matches": true,
+        "through_prior_end": {
+          "cagr": 0.15002605665945867,
+          "sharpe": 0.5962406377126309,
+          "max_drawdown": -0.4682598343659181,
+          "n_days": 5264,
+          "start": "2006-01-03",
+          "end": "2026-12-04"
+        },
+        "note": "After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-04 (8521 sessions). SSO ends 2026-12-04, UPRO ends 2026-12-04, ^IRX ends 2026-12-04, ^VIX ends 2026-12-04, ^VIX3M ends 2026-12-04, GLD ends 2026-12-04, IEF ends 2026-12-04, TLT ends 2026-12-04, DBC ends 2026-12-04, QQQ ends 2026-12-04, TQQQ ends 2026-12-04. That is the Friday 2026-12-04 close. The next NYSE session is 2026-12-07. Friday 2026-12-04 is an NYSE session. Saturday 2026-12-05 and Sunday 2026-12-06 are not NYSE sessions. The 2026-12-04 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book matches the prior row. On these prices, the lead book cut at the prior end 2026-12-04 (5264 sessions) has CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260, against the stored row CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-05-index-consensus`. That row is the live trend-core book. The multi-index consensus gate tested that day was rejected."
+      },
+      "materiality": {
+        "pass": false,
+        "bar": {
+          "sharpe_improvement": 0.05,
+          "drawdown_improvement": 0.03,
+          "cagr_slack": 0.005,
+          "improvement_dsr_min": 0.75,
+          "neighbor_sharpe_tol": 0.05,
+          "neighbor_drawdown_tol": 0.03
+        },
+        "checks": [
+          {
+            "name": "a Sharpe +0.05",
+            "pass": false,
+            "detail": "Sharpe 0.596241 -> 0.622776 (delta 0.026536; need >= 0.05)."
+          },
+          {
+            "name": "a drawdown +3pp and CAGR within 0.5pp",
+            "pass": false,
+            "detail": "Max drawdown -0.468260 -> -0.456835 (delta 0.011425; need >= 0.03). CAGR 0.150026 -> 0.169891 (delta 0.019865; floor -0.0050)."
+          },
+          {
+            "name": "a overall",
+            "pass": false,
+            "detail": "Either the Sharpe clause or the drawdown clause is enough."
+          },
+          {
+            "name": "b deflated Sharpe of the improvement >= 0.75",
+            "pass": false,
+            "detail": "Improvement Sharpe 0.297265, deflated Sharpe 0.234973 (need >= 0.75). Trials 601, daily-Sharpe dispersion 0.009258, daily multiple-testing benchmark 0.028767."
+          },
+          {
+            "name": "b still helps with the best improvement year removed",
+            "pass": false,
+            "detail": "Removed 2023 (summed daily improvement 0.224750). Remaining Sharpe delta -0.003047, CAGR delta 0.008606, max-drawdown delta 0.011425."
+          },
+          {
+            "name": "b overall",
+            "pass": false,
+            "detail": "The deflated-Sharpe cutoff and the best-year check both have to pass."
+          },
+          {
+            "name": "c neighboring parameters",
+            "pass": true,
+            "detail": "All 3 neighbors are within 0.05 Sharpe and 3% drawdown of the selected cell."
+          }
+        ],
+        "oos": {
+          "current": {
+            "cagr": 0.15002605665945867,
+            "vol": 0.26511159901808523,
+            "sharpe": 0.5962406377126309,
+            "sharpe_per_period": 0.03756319783901459,
+            "max_drawdown": -0.4682598343659181,
+            "n_days": 5264,
+            "start": "2006-01-03",
+            "end": "2026-12-04"
+          },
+          "candidate": {
+            "cagr": 0.16989061119405746,
+            "vol": 0.2948939709333547,
+            "sharpe": 0.6227761818047274,
+            "sharpe_per_period": 0.03923493879300458,
+            "max_drawdown": -0.45683478057384175,
+            "n_days": 5264,
+            "start": "2006-01-03",
+            "end": "2026-12-04"
+          }
+        },
+        "criterion_a": {
+          "sharpe_delta": 0.026535544092096464,
+          "cagr_delta": 0.01986455453459879,
+          "max_drawdown_delta": 0.011425053792076367,
+          "sharpe_pass": false,
+          "drawdown_pass": false,
+          "pass": false
+        },
+        "criterion_b": {
+          "pass": false,
+          "dsr_pass": false,
+          "still_helps": false,
+          "improvement_sharpe": 0.2972647308041618,
+          "improvement_sharpe_per_period": 0.01872769681817613,
+          "improvement_dsr": 0.23497295146598113,
+          "sr0_daily": 0.02876743350436352,
+          "n_trials": 601,
+          "sharpe_dispersion_daily": 0.009257675932637877,
+          "best_year": 2023,
+          "best_year_improvement_sum": 0.22474970877690303,
+          "without_best_year": {
+            "sharpe_delta": -0.0030468104823306863,
+            "cagr_delta": 0.008605564320382397,
+            "max_drawdown_delta": 0.011425053792076367,
+            "sharpe_pass": false,
+            "drawdown_pass": false,
+            "pass": false
+          }
+        },
+        "criterion_c": {
+          "pass": true,
+          "detail": "All 3 neighbors are within 0.05 Sharpe and 3% drawdown of the selected cell.",
+          "cell": {
+            "cagr": 0.16989061119405746,
+            "vol": 0.2948939709333547,
+            "sharpe": 0.6227761818047274,
+            "sharpe_per_period": 0.03923493879300458,
+            "max_drawdown": -0.45683478057384175,
+            "n_days": 5264,
+            "start": "2006-01-03",
+            "end": "2026-12-04"
+          },
+          "neighbors": [
+            {
+              "name": "zrs_L063_m00",
+              "similar": true,
+              "cagr": 0.16559014569673258,
+              "sharpe": 0.6128950187530324,
+              "max_drawdown": -0.45683478057384197,
+              "sharpe_gap": 0.009881163051694952,
+              "max_drawdown_gap": 2.220446049250313e-16
+            },
+            {
+              "name": "zrs_L063_m10",
+              "similar": true,
+              "cagr": 0.17146259666220387,
+              "sharpe": 0.6249497866835111,
+              "max_drawdown": -0.45683478057384386,
+              "sharpe_gap": 0.002173604878783708,
+              "max_drawdown_gap": 2.1094237467877974e-15
+            },
+            {
+              "name": "zrs_L126_m05",
+              "similar": true,
+              "cagr": 0.17378082130341,
+              "sharpe": 0.6330448654344274,
+              "max_drawdown": -0.4568347805738411,
+              "sharpe_gap": 0.010268683629700015,
+              "max_drawdown_gap": 6.661338147750939e-16
+            }
+          ]
+        }
+      },
+      "n_trials": 601,
+      "sharpe_dispersion_daily": 0.009257675932637877,
+      "last_pick": "zrs_L063_m05",
+      "previous_signal": {
+        "date": "2026-12-07",
+        "weights": {
+          "SPY": 0.5,
+          "BIL": 0.5
+        },
+        "trend_on": false,
+        "dip_on": false,
+        "signal_date": "2026-12-04"
+      },
+      "signal": {
+        "date": "2026-12-07",
+        "signal_date": "2026-12-04",
+        "weights": {
+          "SPY": 0.5,
+          "BIL": 0.5
+        },
+        "trend_on": false,
+        "dip_on": false,
+        "dip_rule": "3_down_closes",
+        "rs_rule": null,
+        "rs_on": null,
+        "rs_nasdaq": null,
+        "sleeve_symbol": "UPRO",
+        "reference_close": 728.0800170898438,
+        "sma": 732.4203869628906,
+        "rebalance_mix": false,
+        "trade_reason": "none"
+      }
     }
   ]
 }
