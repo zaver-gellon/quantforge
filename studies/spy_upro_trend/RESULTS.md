@@ -3344,3 +3344,94 @@ Frozen-parameter neighbors of the last walk-forward pick, same out-of-sample win
 Decision: rejected.
 
 Refreshed lead out-of-sample 2006-01-03 to 2026-12-04 (5264 sessions): CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468261. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-04 (8521 sessions). SSO ends 2026-12-04, UPRO ends 2026-12-04, ^IRX ends 2026-12-04, ^VIX ends 2026-12-04, ^VIX3M ends 2026-12-04, GLD ends 2026-12-04, IEF ends 2026-12-04, TLT ends 2026-12-04, DBC ends 2026-12-04, QQQ ends 2026-12-04, IWM ends 2026-12-04, RSP ends 2026-12-04. That is the Friday 2026-12-04 close. The next NYSE session is 2026-12-07. Friday 2026-12-04 is an NYSE session. Saturday 2026-12-05 is not an NYSE session. The 2026-12-04 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-12-03 (5263 sessions) has CAGR 0.150501, Sharpe 0.597794, max drawdown -0.468261, against the stored row CAGR 0.150501, Sharpe 0.597794, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-03-event-day`. That row is the live trend-core book. The FOMC and CPI event-day filter tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.596241 -> 0.626421 (delta 0.030180), CAGR 0.150026 -> 0.152245 (delta 0.002219), max drawdown -0.468261 -> -0.432520 (delta 0.035741). Last walk-forward pick: zcx_k3_b02. Out-of-sample turnover per year 13.19 -> 13.22. Out-of-sample sessions the live sleeve is on: 4146. Out-of-sample sessions a frozen vote disagrees with that sleeve: {'zcx_k3_b00': {'quorum': 3, 'quorum_rule': 'majority', 'band': 0.0, 'oos_sessions_sleeve_on': 3922, 'oos_sessions_off_while_live_on': 299, 'oos_sessions_on_while_live_off': 75}, 'zcx_k3_b02': {'quorum': 3, 'quorum_rule': 'majority', 'band': 0.02, 'oos_sessions_sleeve_on': 3872, 'oos_sessions_off_while_live_on': 307, 'oos_sessions_on_while_live_off': 33}, 'zcx_k3_b04': {'quorum': 3, 'quorum_rule': 'majority', 'band': 0.04, 'oos_sessions_sleeve_on': 3794, 'oos_sessions_off_while_live_on': 400, 'oos_sessions_on_while_live_off': 48}, 'zcx_k4_b00': {'quorum': 4, 'quorum_rule': 'unanimity', 'band': 0.0, 'oos_sessions_sleeve_on': 3487, 'oos_sessions_off_while_live_on': 682, 'oos_sessions_on_while_live_off': 23}, 'zcx_k4_b02': {'quorum': 4, 'quorum_rule': 'unanimity', 'band': 0.02, 'oos_sessions_sleeve_on': 3442, 'oos_sessions_off_while_live_on': 704, 'oos_sessions_on_while_live_off': 0}, 'zcx_k4_b04': {'quorum': 4, 'quorum_rule': 'unanimity', 'band': 0.04, 'oos_sessions_sleeve_on': 3384, 'oos_sessions_off_while_live_on': 773, 'oos_sessions_on_while_live_off': 11}}. First date each 200-day average exists: SPY average from 1993-11-11, QQQ average from 1999-12-21, IWM average from 2001-03-13, RSP average from 2004-02-13. The stitched multi-index vote does not clear the materiality bar. The live book stays the plain trend core. SPY close 728.0800 versus the 200-day average 732.4204 (-0.59% versus the average), inside the 2% band. At the 2026-12-04 close, 200-day 2% votes: SPY off, QQQ off, IWM off, RSP on. 1 of 4 on, so a majority is off and unanimity is off. Previous signal 2026-12-04 (close 2026-12-03): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-07 (close 2026-12-04): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.
+
+### 2026-12-06 — Relative-strength rotation of the leveraged sleeve between UPRO and TQQQ
+
+The live sleeve is UPRO while SPY is inside its 200-day 2% band. Nasdaq-100's relative strength versus the S&P 500 persists for quarters at a time (Asness, Moskowitz, and Pedersen 2013; Faber 2010). The 2026-11-13 rotation family is a separate weekly account that ranks UPRO or TQQQ against TMF and UGL and replaces the book. The qqq_trend trials replace SPY, SSO, and UPRO with QQQ, QLD, and TQQQ for the whole account. Neither one keeps this book's SPY trend gate, three-down dip, and quarterly mix, and then chooses only the leveraged sleeve between UPRO and a matched-leverage Nasdaq fund. The ledger has no such sleeve rotation, so this is the test. The score at the close is the trailing total return of a synthetic 3x Nasdaq-100 fund minus the trailing total return of a synthetic 3x S&P 500 fund. Lookbacks are 63, 126, and 252 sessions. The sleeve switches to the Nasdaq fund only when that gap exceeds a margin, and switches back to UPRO only when the gap is below the negative margin. Margins are 0, 5, and 10 percentage points. Inside the margin the previous fund is kept. Before either window exists the fund is UPRO. QLD is not a cell: a 2x sleeve would cut exposure on days the ranking still prefers the S&P fund, which is a leverage change rather than a relative-strength choice. Both funds are the repo's daily-reset model, expense ratio 0.91% for UPRO and 0.84% for TQQQ, financing 40 bps over the lagged T-bill, for the whole sample, including after the ETFs list, so the score and the holding do not change definition at inception. The listed TQQQ overlap is a check and is not a trial. The trend gate is unchanged, so a session with the band off holds T-bills in the sleeve either way. A switch while the band is on sells one fund and buys the other at the next open and pays 5 bps one-way on each leg. Cash pays no spread. The plain UPRO sleeve is already counted. Its name sorts first, so a tie keeps it. Both axes were fixed before this sample was scored. One step on one axis is a neighbor. The stitched path is kept only when it clears the materiality bar.
+
+- `SPY` from 1993-01-29 to 2026-12-04 (8521 sessions).
+- `SSO` from 2006-06-21 to 2026-12-04 (5147 sessions).
+- `UPRO` from 2009-06-25 to 2026-12-04 (4389 sessions).
+- `^IRX` from 1990-01-02 to 2026-12-04 (9269 sessions).
+- `^VIX` from 1990-01-02 to 2026-12-04 (9303 sessions).
+- `^VIX3M` from 2006-07-17 to 2026-12-04 (5130 sessions).
+- `GLD` from 2004-11-18 to 2026-12-04 (5546 sessions).
+- `IEF` from 2002-07-30 to 2026-12-04 (6128 sessions).
+- `TLT` from 2002-07-30 to 2026-12-04 (6128 sessions).
+- `DBC` from 2006-02-06 to 2026-12-04 (5241 sessions).
+- `QQQ` from 1999-03-10 to 2026-12-04 (6979 sessions).
+- `TQQQ` from 2010-02-11 to 2026-12-04 (4230 sessions).
+
+Refreshed lead book, out of sample, before the candidate is judged. Window 2006-01-03 to 2026-12-04 (5264 sessions): CAGR 15.00%, Sharpe 0.596, max drawdown -46.83%. Prior write-up `2026-12-05-index-consensus` through 2026-12-04: CAGR 15.00%, Sharpe 0.596, max drawdown -46.83%. Deltas versus that row: CAGR 0.00%, Sharpe 0.000, max drawdown 0.00%. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-04 (8521 sessions). SSO ends 2026-12-04, UPRO ends 2026-12-04, ^IRX ends 2026-12-04, ^VIX ends 2026-12-04, ^VIX3M ends 2026-12-04, GLD ends 2026-12-04, IEF ends 2026-12-04, TLT ends 2026-12-04, DBC ends 2026-12-04, QQQ ends 2026-12-04, TQQQ ends 2026-12-04. That is the Friday 2026-12-04 close. The next NYSE session is 2026-12-07. Friday 2026-12-04 is an NYSE session. Saturday 2026-12-05 and Sunday 2026-12-06 are not NYSE sessions. The 2026-12-04 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book matches the prior row. On these prices, the lead book cut at the prior end 2026-12-04 (5264 sessions) has CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260, against the stored row CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-05-index-consensus`. That row is the live trend-core book. The multi-index consensus gate tested that day was rejected.
+
+Variants tried. Counting rows increment the ledger. The walk-forward stitch is a selection over those rows and is stored as an audit.
+
+| variant | counts | full-sample CAGR | Sharpe | max DD | years selected |
+| --- | --- | --- | --- | --- | --- |
+| rs_off | no | 12.3% | 0.50 | -46.8% | 0 |
+| zrs_L063_m00 | yes | 13.2% | 0.50 | -58.0% | 0 |
+| zrs_L063_m05 | yes | 13.9% | 0.52 | -57.6% | 21 |
+| zrs_L063_m10 | yes | 13.3% | 0.50 | -59.4% | 0 |
+| zrs_L126_m00 | yes | 12.8% | 0.49 | -64.5% | 0 |
+| zrs_L126_m05 | yes | 13.0% | 0.49 | -64.3% | 0 |
+| zrs_L126_m10 | yes | 12.9% | 0.49 | -65.1% | 0 |
+| zrs_L252_m00 | yes | 11.3% | 0.44 | -64.2% | 0 |
+| zrs_L252_m05 | yes | 11.4% | 0.44 | -64.2% | 0 |
+| zrs_L252_m10 | yes | 11.4% | 0.44 | -64.2% | 0 |
+
+Walk-forward picks, using only returns strictly before each decision date.
+
+| year | variant |
+| --- | --- |
+| 2006-01-03 | zrs_L063_m05 |
+| 2007-01-03 | zrs_L063_m05 |
+| 2008-01-02 | zrs_L063_m05 |
+| 2009-01-02 | zrs_L063_m05 |
+| 2010-01-04 | zrs_L063_m05 |
+| 2011-01-03 | zrs_L063_m05 |
+| 2012-01-03 | zrs_L063_m05 |
+| 2013-01-02 | zrs_L063_m05 |
+| 2014-01-02 | zrs_L063_m05 |
+| 2015-01-02 | zrs_L063_m05 |
+| 2016-01-04 | zrs_L063_m05 |
+| 2017-01-03 | zrs_L063_m05 |
+| 2018-01-02 | zrs_L063_m05 |
+| 2019-01-02 | zrs_L063_m05 |
+| 2020-01-02 | zrs_L063_m05 |
+| 2021-01-04 | zrs_L063_m05 |
+| 2022-01-03 | zrs_L063_m05 |
+| 2023-01-03 | zrs_L063_m05 |
+| 2024-01-02 | zrs_L063_m05 |
+| 2025-01-02 | zrs_L063_m05 |
+| 2026-01-02 | zrs_L063_m05 |
+
+Out-of-sample window: 2006-01-03 to 2026-12-04 (5264 sessions).
+
+| book | CAGR | Sharpe | deflated Sharpe | max DD |
+| --- | --- | --- | --- | --- |
+| current | 15.00% | 0.596 | n/a | -46.83% |
+| candidate | 16.99% | 0.623 | n/a | -45.68% |
+
+Materiality bar. Each line is produced by the scorer from the paths it just ran.
+
+| check | pass | detail |
+| --- | --- | --- |
+| a Sharpe +0.05 | no | Sharpe 0.596241 -> 0.622776 (delta 0.026536; need >= 0.05). |
+| a drawdown +3pp and CAGR within 0.5pp | no | Max drawdown -0.468260 -> -0.456835 (delta 0.011425; need >= 0.03). CAGR 0.150026 -> 0.169891 (delta 0.019865; floor -0.0050). |
+| a overall | no | Either the Sharpe clause or the drawdown clause is enough. |
+| b deflated Sharpe of the improvement >= 0.75 | no | Improvement Sharpe 0.297265, deflated Sharpe 0.234973 (need >= 0.75). Trials 601, daily-Sharpe dispersion 0.009258, daily multiple-testing benchmark 0.028767. |
+| b still helps with the best improvement year removed | no | Removed 2023 (summed daily improvement 0.224750). Remaining Sharpe delta -0.003047, CAGR delta 0.008606, max-drawdown delta 0.011425. |
+| b overall | no | The deflated-Sharpe cutoff and the best-year check both have to pass. |
+| c neighboring parameters | yes | All 3 neighbors are within 0.05 Sharpe and 3% drawdown of the selected cell. |
+
+Frozen-parameter neighbors of the last walk-forward pick, same out-of-sample window.
+
+| neighbor | similar | CAGR | Sharpe | max DD |
+| --- | --- | --- | --- | --- |
+| zrs_L063_m00 | yes | 16.56% | 0.613 | -45.68% |
+| zrs_L063_m10 | yes | 17.15% | 0.625 | -45.68% |
+| zrs_L126_m05 | yes | 17.38% | 0.633 | -45.68% |
+
+Decision: rejected.
+
+Refreshed lead out-of-sample 2006-01-03 to 2026-12-04 (5264 sessions): CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-04 (8521 sessions). SSO ends 2026-12-04, UPRO ends 2026-12-04, ^IRX ends 2026-12-04, ^VIX ends 2026-12-04, ^VIX3M ends 2026-12-04, GLD ends 2026-12-04, IEF ends 2026-12-04, TLT ends 2026-12-04, DBC ends 2026-12-04, QQQ ends 2026-12-04, TQQQ ends 2026-12-04. That is the Friday 2026-12-04 close. The next NYSE session is 2026-12-07. Friday 2026-12-04 is an NYSE session. Saturday 2026-12-05 and Sunday 2026-12-06 are not NYSE sessions. The 2026-12-04 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book matches the prior row. On these prices, the lead book cut at the prior end 2026-12-04 (5264 sessions) has CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260, against the stored row CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-05-index-consensus`. That row is the live trend-core book. The multi-index consensus gate tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.596241 -> 0.622776 (delta 0.026536), CAGR 0.150026 -> 0.169891 (delta 0.019865), max drawdown -0.468260 -> -0.456835 (delta 0.011425). Last walk-forward pick: zrs_L063_m05. Out-of-sample turnover per year 13.19 -> 14.47. Out-of-sample sessions the live sleeve is on: 4146. Out-of-sample sessions a frozen rule would hold TQQQ while that sleeve is on: {'zrs_L063_m00': {'lookback': 63, 'margin': 0.0, 'oos_sessions_tqqq': 2674, 'oos_sessions_upro_while_live_on': 1472, 'oos_sessions_signal_while_live_off': 524}, 'zrs_L063_m05': {'lookback': 63, 'margin': 0.05, 'oos_sessions_tqqq': 2809, 'oos_sessions_upro_while_live_on': 1337, 'oos_sessions_signal_while_live_off': 545}, 'zrs_L063_m10': {'lookback': 63, 'margin': 0.1, 'oos_sessions_tqqq': 2861, 'oos_sessions_upro_while_live_on': 1285, 'oos_sessions_signal_while_live_off': 563}, 'zrs_L126_m00': {'lookback': 126, 'margin': 0.0, 'oos_sessions_tqqq': 2888, 'oos_sessions_upro_while_live_on': 1258, 'oos_sessions_signal_while_live_off': 532}, 'zrs_L126_m05': {'lookback': 126, 'margin': 0.05, 'oos_sessions_tqqq': 2972, 'oos_sessions_upro_while_live_on': 1174, 'oos_sessions_signal_while_live_off': 528}, 'zrs_L126_m10': {'lookback': 126, 'margin': 0.1, 'oos_sessions_tqqq': 3102, 'oos_sessions_upro_while_live_on': 1044, 'oos_sessions_signal_while_live_off': 667}, 'zrs_L252_m00': {'lookback': 252, 'margin': 0.0, 'oos_sessions_tqqq': 2868, 'oos_sessions_upro_while_live_on': 1278, 'oos_sessions_signal_while_live_off': 716}, 'zrs_L252_m05': {'lookback': 252, 'margin': 0.05, 'oos_sessions_tqqq': 2913, 'oos_sessions_upro_while_live_on': 1233, 'oos_sessions_signal_while_live_off': 717}, 'zrs_L252_m10': {'lookback': 252, 'margin': 0.1, 'oos_sessions_tqqq': 2831, 'oos_sessions_upro_while_live_on': 1315, 'oos_sessions_signal_while_live_off': 810}}. Synthetic TQQQ close is first finite on 1999-03-10. Listed TQQQ overlap: {'n_days': 4229, 'years': 16.78174603174603, 'start': '2010-02-12', 'end': '2026-12-04', 'actual_cagr': 0.38646762037066296, 'synthetic_cagr': 0.3916433207679413, 'daily_corr': 0.9989542283357005, 'tracking_error': 0.029727650293313885, 'cagr_gap': 0.005175700397278327}. At the 2026-12-04 close the fund choice (True means TQQQ) is {'zrs_L063_m00': False, 'zrs_L063_m05': False, 'zrs_L063_m10': False, 'zrs_L126_m00': False, 'zrs_L126_m05': False, 'zrs_L126_m10': False, 'zrs_L252_m00': False, 'zrs_L252_m05': False, 'zrs_L252_m10': False}. The live trend gate is off. The stitched relative-strength sleeve does not clear the materiality bar. The live book stays the plain trend core. SPY close 728.0800 versus the 200-day average 732.4204 (-0.59% versus the average), inside the 2% band. Previous signal 2026-12-07 (close 2026-12-04): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-07 (close 2026-12-04): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.

@@ -44,6 +44,7 @@ from quantforge.strategies.tssleeve import ASSETS as TS_ASSETS, kept_ts_sleeve
 from quantforge.strategies.sleeveparity import kept_sleeve_parity
 from quantforge.strategies.eventday import kept_event_day
 from quantforge.strategies.consensus import has_kept_consensus, kept_consensus
+from quantforge.strategies.relmom import has_kept_relmom, kept_relmom
 from quantforge.strategies.vixcap import kept_vix_cap
 from quantforge.strategies.diphold import (
     EXITS,
@@ -626,6 +627,33 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         ):
             raise RuntimeError("the iteration log kept both an event-day rule and another sleeve rule")
         event_kwargs = {"event_on": event_flag, "event_info": event_info}
+    rs_kwargs = {}
+    if has_kept_relmom(HERE / "iterations.json"):
+        qqq_frames = load_bars(YahooSource(), ["QQQ"], start="1993-01-01")
+        rs_flag, rs_info = kept_relmom(
+            HERE / "iterations.json",
+            bundle["spy_open"], bundle["spy_close"],
+            qqq_frames["QQQ"]["open"], qqq_frames["QQQ"]["close"],
+            bundle["rf"], as_of=as_of,
+        )
+        if rs_info is not None and event_info is not None:
+            raise RuntimeError("the iteration log kept both a relative-strength sleeve and an event-day rule")
+        if rs_info is not None and (
+            turn_flag is not None
+            or ts_info is not None
+            or parity_info is not None
+            or scale is not None
+            or sleeve_upro is not None
+            or sleeve_fast is not None
+            or cushion is not None
+            or bill is not None
+            or pause is not None
+            or term is not None
+            or slice_symbol is not None
+        ):
+            raise RuntimeError("the iteration log kept both a relative-strength sleeve and another sleeve rule")
+        if rs_info is not None:
+            rs_kwargs = {"rs_on": rs_flag, "rs_info": rs_info}
     payload = build_trend_signal(
         TrendCoreSpec(), bundle["spy_close"], as_of=as_of, strategy_id="trend_core",
         hedge_on=hedge_stress, hedge_rule=hedge_rule, hedge_info=hedge_info,
@@ -657,6 +685,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         **parity_kwargs,
         **event_kwargs,
         consensus_info=consensus_info,
+        **rs_kwargs,
     )
     allowed = set(ALLOWED_TREND_TICKERS)
     if idle_kwargs.get("idle_symbol"):
@@ -667,8 +696,12 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         allowed.add(slice_symbol)
     if ts_info is not None:
         allowed.update(TS_ASSETS)
+    if "TQQQ" in (payload.get("weights") or {}):
+        allowed.add("TQQQ")
     write_signal(payload, HERE / "signals.json", allowed_tickers=frozenset(allowed))
-    if consensus_info and not consensus_info.get("consensus_live", True):
+    if rs_kwargs.get("rs_info") and not rs_kwargs["rs_info"].get("rs_live", True):
+        title = "Trend-core whose UPRO sleeve rotates to TQQQ on relative strength"
+    elif consensus_info and not consensus_info.get("consensus_live", True):
         title = "Trend-core whose UPRO sleeve follows a multi-index 200-day vote"
     elif event_info and not event_info.get("event_live", True):
         title = "Trend-core that moves the UPRO sleeve to a safer fund on scheduled macro days"

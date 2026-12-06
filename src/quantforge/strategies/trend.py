@@ -134,6 +134,29 @@ def _take_sleeve_slice(weights: dict[str, float], sleeve_symbol: str, symbol: st
     return out
 
 
+def _swap_sleeve(
+    weights: dict[str, float],
+    sleeve_symbol: str,
+    vehicle: str,
+    budget: float,
+) -> dict[str, float]:
+    """Move the on-trend sleeve budget from UPRO onto ``vehicle``."""
+    if not vehicle or vehicle == sleeve_symbol:
+        raise ValueError(f"sleeve vehicle must differ from {sleeve_symbol}")
+    out = dict(weights)
+    held = float(out.get(sleeve_symbol, 0.0))
+    move = min(held, float(budget))
+    if move <= 1e-12:
+        raise ValueError("the leveraged sleeve is not in the book to rotate")
+    left = round(held - move, 6)
+    if left > 1e-12:
+        out[sleeve_symbol] = left
+    else:
+        out.pop(sleeve_symbol, None)
+    out[vehicle] = round(float(out.get(vehicle, 0.0)) + move, 6)
+    return out
+
+
 def _retarget_sleeve(
     weights: dict[str, float],
     sleeve_symbol: str,
@@ -320,6 +343,8 @@ def build_trend_signal(
     event_on: pd.Series | None = None,
     event_info: dict | None = None,
     consensus_info: dict | None = None,
+    rs_on: pd.Series | None = None,
+    rs_info: dict | None = None,
 ) -> dict:
     """Target weights for the next NYSE session after ``as_of``.
 
@@ -430,6 +455,10 @@ def build_trend_signal(
     with a sized dip, a dip-hold exit, or an off-trend dip cut.
     ``dip_mr_info`` records that cell. When it is not the live three-down
     book, ``dip_rule`` becomes the cell name.
+    ``rs_on`` is true when a kept relative-strength rule holds the on-trend
+    sleeve in TQQQ instead of UPRO. The flag at the close is filled on the
+    next session, and only while the sleeve is on. ``rs_info`` records the
+    cell. It cannot be set together with an event-day rule.
     """
     if breaker_info and dd_info:
         raise ValueError("a trailing-peak stop and a book drawdown breaker cannot both be kept")
@@ -834,6 +863,39 @@ def build_trend_signal(
     event_applied_now = bool(event_now and sleeve_on and event_vehicle)
     event_applied_prev = bool(event_prev and prev_sleeve_on and event_vehicle and previous is not None)
     event_changed = bool(event_on is not None and previous is not None and event_applied_now != event_applied_prev)
+    rs_now = False
+    rs_prev = False
+    if rs_on is not None or rs_info is not None:
+        if rs_on is None or rs_info is None:
+            raise ValueError("a relative-strength sleeve requires its flag and its parameter record")
+        if event_on is not None or event_info is not None:
+            raise ValueError("a relative-strength sleeve and an event-day rule cannot both be kept")
+        if (
+            sleeve_fast is not None
+            or sleeve_upro_share is not None
+            or cushion_share is not None
+            or bill_share is not None
+            or pause_share is not None
+            or term_share is not None
+            or sleeve_scale is not None
+            or turn_on is not None
+            or slice_symbol is not None
+            or parity_weight is not None
+            or ts_on is not None
+        ):
+            raise ValueError("a relative-strength sleeve and another sleeve rule cannot both be kept")
+        if rs_info.get("rs_vehicle") != "TQQQ":
+            raise ValueError("relative-strength vehicle must be TQQQ")
+        aligned_rs = rs_on.reindex(visible.index)
+        if aligned_rs.isna().any():
+            raise ValueError("relative-strength flag is missing sessions at or before as_of")
+        aligned_rs = aligned_rs.astype(bool)
+        rs_now = bool(aligned_rs.iloc[-1])
+        if len(aligned_rs) > 1:
+            rs_prev = bool(aligned_rs.iloc[-2])
+    rs_applied_now = bool(rs_now and sleeve_on)
+    rs_applied_prev = bool(rs_prev and prev_sleeve_on and previous is not None)
+    rs_changed = bool(rs_on is not None and previous is not None and rs_applied_now != rs_applied_prev)
     changed = previous is None or on != previous
     dip_changed = abs(boost_now - boost_prev) > 1e-8
     hedge_changed = hedge_now != hedge_prev
@@ -908,6 +970,9 @@ def build_trend_signal(
     elif event_changed:
         trade = True
         reason = "event_day"
+    elif rs_changed:
+        trade = True
+        reason = "sleeve_rs"
     elif scheduled:
         trade = True
         if sym_replaced_calendar:
@@ -969,6 +1034,8 @@ def build_trend_signal(
             weights = _relocate_sleeve_cash(weights, spec.cash_symbol, spec.sleeve_weight, sleeve_cash_symbol)
         if event_applied_now:
             weights = _retarget_sleeve(weights, spec.sleeve_symbol, event_vehicle, spec.sleeve_weight)
+        if rs_applied_now:
+            weights = _swap_sleeve(weights, spec.sleeve_symbol, "TQQQ", spec.sleeve_weight)
         if slice_now:
             weights = _take_sleeve_slice(weights, spec.sleeve_symbol, slice_symbol, float(slice_weight))
     if ts_weight is not None:
@@ -1075,6 +1142,11 @@ def build_trend_signal(
         payload["diagnostics"].update(event_info)
         payload["diagnostics"]["event_on"] = bool(event_applied_now)
         payload["diagnostics"]["event_vehicle"] = event_vehicle
+    if rs_info is not None:
+        payload["diagnostics"].update(rs_info)
+        payload["diagnostics"]["rs_on"] = bool(rs_applied_now)
+        if rs_applied_now:
+            payload["diagnostics"]["sleeve_symbol"] = "TQQQ"
     if drift_info:
         payload["diagnostics"].update(drift_info)
         if drift_replaced_calendar:
@@ -1149,5 +1221,7 @@ def build_trend_signal(
         allowed.add(slice_symbol)
     if ts_info is not None:
         allowed.update(ts_now)
+    if "TQQQ" in payload["weights"]:
+        allowed.add("TQQQ")
     validate_signal(payload, allowed_tickers=frozenset(allowed))
     return payload
