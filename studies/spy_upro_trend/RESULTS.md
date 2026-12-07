@@ -3435,3 +3435,88 @@ Frozen-parameter neighbors of the last walk-forward pick, same out-of-sample win
 Decision: rejected.
 
 Refreshed lead out-of-sample 2006-01-03 to 2026-12-04 (5264 sessions): CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-04 (8521 sessions). SSO ends 2026-12-04, UPRO ends 2026-12-04, ^IRX ends 2026-12-04, ^VIX ends 2026-12-04, ^VIX3M ends 2026-12-04, GLD ends 2026-12-04, IEF ends 2026-12-04, TLT ends 2026-12-04, DBC ends 2026-12-04, QQQ ends 2026-12-04, TQQQ ends 2026-12-04. That is the Friday 2026-12-04 close. The next NYSE session is 2026-12-07. Friday 2026-12-04 is an NYSE session. Saturday 2026-12-05 and Sunday 2026-12-06 are not NYSE sessions. The 2026-12-04 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book matches the prior row. On these prices, the lead book cut at the prior end 2026-12-04 (5264 sessions) has CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260, against the stored row CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-05-index-consensus`. That row is the live trend-core book. The multi-index consensus gate tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.596241 -> 0.622776 (delta 0.026536), CAGR 0.150026 -> 0.169891 (delta 0.019865), max drawdown -0.468260 -> -0.456835 (delta 0.011425). Last walk-forward pick: zrs_L063_m05. Out-of-sample turnover per year 13.19 -> 14.47. Out-of-sample sessions the live sleeve is on: 4146. Out-of-sample sessions a frozen rule would hold TQQQ while that sleeve is on: {'zrs_L063_m00': {'lookback': 63, 'margin': 0.0, 'oos_sessions_tqqq': 2674, 'oos_sessions_upro_while_live_on': 1472, 'oos_sessions_signal_while_live_off': 524}, 'zrs_L063_m05': {'lookback': 63, 'margin': 0.05, 'oos_sessions_tqqq': 2809, 'oos_sessions_upro_while_live_on': 1337, 'oos_sessions_signal_while_live_off': 545}, 'zrs_L063_m10': {'lookback': 63, 'margin': 0.1, 'oos_sessions_tqqq': 2861, 'oos_sessions_upro_while_live_on': 1285, 'oos_sessions_signal_while_live_off': 563}, 'zrs_L126_m00': {'lookback': 126, 'margin': 0.0, 'oos_sessions_tqqq': 2888, 'oos_sessions_upro_while_live_on': 1258, 'oos_sessions_signal_while_live_off': 532}, 'zrs_L126_m05': {'lookback': 126, 'margin': 0.05, 'oos_sessions_tqqq': 2972, 'oos_sessions_upro_while_live_on': 1174, 'oos_sessions_signal_while_live_off': 528}, 'zrs_L126_m10': {'lookback': 126, 'margin': 0.1, 'oos_sessions_tqqq': 3102, 'oos_sessions_upro_while_live_on': 1044, 'oos_sessions_signal_while_live_off': 667}, 'zrs_L252_m00': {'lookback': 252, 'margin': 0.0, 'oos_sessions_tqqq': 2868, 'oos_sessions_upro_while_live_on': 1278, 'oos_sessions_signal_while_live_off': 716}, 'zrs_L252_m05': {'lookback': 252, 'margin': 0.05, 'oos_sessions_tqqq': 2913, 'oos_sessions_upro_while_live_on': 1233, 'oos_sessions_signal_while_live_off': 717}, 'zrs_L252_m10': {'lookback': 252, 'margin': 0.1, 'oos_sessions_tqqq': 2831, 'oos_sessions_upro_while_live_on': 1315, 'oos_sessions_signal_while_live_off': 810}}. Synthetic TQQQ close is first finite on 1999-03-10. Listed TQQQ overlap: {'n_days': 4229, 'years': 16.78174603174603, 'start': '2010-02-12', 'end': '2026-12-04', 'actual_cagr': 0.38646762037066296, 'synthetic_cagr': 0.3916433207679413, 'daily_corr': 0.9989542283357005, 'tracking_error': 0.029727650293313885, 'cagr_gap': 0.005175700397278327}. At the 2026-12-04 close the fund choice (True means TQQQ) is {'zrs_L063_m00': False, 'zrs_L063_m05': False, 'zrs_L063_m10': False, 'zrs_L126_m00': False, 'zrs_L126_m05': False, 'zrs_L126_m10': False, 'zrs_L252_m00': False, 'zrs_L252_m05': False, 'zrs_L252_m10': False}. The live trend gate is off. The stitched relative-strength sleeve does not clear the materiality bar. The live book stays the plain trend core. SPY close 728.0800 versus the 200-day average 732.4204 (-0.59% versus the average), inside the 2% band. Previous signal 2026-12-07 (close 2026-12-04): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-07 (close 2026-12-04): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.
+
+### 2026-12-07 — VIX level gate on the UPRO sleeve
+
+The live book's out-of-sample max drawdown is still about -46.8%, and the book trails SPY in the fast 2020 and 2022 breaks, because the 3x sleeve stays invested until SPY closes through the lower side of its 200-day band. A book-level drawdown breaker was the hypothesis for this session. The ledger already has that family. On 2026-11-19 the test cut the UPRO sleeve to T-bills when this book's own equity was 15%, 20%, or 25% below its running peak, and it re-entered either when the drawdown had healed to half the cut with the trend on, or when the trend had gone off and then back on. The walk-forward picked the unbraked book in every year, and the stitched path was rejected. Those six trials are not rerun, and a 30% cut or a different heal fraction would be another cell of the same equity-curve family. Realized-vol targeting of the sleeve is also already counted: vol_sleeve scales the UPRO budget by trailing SPY volatility, and vol_gear blends SPY into the sleeve from that same trailing volatility. A short-horizon mean-reversion sleeve is already counted too, as the meanrev account, the RSI(2) boost, and the RSI(2) replacement of the three-down dip. This test is a different signal. Cheng and Madhavan (2009) show that a daily-reset leveraged fund's drag grows with the variance of the underlying. The VIX close is the option market's price of the next 30 days of that variance, and it jumps in the first leg of a crash, before a 200-day average turns (Whaley 2009). The 2026-11-13 term-structure gate uses VIX divided by VIX3M and does not read the level. VIX3M starts in 2006, so a missing ratio does not cut. The 2026-11-30 VIX cap scales only the three-down SSO dip, and that write-up states the UPRO sleeve is not an input. Neither rule, and no other ledger family, replaces the on-trend UPRO sleeve with SPY when the VIX close itself is high. The grid was fixed before this sample was scored. Thresholds are 25, 30, and 40. A release of 0 is memoryless: the sleeve steps down to SPY only on a session whose own VIX close is at least the threshold. A release of 5 points keeps that step-down until VIX closes at or below the threshold minus 5. The state starts unstressed. A missing or non-positive print is not a level. It does not cut the memoryless rule, and it does not change the hysteresis state. There is no forward fill. The floor is 0, so the sleeve is SPY rather than a partial UPRO weight or T-bills, and that floor is not searched. The core, the three-down dip, and the quarterly mix are unchanged. While the band is off the sleeve is already in T-bills and the share is ignored, but the stress state keeps updating. The decision is known at the close and filled at the next open. Cash pays no spread. SPY and UPRO pay 5 bps one-way. The plain book is already counted. Its name sorts first, so a tie keeps it. One step on one axis is a neighbor. The stitched path is kept only when it clears the materiality bar.
+
+- `SPY` from 1993-01-29 to 2026-12-07 (8522 sessions).
+- `SSO` from 2006-06-21 to 2026-12-07 (5148 sessions).
+- `UPRO` from 2009-06-25 to 2026-12-07 (4390 sessions).
+- `^IRX` from 1990-01-02 to 2026-12-07 (9270 sessions).
+- `^VIX` from 1990-01-02 to 2026-12-07 (9304 sessions).
+- `^VIX3M` from 2006-07-17 to 2026-12-07 (5131 sessions).
+- `GLD` from 2004-11-18 to 2026-12-07 (5547 sessions).
+- `IEF` from 2002-07-30 to 2026-12-07 (6129 sessions).
+- `TLT` from 2002-07-30 to 2026-12-07 (6129 sessions).
+- `DBC` from 2006-02-06 to 2026-12-07 (5242 sessions).
+
+Refreshed lead book, out of sample, before the candidate is judged. Window 2006-01-03 to 2026-12-07 (5265 sessions): CAGR 14.97%, Sharpe 0.595, max drawdown -46.83%. Prior write-up `2026-12-06-sleeve-rs` through 2026-12-04: CAGR 15.00%, Sharpe 0.596, max drawdown -46.83%. Deltas versus that row: CAGR -0.03%, Sharpe -0.001, max drawdown -0.00%. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-07 (8522 sessions). SSO ends 2026-12-07, UPRO ends 2026-12-07, ^IRX ends 2026-12-07, ^VIX ends 2026-12-07, ^VIX3M ends 2026-12-07, GLD ends 2026-12-07, IEF ends 2026-12-07, TLT ends 2026-12-07, DBC ends 2026-12-07. That is the Monday 2026-12-07 close. The next NYSE session is 2026-12-08. Monday 2026-12-07 is an NYSE session. The previous published close in the prior write-up was Friday 2026-12-04. The 2026-12-07 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-12-04 (5264 sessions) has CAGR 0.150026, Sharpe 0.596240, max drawdown -0.468261, against the stored row CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-06-sleeve-rs`. That row is the live trend-core book. The relative-strength sleeve tested that day was rejected.
+
+Variants tried. Counting rows increment the ledger. The walk-forward stitch is a selection over those rows and is stored as an audit.
+
+| variant | counts | full-sample CAGR | Sharpe | max DD | years selected |
+| --- | --- | --- | --- | --- | --- |
+| vx_off | no | 12.3% | 0.50 | -46.8% | 4 |
+| zvx_t025_r00 | yes | 10.6% | 0.46 | -47.4% | 0 |
+| zvx_t025_r05 | yes | 10.6% | 0.47 | -43.6% | 1 |
+| zvx_t030_r00 | yes | 12.0% | 0.50 | -46.8% | 11 |
+| zvx_t030_r05 | yes | 11.2% | 0.47 | -46.8% | 0 |
+| zvx_t040_r00 | yes | 12.3% | 0.50 | -46.8% | 5 |
+| zvx_t040_r05 | yes | 11.8% | 0.49 | -46.8% | 0 |
+
+Walk-forward picks, using only returns strictly before each decision date.
+
+| year | variant |
+| --- | --- |
+| 2006-01-03 | vx_off |
+| 2007-01-03 | vx_off |
+| 2008-01-02 | zvx_t025_r05 |
+| 2009-01-02 | vx_off |
+| 2010-01-04 | vx_off |
+| 2011-01-03 | zvx_t030_r00 |
+| 2012-01-03 | zvx_t030_r00 |
+| 2013-01-02 | zvx_t030_r00 |
+| 2014-01-02 | zvx_t030_r00 |
+| 2015-01-02 | zvx_t030_r00 |
+| 2016-01-04 | zvx_t030_r00 |
+| 2017-01-03 | zvx_t030_r00 |
+| 2018-01-02 | zvx_t030_r00 |
+| 2019-01-02 | zvx_t030_r00 |
+| 2020-01-02 | zvx_t030_r00 |
+| 2021-01-04 | zvx_t030_r00 |
+| 2022-01-03 | zvx_t040_r00 |
+| 2023-01-03 | zvx_t040_r00 |
+| 2024-01-02 | zvx_t040_r00 |
+| 2025-01-02 | zvx_t040_r00 |
+| 2026-01-02 | zvx_t040_r00 |
+
+Out-of-sample window: 2006-01-03 to 2026-12-07 (5265 sessions).
+
+| book | CAGR | Sharpe | deflated Sharpe | max DD |
+| --- | --- | --- | --- | --- |
+| current | 14.97% | 0.595 | n/a | -46.83% |
+| candidate | 14.43% | 0.584 | n/a | -46.83% |
+
+Materiality bar. Each line is produced by the scorer from the paths it just ran.
+
+| check | pass | detail |
+| --- | --- | --- |
+| a Sharpe +0.05 | no | Sharpe 0.595237 -> 0.583918 (delta -0.011320; need >= 0.05). |
+| a drawdown +3pp and CAGR within 0.5pp | no | Max drawdown -0.468261 -> -0.468285 (delta -0.000024; need >= 0.03). CAGR 0.149718 -> 0.144313 (delta -0.005405; floor -0.0050). |
+| a overall | no | Either the Sharpe clause or the drawdown clause is enough. |
+| b deflated Sharpe of the improvement >= 0.75 | no | Improvement Sharpe -0.204865, deflated Sharpe 0.002116 (need >= 0.75). Trials 607, daily-Sharpe dispersion 0.009213, daily multiple-testing benchmark 0.028654. |
+| b still helps with the best improvement year removed | no | Removed 2022 (summed daily improvement 0.000000). Remaining Sharpe delta -0.010079, CAGR delta -0.005804, max-drawdown delta -0.000024. |
+| b overall | no | The deflated-Sharpe cutoff and the best-year check both have to pass. |
+| c neighboring parameters | yes | All 2 neighbors are within 0.05 Sharpe and 3% drawdown of the selected cell. |
+
+Frozen-parameter neighbors of the last walk-forward pick, same out-of-sample window.
+
+| neighbor | similar | CAGR | Sharpe | max DD |
+| --- | --- | --- | --- | --- |
+| zvx_t030_r00 | yes | 14.78% | 0.598 | -46.83% |
+| zvx_t040_r05 | yes | 14.35% | 0.576 | -46.83% |
+
+Decision: rejected.
+
+Refreshed lead out-of-sample 2006-01-03 to 2026-12-07 (5265 sessions): CAGR 0.149718, Sharpe 0.595237, max drawdown -0.468261. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-07 (8522 sessions). SSO ends 2026-12-07, UPRO ends 2026-12-07, ^IRX ends 2026-12-07, ^VIX ends 2026-12-07, ^VIX3M ends 2026-12-07, GLD ends 2026-12-07, IEF ends 2026-12-07, TLT ends 2026-12-07, DBC ends 2026-12-07. That is the Monday 2026-12-07 close. The next NYSE session is 2026-12-08. Monday 2026-12-07 is an NYSE session. The previous published close in the prior write-up was Friday 2026-12-04. The 2026-12-07 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-12-04 (5264 sessions) has CAGR 0.150026, Sharpe 0.596240, max drawdown -0.468261, against the stored row CAGR 0.150026, Sharpe 0.596241, max drawdown -0.468260. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-06-sleeve-rs`. That row is the live trend-core book. The relative-strength sleeve tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.595237 -> 0.583918 (delta -0.011320), CAGR 0.149718 -> 0.144313 (delta -0.005405), max drawdown -0.468261 -> -0.468285 (delta -0.000024). Last walk-forward pick: zvx_t040_r00. Out-of-sample turnover per year 13.18 -> 13.64. Same-session VIX closes on the SPY calendar run from 1993-01-29 to 2026-12-07 (8522 sessions). Out-of-sample sessions the live sleeve is on: 4145. Out-of-sample sessions a frozen gate sets the UPRO share below 1 while that sleeve is on, and stress entries on the out-of-sample window: {'zvx_t025_r00': {'threshold': 25.0, 'release': 0.0, 'floor': 0.0, 'oos_sessions_trend_on': 4145, 'oos_sessions_share_below_one': 268, 'oos_stress_entries': 105}, 'zvx_t025_r05': {'threshold': 25.0, 'release': 5.0, 'floor': 0.0, 'oos_sessions_trend_on': 4145, 'oos_sessions_share_below_one': 560, 'oos_stress_entries': 38}, 'zvx_t030_r00': {'threshold': 30.0, 'release': 0.0, 'floor': 0.0, 'oos_sessions_trend_on': 4145, 'oos_sessions_share_below_one': 61, 'oos_stress_entries': 54}, 'zvx_t030_r05': {'threshold': 30.0, 'release': 5.0, 'floor': 0.0, 'oos_sessions_trend_on': 4145, 'oos_sessions_share_below_one': 143, 'oos_stress_entries': 28}, 'zvx_t040_r00': {'threshold': 40.0, 'release': 0.0, 'floor': 0.0, 'oos_sessions_trend_on': 4145, 'oos_sessions_share_below_one': 4, 'oos_stress_entries': 22}, 'zvx_t040_r05': {'threshold': 40.0, 'release': 5.0, 'floor': 0.0, 'oos_sessions_trend_on': 4145, 'oos_sessions_share_below_one': 9, 'oos_stress_entries': 13}}. Stitched sessions with the share below 1 while the band is on: 39. Of those, 5 also had the core dip on. A share of 1 matches the trend core (max abs return gap 0.000e+00). At the 2026-12-07 close, VIX was 23.2600. Frozen gate at that close: {'zvx_t025_r00': {'stressed': False, 'share': 1.0}, 'zvx_t025_r05': {'stressed': False, 'share': 1.0}, 'zvx_t030_r00': {'stressed': False, 'share': 1.0}, 'zvx_t030_r05': {'stressed': False, 'share': 1.0}, 'zvx_t040_r00': {'stressed': False, 'share': 1.0}, 'zvx_t040_r05': {'stressed': False, 'share': 1.0}}. The live trend gate is off. The stitched VIX level gate does not clear the materiality bar. The live book stays the plain trend core. SPY close 721.1400 versus the 200-day average 732.6057 (-1.57% versus the average), inside the 2% band. VIX close 23.2600. Previous signal 2026-12-07 (close 2026-12-04): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-08 (close 2026-12-07): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.
