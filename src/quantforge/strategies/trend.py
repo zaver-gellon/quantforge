@@ -322,6 +322,8 @@ def build_trend_signal(
     term_info: dict | None = None,
     vix_share: pd.Series | None = None,
     vix_level_info: dict | None = None,
+    slope_share: pd.Series | None = None,
+    slope_info: dict | None = None,
     slice_symbol: str | None = None,
     slice_weight: float | None = None,
     slice_ready: pd.Series | None = None,
@@ -433,6 +435,10 @@ def build_trend_signal(
     cleared the bar. It cannot be set together with any of those shares.
     While the sleeve is on and the kept VIX level is stressed, the share is
     0 and the rest of the sleeve is SPY.
+    ``slope_share`` is that same blend when a walk-forward SMA slope gate
+    cleared the bar. It cannot be set together with any of those shares.
+    While the sleeve is on and the 200-day average is not strictly rising
+    over the kept lookback, the share is 0 and the rest of the sleeve is SPY.
     ``slice_symbol`` is set only when a walk-forward on-trend slice cleared
     the materiality bar. While the sleeve is on and ``slice_ready`` is true,
     ``slice_weight`` of the book is moved from the leveraged sleeve into that
@@ -599,6 +605,7 @@ def build_trend_signal(
             or pause_share is not None
             or term_share is not None
             or vix_share is not None
+            or slope_share is not None
             or slice_symbol is not None
         ):
             raise ValueError("a turn-of-month tilt and another sleeve rule cannot both be kept")
@@ -680,6 +687,15 @@ def build_trend_signal(
         bill_share is not None or cushion_share is not None or sleeve_upro_share is not None
     ):
         raise ValueError("a down-streak pause and another sleeve blend cannot both be kept")
+    if slope_share is not None and (
+        vix_share is not None
+        or term_share is not None
+        or pause_share is not None
+        or bill_share is not None
+        or cushion_share is not None
+        or sleeve_upro_share is not None
+    ):
+        raise ValueError("an SMA slope gate and another sleeve blend cannot both be kept")
     if vix_share is not None and (
         term_share is not None
         or pause_share is not None
@@ -695,7 +711,10 @@ def build_trend_signal(
         or sleeve_upro_share is not None
     ):
         raise ValueError("a VIX term-structure gate and another sleeve blend cannot both be kept")
-    if vix_share is not None:
+    if slope_share is not None:
+        blend_share = slope_share
+        blend_label = "sma_slope"
+    elif vix_share is not None:
         blend_share = vix_share
         blend_label = "vix_level"
     elif term_share is not None:
@@ -835,6 +854,7 @@ def build_trend_signal(
             or pause_share is not None
             or term_share is not None
             or vix_share is not None
+            or slope_share is not None
             or slice_symbol is not None
             or curve_on is not None
         ):
@@ -863,6 +883,7 @@ def build_trend_signal(
             or pause_share is not None
             or term_share is not None
             or vix_share is not None
+            or slope_share is not None
             or sleeve_scale is not None
             or turn_on is not None
             or slice_symbol is not None
@@ -898,6 +919,7 @@ def build_trend_signal(
             or pause_share is not None
             or term_share is not None
             or vix_share is not None
+            or slope_share is not None
             or sleeve_scale is not None
             or turn_on is not None
             or slice_symbol is not None
@@ -1187,7 +1209,14 @@ def build_trend_signal(
         if sleeve_cash_info:
             payload["diagnostics"].update(sleeve_cash_info)
         payload["diagnostics"]["sleeve_cash_applied"] = bool(sleeve_cash_now)
-    if vix_level_info or vix_share is not None:
+    if slope_info or slope_share is not None:
+        if slope_info:
+            payload["diagnostics"].update(slope_info)
+        payload["diagnostics"]["slope_share"] = None if slope_share is None else float(share_now)
+        payload["diagnostics"]["sleeve_leverage_applied"] = (
+            None if not sleeve_on or slope_share is None else float(1.0 + 2.0 * share_now)
+        )
+    elif vix_level_info or vix_share is not None:
         if vix_level_info:
             payload["diagnostics"].update(vix_level_info)
         payload["diagnostics"]["vix_level_share"] = None if vix_share is None else float(share_now)
