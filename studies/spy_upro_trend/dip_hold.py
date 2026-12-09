@@ -46,6 +46,7 @@ from quantforge.strategies.eventday import kept_event_day
 from quantforge.strategies.consensus import has_kept_consensus, kept_consensus
 from quantforge.strategies.relmom import has_kept_relmom, kept_relmom
 from quantforge.strategies.vixcap import kept_vix_cap
+from quantforge.strategies.dipdepth import kept_dip_depth
 from quantforge.strategies.diphold import (
     EXITS,
     HOLDS,
@@ -440,6 +441,15 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         raise RuntimeError("the iteration log kept both a VIX cap on the dip and another dip rule")
     if vix_boost is not None:
         dip_kwargs = {"dip_boost": vix_boost, "vix_cap_info": vix_info}
+    depth_boost, depth_info = kept_dip_depth(
+        HERE / "iterations.json", bundle["spy_close"], as_of=as_of,
+    )
+    if depth_boost is not None and (
+        sized is not None or hold_flag is not None or mr_flag is not None or vix_boost is not None
+    ):
+        raise RuntimeError("the iteration log kept both a drawdown-depth dip and another dip rule")
+    if depth_boost is not None:
+        dip_kwargs = {"dip_boost": depth_boost, "dip_depth_info": depth_info}
     drift_mix, drift_info = kept_drift_mix(
         HERE / "iterations.json",
         bundle["spy_open"], bundle["spy_close"],
@@ -478,7 +488,8 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
     if cut_hold is not None and core_hold is not None:
         raise RuntimeError("the iteration log kept both an off-trend dip cut and an off-trend core rule")
     if cut_hold is not None and (
-        sized is not None or hold_flag is not None or mr_flag is not None or vix_boost is not None
+        sized is not None or hold_flag is not None or mr_flag is not None
+        or vix_boost is not None or depth_boost is not None
     ):
         raise RuntimeError("the iteration log kept both an off-trend dip cut and another dip rule")
     if cut_hold is not None:

@@ -60,6 +60,15 @@ def load_spec(path: Path) -> dict:
 
 def _dip_stop(diagnostics: dict) -> str:
     """Stop line for the published trend book. The live dip is three down closes."""
+    depth = diagnostics.get("dip_depth_rule")
+    if depth and not diagnostics.get("dip_depth_live", True):
+        return (
+            "no trailing stop; the SPY half switches to SSO after three down closes, "
+            "and that SSO share scales with the drawdown from the "
+            f"{diagnostics.get('dip_depth_window')}-session high "
+            f"(none at or below {diagnostics.get('dip_depth_floor')}, "
+            f"full at {diagnostics.get('dip_depth_full')})"
+        )
     cap = diagnostics.get("vix_cap_rule")
     if cap and not diagnostics.get("vix_cap_live", True):
         return (

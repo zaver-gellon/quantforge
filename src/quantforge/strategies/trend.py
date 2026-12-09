@@ -344,6 +344,7 @@ def build_trend_signal(
     parity_weight: pd.Series | None = None,
     parity_info: dict | None = None,
     vix_cap_info: dict | None = None,
+    dip_depth_info: dict | None = None,
     event_on: pd.Series | None = None,
     event_info: dict | None = None,
     consensus_info: dict | None = None,
@@ -377,7 +378,9 @@ def build_trend_signal(
     when a walk-forward sized dip, or a walk-forward VIX cap on that dip,
     cleared the materiality bar. A missing series leaves the three-down-close
     overlay at a full SSO swap. ``vix_cap_info`` records the kept cap. It does
-    not change the weights beyond ``dip_boost``.
+    not change the weights beyond ``dip_boost``. ``dip_depth_info`` records a
+    kept rule that scales that same share by the drawdown from the 252-session
+    high. It does not change the weights beyond ``dip_boost``.
     ``drift_mix`` replaces the quarterly mix date when a walk-forward drift
     band cleared the materiality bar and the cell in force is not the calendar.
     True at the signal close resets both piles at the next open. Dates after
@@ -1160,6 +1163,9 @@ def build_trend_signal(
         payload["diagnostics"]["dip_boost"] = boost_now
     if vix_cap_info:
         payload["diagnostics"].update(vix_cap_info)
+        payload["diagnostics"]["dip_boost"] = boost_now
+    if dip_depth_info:
+        payload["diagnostics"].update(dip_depth_info)
         payload["diagnostics"]["dip_boost"] = boost_now
     if dip_hold_info or dip_hold_flag is not None:
         if dip_hold_info:
