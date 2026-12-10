@@ -331,6 +331,7 @@ def build_trend_signal(
     dip_hold_flag: pd.Series | None = None,
     dip_hold_info: dict | None = None,
     reentry_info: dict | None = None,
+    exit_info: dict | None = None,
     breaker_info: dict | None = None,
     mom_info: dict | None = None,
     dip_cut_info: dict | None = None,
@@ -452,6 +453,9 @@ def build_trend_signal(
     ``reentry_info`` records a kept delay of the sleeve's re-entry. The delayed
     state is ``trend_override``. The exit is still the first close below the
     lower band. It does not change the weights by itself.
+    ``exit_info`` records a kept delay of the sleeve's exit. The delayed state
+    is ``trend_override``. The entry is still the first close above the upper
+    band. It does not change the weights by itself.
     ``breaker_info`` records a kept book-level drawdown breaker. The sleeve
     scale is ``sleeve_scale``: 0 while the breaker is on, so the UPRO budget
     is cash, and 1 otherwise. It cannot be set together with a trailing-peak
@@ -1137,6 +1141,8 @@ def build_trend_signal(
             payload["diagnostics"]["band"] = float(confirm_info["confirm_band"])
     if reentry_info:
         payload["diagnostics"].update(reentry_info)
+    if exit_info:
+        payload["diagnostics"].update(exit_info)
     if mom_info:
         payload["diagnostics"].update(mom_info)
     if consensus_info:

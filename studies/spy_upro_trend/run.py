@@ -58,6 +58,7 @@ from quantforge.strategies.drift import kept_drift_mix  # noqa: E402
 from quantforge.strategies.reentry import kept_fast_reentry  # noqa: E402
 from quantforge.strategies.absmom import kept_abs_momentum  # noqa: E402
 from quantforge.strategies.ema import kept_ema_trend  # noqa: E402
+from quantforge.strategies.exitconfirm import kept_exit_confirm  # noqa: E402
 from quantforge.strategies.sleevegear import kept_sleeve_gear  # noqa: E402
 from quantforge.strategies.idle import kept_idle_choice, idle_signal_kwargs  # noqa: E402
 from quantforge.strategies.sleevediv import kept_sleeve_cash_choice, sleeve_cash_signal_kwargs  # noqa: E402
@@ -763,6 +764,12 @@ def main() -> None:
     if mom_trend is not None:
         vote_trend = mom_trend
         vote_info = None
+    exit_trend, exit_info = kept_exit_confirm(HERE / "iterations.json", spy["close"], as_of=as_of)
+    if exit_trend is not None and vote_trend is not None:
+        raise RuntimeError("the iteration log kept both an exit confirmation and another trend override")
+    if exit_trend is not None:
+        vote_trend = exit_trend
+        vote_info = None
     idle_choice = kept_idle_choice(HERE / "iterations.json", as_of)
     idle_closes = {}
     if idle_choice is not None:
@@ -895,6 +902,7 @@ def main() -> None:
         pause_share=pause_share, pause_info=pause_info,
         ema_info=ema_info,
         mom_info=mom_info,
+        exit_info=exit_info,
         **slice_kwargs,
         curve_on=curve_on, curve_info=curve_info,
         dd_info=dd_info,
@@ -920,6 +928,8 @@ def main() -> None:
         signal_title = "Trend-core that scales the UPRO sleeve by its cushion over the 200-day average"
     elif vol_gear_info and not vol_gear_info.get("vol_gear_live", True):
         signal_title = "Trend-core that scales the UPRO sleeve's leverage by realized volatility"
+    elif exit_info:
+        signal_title = "Trend-core that leaves the UPRO sleeve on until N closes confirm the exit"
     elif ema_info:
         signal_title = "Trend-core whose UPRO sleeve follows the kept exponential average"
     elif drift_info and not drift_info.get("drift_calendar", True):

@@ -3680,3 +3680,81 @@ Frozen-parameter neighbors of the last walk-forward pick, same out-of-sample win
 Decision: rejected.
 
 Refreshed lead out-of-sample 2006-01-03 to 2026-12-09 (5267 sessions): CAGR 0.149812, Sharpe 0.595573, max drawdown -0.468260. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-09 (8524 sessions). SSO ends 2026-12-09, UPRO ends 2026-12-09, ^IRX ends 2026-12-09, ^VIX ends 2026-12-09, ^VIX3M ends 2026-12-09, GLD ends 2026-12-09, IEF ends 2026-12-09, TLT ends 2026-12-09, DBC ends 2026-12-09. That is the Wednesday 2026-12-09 close. The next NYSE session is 2026-12-10. Wednesday 2026-12-09 is an NYSE session. The previous published close in the prior write-up was Tuesday 2026-12-08. The 2026-12-09 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book matches the prior row. On these prices, the lead book cut at the prior end 2026-12-08 (5266 sessions) has CAGR 0.149822, Sharpe 0.595594, max drawdown -0.468260, against the stored row CAGR 0.149822, Sharpe 0.595594, max drawdown -0.468261. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-08-sma-slope`. That row is the live trend-core book. The SMA slope gate tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.595573 -> 0.626624 (delta 0.031050), CAGR 0.149812 -> 0.156456 (delta 0.006644), max drawdown -0.468260 -> -0.463171 (delta 0.005089). Last walk-forward pick: zdd_f050_u100. Out-of-sample turnover per year 13.18 -> 4.80. Out-of-sample sessions the live dip is on: 448. Out-of-sample sessions a frozen rule sets the SSO share below 1 while that dip is on, and the mean SSO share on dip sessions: {'zdd_f000_u100': {'floor': 0.0, 'full': 0.1, 'window': 252, 'dip_sessions': 448, 'reduced_sessions': 332, 'mean_sso_share_while_dip_on': 0.5287785897673624}, 'zdd_f000_u150': {'floor': 0.0, 'full': 0.15, 'window': 252, 'dip_sessions': 448, 'reduced_sessions': 377, 'mean_sso_share_while_dip_on': 0.42175251318753887}, 'zdd_f000_u200': {'floor': 0.0, 'full': 0.2, 'window': 252, 'dip_sessions': 448, 'reduced_sessions': 409, 'mean_sso_share_while_dip_on': 0.34647968835797344}, 'zdd_f050_u100': {'floor': 0.05, 'full': 0.1, 'window': 252, 'dip_sessions': 448, 'reduced_sessions': 332, 'mean_sso_share_while_dip_on': 0.35250268815264796}, 'zdd_f050_u150': {'floor': 0.05, 'full': 0.15, 'window': 252, 'dip_sessions': 448, 'reduced_sessions': 377, 'mean_sso_share_while_dip_on': 0.28010152409027}, 'zdd_f050_u200': {'floor': 0.05, 'full': 0.2, 'window': 252, 'dip_sessions': 448, 'reduced_sessions': 409, 'mean_sso_share_while_dip_on': 0.22695475401660573}}. Stitched sessions with the share below 1 while the dip is on: 332. A full swap matches the trend core (max abs return gap 0.000e+00). At the 2026-12-09 close the 252-session high was 779.0900 and the depth was 0.069748. Frozen rule at that close: {'zdd_f000_u100': {'floor': 0.0, 'full': 0.1, 'depth': 0.06974807144534212, 'boost': 0.0, 'dip_on': False}, 'zdd_f000_u150': {'floor': 0.0, 'full': 0.15, 'depth': 0.06974807144534212, 'boost': 0.0, 'dip_on': False}, 'zdd_f000_u200': {'floor': 0.0, 'full': 0.2, 'depth': 0.06974807144534212, 'boost': 0.0, 'dip_on': False}, 'zdd_f050_u100': {'floor': 0.05, 'full': 0.1, 'depth': 0.06974807144534212, 'boost': 0.0, 'dip_on': False}, 'zdd_f050_u150': {'floor': 0.05, 'full': 0.15, 'depth': 0.06974807144534212, 'boost': 0.0, 'dip_on': False}, 'zdd_f050_u200': {'floor': 0.05, 'full': 0.2, 'depth': 0.06974807144534212, 'boost': 0.0, 'dip_on': False}}. The live trend gate is off. The live dip is off. The stitched depth-sized dip does not clear the materiality bar. The live book stays the plain trend core. SPY close 724.7500 versus the 200-day average 733.0556 (-1.13% versus the average), inside the 2% band. The exit is a close below 718.3945. The re-entry is a close above 747.7167. SPY is 6.97% below its 252-session high of 779.0900. Previous signal 2026-12-09 (close 2026-12-08): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-10 (close 2026-12-09): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.
+
+### 2026-12-10 — Exit confirmation on the UPRO sleeve
+
+The live book's off-trend sleeve sits in T-bills. Parking that sleeve in intermediate Treasuries only while IEF's own trend is on is already in the ledger. The 2026-11-06 sleeve-cash test held GLD, IEF, or TLT in the off-trend sleeve when that asset's 100- or 200-day filter was on, and T-bills otherwise. The four IEF cells are sdiv_ief_w100_b0, sdiv_ief_w100_b2, sdiv_ief_w200_b0, and sdiv_ief_w200_b2. The walk-forward never selected an IEF cell, the stitch was rejected, and those trials are not rerun. The 2026-10-30 idle test moved the whole book, not only the sleeve, and the 2026-11-28 always-on GLD/IEF/DBC sleeve is a different rule. Both are already counted. The fallback is exit confirmation. The 2026-10-31 test already required N consecutive closes beyond the 200-day band before either transition, including N closes below the exit band, at bands of 0.5%, 1%, 2%, and 3% and counts of 1 through 5. The 2026-11-17 test then delayed only the re-entry and left the exit immediate. Neither rule is an exit-only confirmation: the first delays the entry as well as the exit, and the second does not delay the exit at all. This test does not rescore them. The sleeve still turns on at the first close above 1.02 times the 200-day average. It turns off only after N consecutive closes below 0.98 times that average. A close that is not below the lower band resets the exit count, and the sleeve stays in UPRO until the count is met. N of 1 is the live filter, already counted, and is the walk-forward's option to keep the current book. Its name sorts first, so a tie keeps it. The new trials are N of 2, 3, 4, and 5, fixed before this sample is scored. The band stays 2%. The SPY core, the three-down-close dip, and the quarterly mix are unchanged. Fills stay next-open with 5 bp one-way costs. Cash pays no spread. The study counts, on the live filter and before any new cell is scored, how often the sleeve exits and how many of those exits stay below the lower band long enough for each longer count. The stitched path is kept only when it clears the materiality bar.
+
+Measured on the live 2% filter before any new cell was scored. Of 5268 out-of-sample sessions, the sleeve exited 18 times. The median run of closes below the lower band, starting at that exit, was 1.0 sessions. The share of those exits whose run still reaches each count was zex_n02 44.4%, zex_n03 38.9%, zex_n04 33.3%, zex_n05 33.3%.
+
+- `SPY` from 1993-01-29 to 2026-12-10 (8525 sessions).
+- `SSO` from 2006-06-21 to 2026-12-10 (5151 sessions).
+- `UPRO` from 2009-06-25 to 2026-12-10 (4393 sessions).
+- `^IRX` from 1990-01-02 to 2026-12-10 (9273 sessions).
+- `^VIX` from 1990-01-02 to 2026-12-10 (9307 sessions).
+- `^VIX3M` from 2006-07-17 to 2026-12-10 (5134 sessions).
+- `GLD` from 2004-11-18 to 2026-12-10 (5550 sessions).
+- `IEF` from 2002-07-30 to 2026-12-10 (6132 sessions).
+- `TLT` from 2002-07-30 to 2026-12-10 (6132 sessions).
+- `DBC` from 2006-02-06 to 2026-12-10 (5245 sessions).
+
+Refreshed lead book, out of sample, before the candidate is judged. Window 2006-01-03 to 2026-12-10 (5268 sessions): CAGR 14.89%, Sharpe 0.593, max drawdown -46.83%. Prior write-up `2026-12-09-dip-depth` through 2026-12-09: CAGR 14.98%, Sharpe 0.596, max drawdown -46.83%. Deltas versus that row: CAGR -0.09%, Sharpe -0.003, max drawdown -0.00%. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-10 (8525 sessions). SSO ends 2026-12-10, UPRO ends 2026-12-10, ^IRX ends 2026-12-10, ^VIX ends 2026-12-10, ^VIX3M ends 2026-12-10, GLD ends 2026-12-10, IEF ends 2026-12-10, TLT ends 2026-12-10, DBC ends 2026-12-10. That is the Thursday 2026-12-10 close. The next NYSE session is 2026-12-11. Thursday 2026-12-10 is an NYSE session. The previous published close in the prior write-up was Wednesday 2026-12-09. The 2026-12-10 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-12-09 (5267 sessions) has CAGR 0.149812, Sharpe 0.595573, max drawdown -0.468262, against the stored row CAGR 0.149812, Sharpe 0.595573, max drawdown -0.468260. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-09-dip-depth`. That row is the live trend-core book. The depth-sized dip tested that day was rejected.
+
+Variants tried. Counting rows increment the ledger. The walk-forward stitch is a selection over those rows and is stored as an audit.
+
+| variant | counts | full-sample CAGR | Sharpe | max DD | years selected |
+| --- | --- | --- | --- | --- | --- |
+| ex_live | no | 12.2% | 0.50 | -46.8% | 8 |
+| zex_n02 | yes | 12.2% | 0.49 | -45.7% | 12 |
+| zex_n03 | yes | 11.3% | 0.46 | -49.7% | 0 |
+| zex_n04 | yes | 11.5% | 0.46 | -48.8% | 1 |
+| zex_n05 | yes | 11.3% | 0.45 | -54.5% | 0 |
+
+Walk-forward picks, using only returns strictly before each decision date.
+
+| year | variant |
+| --- | --- |
+| 2006-01-03 | ex_live |
+| 2007-01-03 | zex_n02 |
+| 2008-01-02 | zex_n02 |
+| 2009-01-02 | zex_n02 |
+| 2010-01-04 | zex_n02 |
+| 2011-01-03 | zex_n02 |
+| 2012-01-03 | ex_live |
+| 2013-01-02 | ex_live |
+| 2014-01-02 | ex_live |
+| 2015-01-02 | ex_live |
+| 2016-01-04 | zex_n02 |
+| 2017-01-03 | zex_n02 |
+| 2018-01-02 | zex_n02 |
+| 2019-01-02 | zex_n04 |
+| 2020-01-02 | ex_live |
+| 2021-01-04 | zex_n02 |
+| 2022-01-03 | zex_n02 |
+| 2023-01-03 | ex_live |
+| 2024-01-02 | zex_n02 |
+| 2025-01-02 | zex_n02 |
+| 2026-01-02 | ex_live |
+
+Out-of-sample window: 2006-01-03 to 2026-12-10 (5268 sessions).
+
+| book | CAGR | Sharpe | deflated Sharpe | max DD |
+| --- | --- | --- | --- | --- |
+| current | 14.89% | 0.593 | n/a | -46.83% |
+| candidate | 14.07% | 0.561 | n/a | -45.70% |
+
+Materiality bar. Each line is produced by the scorer from the paths it just ran.
+
+| check | pass | detail |
+| --- | --- | --- |
+| a Sharpe +0.05 | no | Sharpe 0.592614 -> 0.560882 (delta -0.031732; need >= 0.05). |
+| a drawdown +3pp and CAGR within 0.5pp | no | Max drawdown -0.468262 -> -0.456967 (delta 0.011295; need >= 0.03). CAGR 0.148916 -> 0.140729 (delta -0.008188; floor -0.0050). |
+| a overall | no | Either the Sharpe clause or the drawdown clause is enough. |
+| b deflated Sharpe of the improvement >= 0.75 | no | Improvement Sharpe -0.175226, deflated Sharpe 0.001951 (need >= 0.75). Trials 620, daily-Sharpe dispersion 0.009122, daily multiple-testing benchmark 0.028431. |
+| b still helps with the best improvement year removed | no | Removed 2007 (summed daily improvement 0.077219). Remaining Sharpe delta -0.046431, CAGR delta -0.012841, max-drawdown delta 0.000000. |
+| b overall | no | The deflated-Sharpe cutoff and the best-year check both have to pass. |
+| c neighboring parameters | no | The last walk-forward pick is the current book, which has no parameter neighbors. |
+
+Decision: rejected.
+
+Refreshed lead out-of-sample 2006-01-03 to 2026-12-10 (5268 sessions): CAGR 0.148916, Sharpe 0.592614, max drawdown -0.468262. After a forced Yahoo refresh, SPY closes run from 1993-01-29 to 2026-12-10 (8525 sessions). SSO ends 2026-12-10, UPRO ends 2026-12-10, ^IRX ends 2026-12-10, ^VIX ends 2026-12-10, ^VIX3M ends 2026-12-10, GLD ends 2026-12-10, IEF ends 2026-12-10, TLT ends 2026-12-10, DBC ends 2026-12-10. That is the Thursday 2026-12-10 close. The next NYSE session is 2026-12-11. Thursday 2026-12-10 is an NYSE session. The previous published close in the prior write-up was Wednesday 2026-12-09. The 2026-12-10 close is published. On the write-up's rounding (CAGR and drawdown to 0.01 points, Sharpe to 0.001) the refreshed lead book differs from the prior row. On these prices, the lead book cut at the prior end 2026-12-09 (5267 sessions) has CAGR 0.149812, Sharpe 0.595573, max drawdown -0.468262, against the stored row CAGR 0.149812, Sharpe 0.595573, max drawdown -0.468260. That prior-cut path matches the stored row at write-up rounding. The comparison row is the prior cut stored by `2026-12-09-dip-depth`. That row is the live trend-core book. The depth-sized dip tested that day was rejected. Candidate versus that refreshed book: Sharpe 0.592614 -> 0.560882 (delta -0.031732), CAGR 0.148916 -> 0.140729 (delta -0.008188), max drawdown -0.468262 -> -0.456967 (delta 0.011295). Last walk-forward pick: ex_live. Out-of-sample turnover per year 13.18 -> 13.19. Trend-state changes on that window 35 -> 33. A one-close exit matches the trend core (max abs return gap 0.000e+00). Sessions where a frozen count differs from the live filter: {'zex_n02': {'confirms': 2, 'oos_sessions_differ': 128, 'oos_sessions_on_while_live_off': 128, 'oos_sessions_off_while_live_on': 0}, 'zex_n03': {'confirms': 3, 'oos_sessions_differ': 150, 'oos_sessions_on_while_live_off': 150, 'oos_sessions_off_while_live_on': 0}, 'zex_n04': {'confirms': 4, 'oos_sessions_differ': 175, 'oos_sessions_on_while_live_off': 175, 'oos_sessions_off_while_live_on': 0}, 'zex_n05': {'confirms': 5, 'oos_sessions_differ': 206, 'oos_sessions_on_while_live_off': 206, 'oos_sessions_off_while_live_on': 0}}. Frozen rule at the 2026-12-10 close: {'zex_n02': {'confirms': 2, 'on': True, 'pending': 1}, 'zex_n03': {'confirms': 3, 'on': True, 'pending': 1}, 'zex_n04': {'confirms': 4, 'on': True, 'pending': 1}, 'zex_n05': {'confirms': 5, 'on': True, 'pending': 1}}. Measured on the live 2% filter before any new cell was scored. Of 5268 out-of-sample sessions, the sleeve exited 18 times. The median run of closes below the lower band, starting at that exit, was 1.0 sessions. The share of those exits whose run still reaches each count was zex_n02 44.4%, zex_n03 38.9%, zex_n04 33.3%, zex_n05 33.3%. The stitched exit confirmation does not clear the materiality bar. The live book stays the plain trend core. SPY close 703.5000 versus the 200-day average 733.1342 (-4.04% versus the average), below the lower band. The exit is a close below 718.4715. The re-entry is a close above 747.7969. The live trend gate is off. Previous signal 2026-12-10 (close 2026-12-09): SPY 0.5000, BIL 0.5000; trend on False; dip on False. This signal 2026-12-11 (close 2026-12-10): SPY 0.5000, BIL 0.5000; trend on False; dip on False. Weights changed: False. Trend state changed: False. Dip state changed: False.
