@@ -71,6 +71,7 @@ from quantforge.strategies.idle import idle_signal_kwargs, kept_idle_choice
 from quantforge.strategies.onslice import kept_ontrend_slice
 from quantforge.strategies.pause import kept_streak_pause
 from quantforge.strategies.reconfirm import kept_reentry_confirm
+from quantforge.strategies.exitconfirm import kept_exit_confirm
 from quantforge.strategies.reentry import kept_fast_reentry
 from quantforge.strategies.sleevediv import ASSETS as SLEEVE_ASSETS
 from quantforge.strategies.sleevediv import sleeve_cash_signal_kwargs
@@ -363,6 +364,14 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         raise RuntimeError("the iteration log kept both a re-entry delay and another trend override")
     if reentry_trend is not None:
         trend_override = reentry_trend
+        vote_info = None
+    exit_trend, exit_info = kept_exit_confirm(
+        HERE / "iterations.json", bundle["spy_close"], as_of=as_of,
+    )
+    if exit_trend is not None and trend_override is not None:
+        raise RuntimeError("the iteration log kept both an exit confirmation and another trend override")
+    if exit_trend is not None:
+        trend_override = exit_trend
         vote_info = None
     mom_trend, mom_info = kept_abs_momentum(HERE / "iterations.json", bundle["spy_close"], as_of=as_of)
     if mom_trend is not None and trend_override is not None:
@@ -717,6 +726,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         slope_share=slope_share, slope_info=slope_info,
         ema_info=ema_info,
         reentry_info=reentry_info,
+        exit_info=exit_info,
         breaker_info=breaker_info,
         mom_info=mom_info,
         cadence_info=cadence_info,
@@ -743,7 +753,9 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
     if "TQQQ" in (payload.get("weights") or {}):
         allowed.add("TQQQ")
     write_signal(payload, HERE / "signals.json", allowed_tickers=frozenset(allowed))
-    if slope_info and not slope_info.get("slope_live", True):
+    if exit_info:
+        title = "Trend-core that leaves the UPRO sleeve on until N closes confirm the exit"
+    elif slope_info and not slope_info.get("slope_live", True):
         title = "Trend-core whose UPRO sleeve stays in UPRO only while the 200-day average is rising"
     elif vix_level_info and not vix_level_info.get("vix_level_live", True):
         title = "Trend-core whose UPRO sleeve steps down to SPY when VIX is high"
