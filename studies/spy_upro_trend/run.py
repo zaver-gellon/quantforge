@@ -67,6 +67,7 @@ from quantforge.strategies.pause import has_kept_streak_pause, kept_streak_pause
 from quantforge.strategies.onslice import ASSETS as SLICE_ASSETS, has_kept_ontrend_slice, kept_ontrend_slice
 from quantforge.strategies.cushion import kept_cushion
 from quantforge.strategies.volgear import kept_vol_gear
+from quantforge.strategies.volstep import kept_vol_step
 from quantforge.strategies.volscale import kept_sleeve_scale
 from quantforge.strategies.vote import kept_vote_trend  # noqa: E402
 from quantforge.strategies.dipbuy import DIP_RULES, dip_active  # noqa: E402
@@ -796,6 +797,9 @@ def main() -> None:
         raise RuntimeError("the iteration log kept both a vol gear and a sleeve gear")
     if sleeve_upro_share is not None and sleeve_scale is not None:
         raise RuntimeError("the iteration log kept both a vol gear and a sleeve scale")
+    vol_step_vehicle, vol_step_info = kept_vol_step(HERE / "iterations.json", spy["close"], as_of=as_of)
+    if vol_step_vehicle is not None and (sleeve_upro_share is not None or sleeve_fast is not None or sleeve_scale is not None):
+        raise RuntimeError("the iteration log kept both a realized-vol step and another sleeve rule")
     cushion_share, cushion_info = kept_cushion(HERE / "iterations.json", spy["close"], as_of=as_of)
     if cushion_share is not None and sleeve_upro_share is not None:
         raise RuntimeError("the iteration log kept both a cushion scale and a vol gear")
@@ -803,6 +807,8 @@ def main() -> None:
         raise RuntimeError("the iteration log kept both a cushion scale and a sleeve gear")
     if cushion_share is not None and sleeve_scale is not None:
         raise RuntimeError("the iteration log kept both a cushion scale and a sleeve scale")
+    if cushion_share is not None and vol_step_vehicle is not None:
+        raise RuntimeError("the iteration log kept both a cushion scale and a realized-vol step")
     bill_share = None
     bill_info = None
     if has_kept_bill(HERE / "iterations.json"):
@@ -903,6 +909,7 @@ def main() -> None:
         ema_info=ema_info,
         mom_info=mom_info,
         exit_info=exit_info,
+        vol_step_vehicle=vol_step_vehicle, vol_step_info=vol_step_info,
         **slice_kwargs,
         curve_on=curve_on, curve_info=curve_info,
         dd_info=dd_info,
@@ -928,6 +935,8 @@ def main() -> None:
         signal_title = "Trend-core that scales the UPRO sleeve by its cushion over the 200-day average"
     elif vol_gear_info and not vol_gear_info.get("vol_gear_live", True):
         signal_title = "Trend-core that scales the UPRO sleeve's leverage by realized volatility"
+    elif vol_step_info and not vol_step_info.get("vol_step_live", True):
+        signal_title = "Trend-core whose UPRO sleeve steps down to SSO and then SPY when realized vol is high"
     elif exit_info:
         signal_title = "Trend-core that leaves the UPRO sleeve on until N closes confirm the exit"
     elif ema_info:

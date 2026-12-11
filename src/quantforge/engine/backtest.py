@@ -1493,6 +1493,122 @@ def run_event_derisk(
     )
 
 
+def run_vol_step(
+    spy_open: pd.Series,
+    spy_close: pd.Series,
+    sso_open: pd.Series,
+    sso_close: pd.Series,
+    upro_open: pd.Series,
+    upro_close: pd.Series,
+    trend_on: pd.Series,
+    vehicle: pd.Series,
+    dip_on: pd.Series,
+    mix_rebalance: pd.Series,
+    core_weight: float,
+    sleeve_weight: float,
+    cash_yield: pd.Series,
+    spy_cost: float = 0.0,
+    sso_cost: float = 0.0,
+    upro_cost: float = 0.0,
+    execution: str = "next_open",
+) -> BacktestResult:
+    """Trend-core book whose on-trend sleeve is UPRO, SSO, or SPY.
+
+    ``vehicle[t]`` is the fund known at the close of t and filled at the next
+    open. While the slow trend is off, the sleeve is in T-bills and the label
+    is ignored. While the trend is on, the sleeve is that one fund. The dip
+    applies only to the core pile. The sleeve's SPY or SSO stake is not dipped
+    and is not merged with the core, so a mix reset still restores the two
+    piles. A label of UPRO on every session is the unscaled trend-core book.
+    Cash pays no spread.
+    """
+    if execution not in ("next_open", "next_close"):
+        raise ValueError(f"unknown execution {execution!r}")
+    if core_weight < 0 or sleeve_weight < 0 or core_weight + sleeve_weight > 1 + 1e-8:
+        raise ValueError("core and sleeve weights must be non-negative and sum to at most 1")
+    idx = spy_close.index
+    prices = {
+        "spy_o": spy_open.reindex(idx).to_numpy(dtype=float),
+        "spy_c": spy_close.reindex(idx).to_numpy(dtype=float),
+        "sso_o": sso_open.reindex(idx).to_numpy(dtype=float),
+        "sso_c": sso_close.reindex(idx).to_numpy(dtype=float),
+        "upro_o": upro_open.reindex(idx).to_numpy(dtype=float),
+        "upro_c": upro_close.reindex(idx).to_numpy(dtype=float),
+    }
+    stacked = np.column_stack(list(prices.values()))
+    if np.any(~np.isfinite(stacked)) or np.any(stacked <= 0):
+        raise ValueError("SPY, SSO, and UPRO prices must be finite and positive")
+    trend = trend_on.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    labels = vehicle.reindex(idx)
+    if labels.isna().any():
+        raise ValueError("vehicle is missing sessions")
+    raw = labels.astype(str).to_numpy()
+    code = {"UPRO": 2, "SSO": 3, "SPY": 1}
+    if any(item not in code for item in raw):
+        raise ValueError("vehicle must be UPRO, SSO, or SPY on every session")
+    mapped = np.array([code[item] for item in raw], dtype=int)
+    # 0 cash, 1 SPY, 2 UPRO, 3 SSO. The slow trend off forces cash.
+    gear = np.where(trend, mapped, 0).astype(int)
+    dip = dip_on.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    mix = mix_rebalance.reindex(idx).fillna(False).to_numpy(dtype=bool)
+    rf = cash_yield.reindex(idx).astype(float).fillna(0.0).to_numpy(dtype=float)
+    n = len(idx)
+    core = 0.0
+    sleeve = 0.0
+    resid = 1.0
+    core_sso = False
+    sleeve_gear = 0
+    rets = np.full(n, np.nan)
+    turn = np.zeros(n)
+    drag = np.zeros(n)
+    exposure = np.full(n, np.nan)
+    for i in range(1, n):
+        prev = core + sleeve + resid
+        want = int(gear[i - 1])
+        if execution == "next_open":
+            core = _mark(core, prices["sso_o"][i], prices["sso_c"][i - 1], prices["spy_o"][i], prices["spy_c"][i - 1], core_sso)
+            sleeve = _mark_event(
+                sleeve, prices["spy_o"][i], prices["spy_c"][i - 1],
+                prices["sso_o"][i], prices["sso_c"][i - 1],
+                prices["upro_o"][i], prices["upro_c"][i - 1], sleeve_gear, 1.0 + rf[i],
+            )
+            resid *= 1.0 + rf[i]
+            core, sleeve, resid, core_sso, sleeve_gear, turn[i], drag[i] = _allocate_event(
+                core + sleeve + resid, core, sleeve, resid, core_sso, sleeve_gear,
+                bool(dip[i - 1]), want, bool(i == 1 or mix[i - 1]),
+                core_weight, sleeve_weight, spy_cost, sso_cost, upro_cost,
+            )
+            core = _mark(core, prices["sso_c"][i], prices["sso_o"][i], prices["spy_c"][i], prices["spy_o"][i], core_sso)
+            sleeve = _mark_event(
+                sleeve, prices["spy_c"][i], prices["spy_o"][i],
+                prices["sso_c"][i], prices["sso_o"][i],
+                prices["upro_c"][i], prices["upro_o"][i], sleeve_gear, 1.0,
+            )
+        else:
+            core = _mark(core, prices["sso_c"][i], prices["sso_c"][i - 1], prices["spy_c"][i], prices["spy_c"][i - 1], core_sso)
+            sleeve = _mark_event(
+                sleeve, prices["spy_c"][i], prices["spy_c"][i - 1],
+                prices["sso_c"][i], prices["sso_c"][i - 1],
+                prices["upro_c"][i], prices["upro_c"][i - 1], sleeve_gear, 1.0 + rf[i],
+            )
+            resid *= 1.0 + rf[i]
+            core, sleeve, resid, core_sso, sleeve_gear, turn[i], drag[i] = _allocate_event(
+                core + sleeve + resid, core, sleeve, resid, core_sso, sleeve_gear,
+                bool(dip[i - 1]), want, bool(i == 1 or mix[i - 1]),
+                core_weight, sleeve_weight, spy_cost, sso_cost, upro_cost,
+            )
+        new = core + sleeve + resid
+        rets[i] = new / prev - 1.0
+        invested = core + (sleeve if sleeve_gear in (1, 2, 3) else 0.0)
+        exposure[i] = invested / new if new else 0.0
+    return BacktestResult(
+        returns=pd.Series(rets, index=idx, name="return"),
+        turnover=pd.Series(turn, index=idx, name="turnover"),
+        cost_drag=pd.Series(drag, index=idx, name="cost_drag"),
+        exposure=pd.Series(exposure, index=idx, name="exposure"),
+    )
+
+
 def run_curve_clock(
     spy_open: pd.Series,
     spy_close: pd.Series,

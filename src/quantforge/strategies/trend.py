@@ -351,6 +351,8 @@ def build_trend_signal(
     consensus_info: dict | None = None,
     rs_on: pd.Series | None = None,
     rs_info: dict | None = None,
+    vol_step_vehicle: pd.Series | None = None,
+    vol_step_info: dict | None = None,
 ) -> dict:
     """Target weights for the next NYSE session after ``as_of``.
 
@@ -613,6 +615,7 @@ def build_trend_signal(
             or term_share is not None
             or vix_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or slice_symbol is not None
         ):
             raise ValueError("a turn-of-month tilt and another sleeve rule cannot both be kept")
@@ -701,6 +704,7 @@ def build_trend_signal(
         or bill_share is not None
         or cushion_share is not None
         or sleeve_upro_share is not None
+        or vol_step_vehicle is not None
     ):
         raise ValueError("an SMA slope gate and another sleeve blend cannot both be kept")
     if vix_share is not None and (
@@ -800,7 +804,7 @@ def build_trend_signal(
             raise ValueError("an on-trend slice and a whole-book diversifier cannot both be kept")
         if sleeve_cash_symbol is not None:
             raise ValueError("an on-trend slice and an off-trend sleeve diversifier cannot both be kept")
-        if blend_share is not None or sleeve_fast is not None:
+        if blend_share is not None or sleeve_fast is not None or vol_step_vehicle is not None:
             raise ValueError("an on-trend slice and another sleeve blend cannot both be kept")
         aligned_slice_ready = slice_ready.reindex(visible.index)
         if aligned_slice_ready.isna().any():
@@ -862,6 +866,7 @@ def build_trend_signal(
             or term_share is not None
             or vix_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or slice_symbol is not None
             or curve_on is not None
         ):
@@ -891,6 +896,7 @@ def build_trend_signal(
             or term_share is not None
             or vix_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or sleeve_scale is not None
             or turn_on is not None
             or slice_symbol is not None
@@ -927,6 +933,7 @@ def build_trend_signal(
             or term_share is not None
             or vix_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or sleeve_scale is not None
             or turn_on is not None
             or slice_symbol is not None
@@ -946,6 +953,47 @@ def build_trend_signal(
     rs_applied_now = bool(rs_now and sleeve_on)
     rs_applied_prev = bool(rs_prev and prev_sleeve_on and previous is not None)
     rs_changed = bool(rs_on is not None and previous is not None and rs_applied_now != rs_applied_prev)
+    vol_step_now = "UPRO"
+    vol_step_prev = "UPRO"
+    if vol_step_vehicle is not None or vol_step_info is not None:
+        if vol_step_vehicle is None or vol_step_info is None:
+            raise ValueError("a vol step requires its vehicle series and its parameter record")
+        if (
+            sleeve_fast is not None
+            or sleeve_upro_share is not None
+            or cushion_share is not None
+            or bill_share is not None
+            or pause_share is not None
+            or term_share is not None
+            or vix_share is not None
+            or slope_share is not None
+            or sleeve_scale is not None
+            or turn_on is not None
+            or slice_symbol is not None
+            or parity_weight is not None
+            or ts_on is not None
+            or event_on is not None
+            or rs_on is not None
+        ):
+            raise ValueError("a vol step and another sleeve rule cannot both be kept")
+        aligned_step = vol_step_vehicle.reindex(visible.index)
+        if aligned_step.isna().any():
+            raise ValueError("vol-step vehicle is missing sessions at or before as_of")
+        labels = aligned_step.astype(str)
+        if not set(labels.unique()).issubset({"UPRO", "SSO", "SPY"}):
+            raise ValueError("vol-step vehicle must be UPRO, SSO, or SPY")
+        vol_step_now = str(labels.iloc[-1])
+        if len(labels) > 1:
+            vol_step_prev = str(labels.iloc[-2])
+    vol_step_applied_now = vol_step_now if sleeve_on else "UPRO"
+    vol_step_applied_prev = vol_step_prev if prev_sleeve_on else "UPRO"
+    vol_step_changed = bool(
+        vol_step_vehicle is not None
+        and previous is not None
+        and sleeve_on
+        and prev_sleeve_on
+        and vol_step_applied_now != vol_step_applied_prev
+    )
     changed = previous is None or on != previous
     dip_changed = abs(boost_now - boost_prev) > 1e-8
     hedge_changed = hedge_now != hedge_prev
@@ -1005,6 +1053,9 @@ def build_trend_signal(
     elif blend_changed:
         trade = True
         reason = blend_label
+    elif vol_step_changed:
+        trade = True
+        reason = "vol_step"
     elif sleeve_cash_changed:
         trade = True
         reason = "sleeve_diversifier"
@@ -1086,6 +1137,8 @@ def build_trend_signal(
             weights = _retarget_sleeve(weights, spec.sleeve_symbol, event_vehicle, spec.sleeve_weight)
         if rs_applied_now:
             weights = _swap_sleeve(weights, spec.sleeve_symbol, "TQQQ", spec.sleeve_weight)
+        if sleeve_on and vol_step_applied_now in ("SSO", "SPY"):
+            weights = _retarget_sleeve(weights, spec.sleeve_symbol, vol_step_applied_now, spec.sleeve_weight)
         if slice_now:
             weights = _take_sleeve_slice(weights, spec.sleeve_symbol, slice_symbol, float(slice_weight))
     if ts_weight is not None:
@@ -1202,6 +1255,13 @@ def build_trend_signal(
         payload["diagnostics"]["rs_on"] = bool(rs_applied_now)
         if rs_applied_now:
             payload["diagnostics"]["sleeve_symbol"] = "TQQQ"
+    if vol_step_info is not None or vol_step_vehicle is not None:
+        if vol_step_info:
+            payload["diagnostics"].update(vol_step_info)
+        payload["diagnostics"]["vol_step_applied"] = vol_step_applied_now if sleeve_on else None
+        if sleeve_on and vol_step_applied_now in ("SSO", "SPY"):
+            payload["diagnostics"]["sleeve_symbol"] = vol_step_applied_now
+            payload["diagnostics"]["leverage"] = 2 if vol_step_applied_now == "SSO" else 1
     if drift_info:
         payload["diagnostics"].update(drift_info)
         if drift_replaced_calendar:
