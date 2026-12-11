@@ -19,6 +19,7 @@ from quantforge.engine.backtest import (
     run_trend_core,
     run_vol_gear,
     run_vol_sleeve,
+    run_vol_step,
 )
 from quantforge.engine.costs import CostModel, crypto_costs, equity_costs
 from quantforge.engine.leverage import (
@@ -57,6 +58,7 @@ __all__ = [
     "run_trend_core",
     "run_vol_gear",
     "run_vol_sleeve",
+    "run_vol_step",
     "stitch_ohlc",
     "synthesize_leveraged",
     "tracking_stats",

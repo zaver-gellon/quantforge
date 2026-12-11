@@ -81,6 +81,7 @@ from quantforge.strategies.vixlevel import kept_vix_level
 from quantforge.strategies.smaslope import kept_sma_slope
 from quantforge.strategies.trend import TrendCoreSpec, build_trend_signal, trend_state
 from quantforge.strategies.volgear import kept_vol_gear
+from quantforge.strategies.volstep import kept_vol_step
 from quantforge.strategies.volscale import kept_sleeve_scale
 from quantforge.strategies.vote import kept_vote_trend
 
@@ -551,11 +552,21 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         or sleeve_upro is not None or sleeve_fast is not None or scale is not None
     ):
         raise RuntimeError("the iteration log kept both an SMA slope gate and another sleeve rule")
+    vol_step_vehicle, vol_step_info = kept_vol_step(
+        HERE / "iterations.json", bundle["spy_close"], as_of=as_of,
+    )
+    if vol_step_vehicle is not None and (
+        slope_share is not None or vix_level_share is not None or term is not None
+        or pause is not None or bill is not None or cushion is not None
+        or sleeve_upro is not None or sleeve_fast is not None or scale is not None
+    ):
+        raise RuntimeError("the iteration log kept both a realized-vol step and another sleeve rule")
     slice_symbol, slice_weight, slice_ready, slice_info = kept_ontrend_slice(
         HERE / "iterations.json", asset_closes, as_of=as_of, calendar=bundle["spy_close"].index,
     )
     if slice_symbol is not None and (
-        term is not None or vix_level_share is not None or slope_share is not None or pause is not None
+        term is not None or vix_level_share is not None or slope_share is not None
+        or vol_step_vehicle is not None or pause is not None
         or bill is not None or cushion is not None
         or sleeve_upro is not None or sleeve_fast is not None or scale is not None
     ):
@@ -583,7 +594,8 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         if breaker_scale is not None and (
             sleeve_upro is not None or sleeve_fast is not None or cushion is not None
             or bill is not None or pause is not None or term is not None
-            or vix_level_share is not None or slope_share is not None or slice_symbol is not None
+            or vix_level_share is not None or slope_share is not None
+            or vol_step_vehicle is not None or slice_symbol is not None
         ):
             raise RuntimeError("the iteration log kept both a book drawdown breaker and another sleeve rule")
         if breaker_scale is not None:
@@ -603,6 +615,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
             or term is not None
             or vix_level_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or slice_symbol is not None
         ):
             raise RuntimeError("the iteration log kept both a turn-of-month tilt and another sleeve rule")
@@ -625,6 +638,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
             or term is not None
             or vix_level_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or slice_symbol is not None
             or idle_kwargs.get("idle_symbol")
             or sleeve_kwargs.get("sleeve_cash_symbol")
@@ -648,6 +662,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
             or term is not None
             or vix_level_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or slice_symbol is not None
             or idle_kwargs.get("idle_symbol")
             or sleeve_kwargs.get("sleeve_cash_symbol")
@@ -672,6 +687,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
             or term is not None
             or vix_level_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or slice_symbol is not None
         ):
             raise RuntimeError("the iteration log kept both an event-day rule and another sleeve rule")
@@ -700,6 +716,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
             or term is not None
             or vix_level_share is not None
             or slope_share is not None
+            or vol_step_vehicle is not None
             or slice_symbol is not None
         ):
             raise RuntimeError("the iteration log kept both a relative-strength sleeve and another sleeve rule")
@@ -724,6 +741,7 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
         term_share=term, term_info=term_info,
         vix_share=vix_level_share, vix_level_info=vix_level_info,
         slope_share=slope_share, slope_info=slope_info,
+        vol_step_vehicle=vol_step_vehicle, vol_step_info=vol_step_info,
         ema_info=ema_info,
         reentry_info=reentry_info,
         exit_info=exit_info,
@@ -755,6 +773,8 @@ def _write_live_signal(bundle, sso, upro, bill_yield, vix_close, vix3m_close, as
     write_signal(payload, HERE / "signals.json", allowed_tickers=frozenset(allowed))
     if exit_info:
         title = "Trend-core that leaves the UPRO sleeve on until N closes confirm the exit"
+    elif vol_step_info and not vol_step_info.get("vol_step_live", True):
+        title = "Trend-core whose UPRO sleeve steps down to SSO and then SPY when realized vol is high"
     elif slope_info and not slope_info.get("slope_live", True):
         title = "Trend-core whose UPRO sleeve stays in UPRO only while the 200-day average is rising"
     elif vix_level_info and not vix_level_info.get("vix_level_live", True):
